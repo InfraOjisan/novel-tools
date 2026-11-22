@@ -98,8 +98,10 @@
   "Grauwall_12": {
    "title": "十三個目の卵",
    "source": "../../Series_Grauwall/Grauwall_12/output/final.md",
-   "note": "グラウヴァル第十二話（第一シリーズ最終話。全16章 Claude Opus 5.5 執筆・校正、設計と本文の審査 GPT-6 Luna Pro）。1章＝1話。予約掲載 2026-11-21 17:00 全話一括（第16話で完結）。Romancer は 2026-11-21 17:00 公開",
-   "narou_novel_id": 3381081
+   "note": "グラウヴァル第十二話（第一シリーズ最終話。全16章 Claude Opus 5.5 執筆・校正、設計と本文の審査 GPT-6 Luna Pro）。1章＝1話。予約掲載 2026-11-21 17:00 全話一括（第16話で完結）。Romancer は 2026-11-22 10時台に公開（11/21 17:00 の予定時刻はログイン切れで止まった）",
+   "narou_novel_id": 3381081,
+   "ncode": "n1419na",
+   "romancer_url": "https://r.voyager.co.jp/epm/e1_716411_16112026012358"
   }
  },
  "notes": {
