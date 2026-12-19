@@ -1,0 +1,21 @@
+{
+  "_note": "slug は OpenRouter のモデル名。空欄のものは実行前に埋める（OpenRouter のモデル一覧で確認）。company は読者を割り当てるとき、書き手と同じ会社を避けるために使う。",
+  "writers": [
+    {"id": "claude",   "company": "anthropic", "slug": "anthropic/claude-opus-5.5"},
+    {"id": "neon",     "company": "google",    "slug": ""},
+    {"id": "kimi",     "company": "moonshot",  "slug": ""},
+    {"id": "minimax",  "company": "minimax",   "slug": ""},
+    {"id": "ember",    "company": "muse",      "slug": ""},
+    {"id": "savant",   "company": "subq",      "slug": ""},
+    {"id": "qwen",     "company": "alibaba",   "slug": ""}
+  ],
+  "readers": [
+    {"id": "r-claude",  "company": "anthropic", "slug": "anthropic/claude-opus-5.5"},
+    {"id": "r-luna",    "company": "openai",    "slug": ""},
+    {"id": "r-kimi",    "company": "moonshot",  "slug": ""},
+    {"id": "r-neon",    "company": "google",    "slug": ""}
+  ],
+  "readers_per_scenario": 3,
+  "temperature": {"writer": 0.9, "reader": 0.7},
+  "max_tokens": {"writer": 16000, "reader": 4000}
+}
