@@ -1,0 +1,4461 @@
+meta:
+  seed: 597
+  score: 36.92
+  twin: twin/MANSION.yaml
+  cast: cast/CAST.yaml
+  survivors:
+  - reiko
+  - kuga
+  generated_by: tools/sim.py v0
+deaths:
+- victim: sudo
+  t: 1195
+  place: kitchen
+  by: shuichi
+  method: strangle
+  event: E003
+  victim_saw_killer: true
+  trace:
+  - chihaya
+  - enami
+  - haijima
+  - kashiwagi
+  - kuga
+  - odagiri
+  - reiko
+  - togawa
+  heard: []
+  found_t: 1325
+  found_by: kashiwagi
+  sea: false
+  locked_room: false
+  delayed: false
+- victim: togawa
+  t: 1805
+  place: w_cor
+  by: haijima
+  method: blunt
+  event: E016
+  victim_saw_killer: true
+  trace: []
+  heard: []
+  found_t: 1845
+  found_by: shuichi
+  sea: false
+  locked_room: false
+  delayed: false
+- victim: kashiwagi
+  t: 2000
+  place: billiard
+  by: haijima
+  method: blunt
+  event: E022
+  victim_saw_killer: true
+  trace:
+  - odagiri
+  - shuichi
+  heard:
+  - enami
+  found_t: 2095
+  found_by: shuichi
+  sea: false
+  locked_room: false
+  delayed: false
+- victim: haijima
+  t: 2290
+  place: dining
+  by: shuichi
+  method: poison
+  event: E027
+  victim_saw_killer: false
+  trace:
+  - chihaya
+  - kuga
+  - odagiri
+  - reiko
+  heard: []
+  found_t: 2290
+  found_by: reiko
+  sea: false
+  locked_room: false
+  delayed: true
+- victim: odagiri
+  t: 2650
+  place: dining
+  by: shuichi
+  method: poison
+  event: E037
+  victim_saw_killer: false
+  trace:
+  - enami
+  - kuga
+  - reiko
+  heard: []
+  found_t: 2650
+  found_by: reiko
+  sea: false
+  locked_room: false
+  delayed: true
+- victim: chihaya
+  t: 2655
+  place: E4
+  by: enami
+  method: poison
+  event: E039
+  victim_saw_killer: false
+  trace: []
+  heard: []
+  found_t: 4080
+  found_by: reiko
+  sea: false
+  locked_room: true
+  delayed: true
+- victim: shuichi
+  t: 2765
+  place: W3
+  by: reiko
+  method: blunt
+  event: E046
+  victim_saw_killer: true
+  trace: []
+  heard: []
+  found_t: 3690
+  found_by: reiko
+  sea: false
+  locked_room: false
+  delayed: false
+- victim: enami
+  t: 3340
+  place: hall
+  by: reiko
+  method: blunt
+  event: E050
+  victim_saw_killer: true
+  trace:
+  - kuga
+  heard: []
+  found_t: 3375
+  found_by: kuga
+  sea: false
+  locked_room: false
+  delayed: false
+events:
+- id: E001
+  t: 1170
+  clock: 1日目 19:30
+  kind: will
+  place: dining
+  actors:
+  - kashiwagi
+  - sudo
+  - shuichi
+  - reiko
+  - enami
+  - kuga
+  - haijima
+  - odagiri
+  - togawa
+  - chihaya
+  note: 遺言の読み上げ。迎えの船まで島に残った者で等分
+- id: E002
+  t: 1170
+  clock: 1日目 19:30
+  kind: resolve
+  place: dining
+  actors:
+  - shuichi
+  note: 遺言を聞いて決めた
+- id: E003
+  t: 1195
+  clock: 1日目 19:55
+  kind: murder
+  place: kitchen
+  actors:
+  - shuichi
+  - sudo
+  killer: shuichi
+  victim: sudo
+  method: strangle
+  weapon: null
+  victim_awake: true
+  victim_saw_killer: true
+- id: E004
+  t: 1205
+  clock: 1日目 20:05
+  kind: take
+  place: kitchen
+  actors:
+  - shuichi
+  item: knife@kitchen
+- id: E005
+  t: 1320
+  clock: 1日目 22:00
+  kind: boat_lost
+  place: pier
+  actors: []
+  note: 嵐で桟橋のボートが流された
+- id: E006
+  t: 1325
+  clock: 1日目 22:05
+  kind: discovery
+  place: kitchen
+  actors:
+  - kashiwagi
+  victim: sudo
+- id: E007
+  t: 1325
+  clock: 1日目 22:05
+  kind: resolve
+  place: E3
+  actors:
+  - reiko
+  note: 先にやらなければ、と決めた
+- id: E008
+  t: 1325
+  clock: 1日目 22:05
+  kind: resolve
+  place: hall
+  actors:
+  - haijima
+  note: 先にやらなければ、と決めた
+- id: E009
+  t: 1325
+  clock: 1日目 22:05
+  kind: resolve
+  place: E2
+  actors:
+  - odagiri
+  note: 先にやらなければ、と決めた
+- id: E010
+  t: 1355
+  clock: 1日目 22:35
+  kind: exam
+  place: kitchen
+  actors:
+  - enami
+  victim: sudo
+  window:
+  - 1135
+  - 1210
+  said: 18:55から20:10のあいだ
+- id: E011
+  t: 1355
+  clock: 1日目 22:35
+  kind: pact
+  place: kitchen
+  actors:
+  - kashiwagi
+  - shuichi
+  note: 互いのことは黙っていようと目で約した
+- id: E012
+  t: 1360
+  clock: 1日目 22:40
+  kind: take
+  place: kitchen
+  actors:
+  - shuichi
+  item: poison@kitchen
+- id: E013
+  t: 1375
+  clock: 1日目 22:55
+  kind: disoriented
+  place: e_cor
+  actors:
+  - enami
+  believed: w_cor
+  note: 暗い回廊で東西を取り違えた
+- id: E014
+  t: 1380
+  clock: 1日目 23:00
+  kind: reoriented
+  place: E1
+  actors:
+  - enami
+  why: 部屋の中が違う（寝台の荷物・窓の外）
+- id: E015
+  t: 1405
+  clock: 1日目 23:25
+  kind: take
+  place: billiard
+  actors:
+  - haijima
+  item: candlestick@billiard
+- id: E016
+  t: 1805
+  clock: 2日目 06:05
+  kind: murder
+  place: w_cor
+  actors:
+  - haijima
+  - togawa
+  killer: haijima
+  victim: togawa
+  method: blunt
+  weapon: candlestick@billiard
+  victim_awake: true
+  victim_saw_killer: true
+- id: E017
+  t: 1830
+  clock: 2日目 06:30
+  kind: take
+  place: library
+  actors:
+  - reiko
+  item: candlestick@library
+- id: E018
+  t: 1845
+  clock: 2日目 06:45
+  kind: discovery
+  place: w_cor
+  actors:
+  - shuichi
+  victim: togawa
+- id: E019
+  t: 1875
+  clock: 2日目 07:15
+  kind: exam
+  place: w_cor
+  actors:
+  - enami
+  victim: togawa
+  window:
+  - 1775
+  - 1835
+  said: 05:35から06:35のあいだ
+- id: E020
+  t: 1875
+  clock: 2日目 07:15
+  kind: pact
+  place: w_cor
+  actors:
+  - reiko
+  - kuga
+  note: 互いのことは黙っていようと目で約した
+- id: E021
+  t: 1875
+  clock: 2日目 07:15
+  kind: pact
+  place: w_cor
+  actors:
+  - enami
+  - haijima
+  note: 互いのことは黙っていようと目で約した
+- id: E022
+  t: 2000
+  clock: 2日目 09:20
+  kind: murder
+  place: billiard
+  actors:
+  - haijima
+  - kashiwagi
+  killer: haijima
+  victim: kashiwagi
+  method: blunt
+  weapon: candlestick@billiard
+  victim_awake: true
+  victim_saw_killer: true
+- id: E023
+  t: 2095
+  clock: 2日目 10:55
+  kind: discovery
+  place: billiard
+  actors:
+  - shuichi
+  victim: kashiwagi
+- id: E024
+  t: 2125
+  clock: 2日目 11:25
+  kind: exam
+  place: billiard
+  actors:
+  - enami
+  victim: kashiwagi
+  window:
+  - 1970
+  - 2030
+  said: 08:50から09:50のあいだ
+- id: E025
+  t: 2195
+  clock: 2日目 12:35
+  kind: poison_cup
+  place: dining
+  actors:
+  - shuichi
+  victim: haijima
+  item: poison@kitchen
+- id: E026
+  t: 2235
+  clock: 2日目 13:15
+  kind: drink_poison
+  place: dining
+  actors:
+  - haijima
+  poisoner: shuichi
+  note: 食事の杯を飲み干した
+- id: E027
+  t: 2290
+  clock: 2日目 14:10
+  kind: poison_death
+  place: dining
+  actors:
+  - haijima
+  victim: haijima
+  killer: shuichi
+  asleep: false
+- id: E028
+  t: 2290
+  clock: 2日目 14:10
+  kind: discovery
+  place: dining
+  actors:
+  - reiko
+  victim: haijima
+- id: E029
+  t: 2290
+  clock: 2日目 14:10
+  kind: resolve
+  place: billiard
+  actors:
+  - enami
+  note: 先にやらなければ、と決めた
+- id: E030
+  t: 2290
+  clock: 2日目 14:10
+  kind: resolve
+  place: hall
+  actors:
+  - kuga
+  note: 先にやらなければ、と決めた
+- id: E031
+  t: 2320
+  clock: 2日目 14:40
+  kind: exam
+  place: dining
+  actors:
+  - enami
+  victim: haijima
+  window:
+  - 2245
+  - 2305
+  said: 13:25から14:25のあいだ
+- id: E032
+  t: 2320
+  clock: 2日目 14:40
+  kind: pact
+  place: dining
+  actors:
+  - odagiri
+  - chihaya
+  note: 互いのことは黙っていようと目で約した
+- id: E033
+  t: 2580
+  clock: 2日目 19:00
+  kind: poison_cup
+  place: dining
+  actors:
+  - shuichi
+  victim: odagiri
+  item: poison@kitchen
+- id: E034
+  t: 2605
+  clock: 2日目 19:25
+  kind: poison_cup
+  place: dining
+  actors:
+  - enami
+  victim: chihaya
+  item: poison#enami
+- id: E035
+  t: 2625
+  clock: 2日目 19:45
+  kind: drink_poison
+  place: dining
+  actors:
+  - odagiri
+  poisoner: shuichi
+  note: 食事の杯を飲み干した
+- id: E036
+  t: 2625
+  clock: 2日目 19:45
+  kind: drink_poison
+  place: dining
+  actors:
+  - chihaya
+  poisoner: enami
+  note: 食事の杯を飲み干した
+- id: E037
+  t: 2650
+  clock: 2日目 20:10
+  kind: poison_death
+  place: dining
+  actors:
+  - odagiri
+  victim: odagiri
+  killer: shuichi
+  asleep: false
+- id: E038
+  t: 2650
+  clock: 2日目 20:10
+  kind: discovery
+  place: dining
+  actors:
+  - reiko
+  victim: odagiri
+- id: E039
+  t: 2655
+  clock: 2日目 20:15
+  kind: poison_death
+  place: E4
+  actors:
+  - chihaya
+  victim: chihaya
+  killer: enami
+  asleep: false
+- id: E040
+  t: 2680
+  clock: 2日目 20:40
+  kind: exam
+  place: dining
+  actors:
+  - enami
+  victim: odagiri
+  window:
+  - 2620
+  - 2680
+  said: 19:40から20:40のあいだ
+- id: E041
+  t: 2760
+  clock: 2日目 22:00
+  kind: knock
+  place: W3
+  actors:
+  - reiko
+  - shuichi
+- id: E042
+  t: 2760
+  clock: 2日目 22:00
+  kind: knock
+  place: W1
+  actors:
+  - kuga
+  - enami
+- id: E043
+  t: 2760
+  clock: 2日目 22:00
+  kind: open_door
+  place: W1
+  actors:
+  - enami
+  - kuga
+- id: E044
+  t: 2765
+  clock: 2日目 22:05
+  kind: knock
+  place: W3
+  actors:
+  - reiko
+  - shuichi
+- id: E045
+  t: 2765
+  clock: 2日目 22:05
+  kind: open_door
+  place: W3
+  actors:
+  - shuichi
+  - reiko
+- id: E046
+  t: 2765
+  clock: 2日目 22:05
+  kind: murder
+  place: W3
+  actors:
+  - reiko
+  - shuichi
+  killer: reiko
+  victim: shuichi
+  method: blunt
+  weapon: candlestick@library
+  victim_awake: true
+  victim_saw_killer: true
+- id: E047
+  t: 2775
+  clock: 2日目 22:15
+  kind: knock
+  place: W1
+  actors:
+  - reiko
+  - enami
+- id: E048
+  t: 2780
+  clock: 2日目 22:20
+  kind: knock
+  place: W1
+  actors:
+  - reiko
+  - enami
+- id: E049
+  t: 2780
+  clock: 2日目 22:20
+  kind: open_door
+  place: W1
+  actors:
+  - enami
+  - reiko
+- id: E050
+  t: 3340
+  clock: 3日目 07:40
+  kind: murder
+  place: hall
+  actors:
+  - reiko
+  - enami
+  killer: reiko
+  victim: enami
+  method: blunt
+  weapon: candlestick@library
+  victim_awake: true
+  victim_saw_killer: true
+- id: E051
+  t: 3375
+  clock: 3日目 08:15
+  kind: discovery
+  place: hall
+  actors:
+  - kuga
+  victim: enami
+- id: E052
+  t: 3690
+  clock: 3日目 13:30
+  kind: discovery
+  place: W3
+  actors:
+  - reiko
+  victim: shuichi
+- id: E053
+  t: 4075
+  clock: 3日目 19:55
+  kind: break_door
+  place: E4
+  actors:
+  - reiko
+  - kuga
+  note: 合鍵が見当たらず、扉を破った
+- id: E054
+  t: 4080
+  clock: 3日目 20:00
+  kind: discovery
+  place: E4
+  actors:
+  - reiko
+  victim: chihaya
+- id: E055
+  t: 4270
+  clock: 3日目 23:10
+  kind: disoriented
+  place: w_cor
+  actors:
+  - reiko
+  believed: e_cor
+  note: 暗い回廊で東西を取り違えた
+- id: E056
+  t: 4275
+  clock: 3日目 23:15
+  kind: reoriented
+  place: W3
+  actors:
+  - reiko
+  why: 部屋の中が違う（寝台の荷物・窓の外）
+- id: E057
+  t: 4740
+  clock: 4日目 07:00
+  kind: end
+  place: pier
+  actors:
+  - reiko
+  - kuga
+  note: 迎えの船
+statements:
+- id: S001
+  t: 1355
+  clock: 1日目 22:35
+  place: kitchen
+  speaker: kashiwagi
+  audience:
+  - shuichi
+  - reiko
+  - enami
+  - kuga
+  - haijima
+  - odagiri
+  - togawa
+  - chihaya
+  claims:
+  - place: 三号室
+    true_place: dining
+    t0: 1170
+    t1: 1215
+    'true': false
+    t0s: '19:30'
+    t1s: '20:15'
+    with: shuichi
+    lie_cover: S002
+    lie_motive: 仲間をかばう
+  - place: ホール
+    true_place: hall
+    t0: 1215
+    t1: 1320
+    'true': true
+    t0s: '20:15'
+    t1s: '22:00'
+  - place: 厨房
+    true_place: kitchen
+    t0: 1325
+    t1: 1355
+    'true': true
+    t0s: '22:00'
+    t1s: '22:45'
+  sighting:
+    subject: shuichi
+    place: 食堂
+    true_place: dining
+    t: '20:10'
+    'true': true
+  lie: true
+  hides:
+  - S002
+- id: S002
+  t: 1355
+  clock: 1日目 22:35
+  place: kitchen
+  speaker: shuichi
+  audience:
+  - kashiwagi
+  - reiko
+  - enami
+  - kuga
+  - haijima
+  - odagiri
+  - togawa
+  - chihaya
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 1170
+    t1: 1185
+    'true': true
+    t0s: '19:30'
+    t1s: '19:45'
+  - place: 三号室
+    true_place: kitchen
+    t0: 1185
+    t1: 1210
+    'true': false
+    lie_cover: E003
+    lie_motive: 殺人を隠す
+    t0s: '19:45'
+    t1s: '20:15'
+  - place: 三号室
+    true_place: dining
+    t0: 1210
+    t1: 1245
+    'true': false
+    lie_cover: E003
+    lie_motive: 殺人を隠す
+    t0s: '20:00'
+    t1s: '20:45'
+  - place: 厨房
+    true_place: kitchen
+    t0: 1345
+    t1: 1355
+    'true': true
+    t0s: '22:15'
+    t1s: '22:45'
+  lie: true
+  hides:
+  - E003
+  sighting:
+    subject: kashiwagi
+    place: 食堂
+    true_place: dining
+    t: '20:10'
+    'true': true
+- id: S003
+  t: 1355
+  clock: 1日目 22:35
+  place: kitchen
+  speaker: reiko
+  audience:
+  - kashiwagi
+  - shuichi
+  - enami
+  - kuga
+  - haijima
+  - odagiri
+  - togawa
+  - chihaya
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 1170
+    t1: 1185
+    'true': true
+    t0s: '19:30'
+    t1s: '19:45'
+  - place: 三号室
+    true_place: E3
+    t0: 1200
+    t1: 1330
+    'true': true
+    t0s: '20:00'
+    t1s: '22:15'
+- id: S004
+  t: 1355
+  clock: 1日目 22:35
+  place: kitchen
+  speaker: enami
+  audience:
+  - kashiwagi
+  - shuichi
+  - reiko
+  - kuga
+  - haijima
+  - odagiri
+  - togawa
+  - chihaya
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 1170
+    t1: 1185
+    'true': true
+    t0s: '19:30'
+    t1s: '19:45'
+  - place: 遊戯室
+    true_place: billiard
+    t0: 1190
+    t1: 1245
+    'true': true
+    t0s: '19:45'
+    t1s: '20:45'
+  - place: 一号室
+    true_place: W1
+    t0: 1255
+    t1: 1330
+    'true': true
+    t0s: '20:45'
+    t1s: '22:15'
+- id: S005
+  t: 1355
+  clock: 1日目 22:35
+  place: kitchen
+  speaker: kuga
+  audience:
+  - kashiwagi
+  - shuichi
+  - reiko
+  - enami
+  - haijima
+  - odagiri
+  - togawa
+  - chihaya
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 1170
+    t1: 1185
+    'true': true
+    t0s: '19:30'
+    t1s: '19:45'
+  - place: 一号室
+    true_place: E1
+    t0: 1200
+    t1: 1330
+    'true': true
+    t0s: '20:00'
+    t1s: '22:15'
+- id: S006
+  t: 1355
+  clock: 1日目 22:35
+  place: kitchen
+  speaker: haijima
+  audience:
+  - kashiwagi
+  - shuichi
+  - reiko
+  - enami
+  - kuga
+  - odagiri
+  - togawa
+  - chihaya
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 1170
+    t1: 1185
+    'true': true
+    t0s: '19:30'
+    t1s: '19:45'
+  - place: ホール
+    true_place: hall
+    t0: 1185
+    t1: 1200
+    'true': true
+    t0s: '19:45'
+    t1s: '20:00'
+  - place: 庭
+    true_place: garden
+    t0: 1200
+    t1: 1260
+    'true': true
+    t0s: '20:00'
+    t1s: '21:00'
+  - place: ホール
+    true_place: hall
+    t0: 1260
+    t1: 1330
+    'true': true
+    t0s: '21:00'
+    t1s: '22:15'
+  - place: 厨房
+    true_place: kitchen
+    t0: 1335
+    t1: 1355
+    'true': true
+    t0s: '22:15'
+    t1s: '22:45'
+  sighting:
+    subject: odagiri
+    place: 庭
+    true_place: garden
+    t: '20:15'
+    'true': true
+- id: S007
+  t: 1355
+  clock: 1日目 22:35
+  place: kitchen
+  speaker: odagiri
+  audience:
+  - kashiwagi
+  - shuichi
+  - reiko
+  - enami
+  - kuga
+  - haijima
+  - togawa
+  - chihaya
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 1170
+    t1: 1185
+    'true': true
+    t0s: '19:30'
+    t1s: '19:45'
+  - place: 図書室
+    true_place: library
+    t0: 1190
+    t1: 1215
+    'true': true
+    t0s: '19:45'
+    t1s: '20:15'
+  - place: 遊戯室
+    true_place: billiard
+    t0: 1220
+    t1: 1305
+    'true': true
+    t0s: '20:15'
+    t1s: '21:45'
+  - place: 二号室
+    true_place: E2
+    t0: 1320
+    t1: 1330
+    'true': true
+    t0s: '22:00'
+    t1s: '22:15'
+  sighting:
+    subject: haijima
+    place: 庭
+    true_place: garden
+    t: '20:15'
+    'true': true
+- id: S008
+  t: 1355
+  clock: 1日目 22:35
+  place: kitchen
+  speaker: togawa
+  audience:
+  - kashiwagi
+  - shuichi
+  - reiko
+  - enami
+  - kuga
+  - haijima
+  - odagiri
+  - chihaya
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 1170
+    t1: 1185
+    'true': true
+    t0s: '19:30'
+    t1s: '19:45'
+  - place: 遊戯室
+    true_place: billiard
+    t0: 1205
+    t1: 1245
+    'true': true
+    t0s: '20:00'
+    t1s: '20:45'
+  - place: 図書室
+    true_place: W4
+    t0: 1255
+    t1: 1275
+    'true': false
+    lie_cover: 気まぐれ
+    lie_motive: 気まぐれ
+    t0s: '20:45'
+    t1s: '21:15'
+  - place: ホール
+    true_place: hall
+    t0: 1285
+    t1: 1330
+    'true': true
+    t0s: '21:15'
+    t1s: '22:15'
+  - place: 厨房
+    true_place: kitchen
+    t0: 1335
+    t1: 1355
+    'true': true
+    t0s: '22:15'
+    t1s: '22:45'
+  lie: true
+  hides:
+  - 気まぐれ
+  - 偽の目撃
+  sighting:
+    subject: kashiwagi
+    place: 庭
+    true_place: garden
+    t: '22:30'
+    'true': false
+    fabricated: true
+- id: S009
+  t: 1355
+  clock: 1日目 22:35
+  place: kitchen
+  speaker: chihaya
+  audience:
+  - kashiwagi
+  - shuichi
+  - reiko
+  - enami
+  - kuga
+  - haijima
+  - odagiri
+  - togawa
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 1170
+    t1: 1185
+    'true': true
+    t0s: '19:30'
+    t1s: '19:45'
+  - place: 遊戯室
+    true_place: billiard
+    t0: 1190
+    t1: 1275
+    'true': true
+    t0s: '19:45'
+    t1s: '21:15'
+  - place: ホール
+    true_place: hall
+    t0: 1275
+    t1: 1305
+    'true': true
+    t0s: '21:15'
+    t1s: '21:45'
+  - place: 遊戯室
+    true_place: billiard
+    t0: 1305
+    t1: 1320
+    'true': true
+    t0s: '21:45'
+    t1s: '22:00'
+  - place: 厨房
+    true_place: kitchen
+    t0: 1340
+    t1: 1355
+    'true': true
+    t0s: '22:15'
+    t1s: '22:45'
+- id: S010
+  t: 1875
+  clock: 2日目 07:15
+  place: w_cor
+  speaker: kashiwagi
+  audience:
+  - shuichi
+  - reiko
+  - enami
+  - kuga
+  - haijima
+  - odagiri
+  - chihaya
+  claims:
+  - place: 執事室
+    true_place: srv_a
+    t0: 1360
+    t1: 1845
+    'true': true
+    t0s: '22:30'
+    t1s: 06:45
+- id: S011
+  t: 1875
+  clock: 2日目 07:15
+  place: w_cor
+  speaker: shuichi
+  audience:
+  - kashiwagi
+  - reiko
+  - enami
+  - kuga
+  - haijima
+  - odagiri
+  - chihaya
+  claims:
+  - place: 厨房
+    true_place: kitchen
+    t0: 1355
+    t1: 1370
+    'true': true
+    t0s: '22:30'
+    t1s: '23:00'
+  - place: 三号室
+    true_place: W3
+    t0: 1420
+    t1: 1845
+    'true': true
+    t0s: '23:30'
+    t1s: 06:45
+- id: S012
+  t: 1875
+  clock: 2日目 07:15
+  place: w_cor
+  speaker: reiko
+  audience:
+  - kashiwagi
+  - shuichi
+  - enami
+  - kuga
+  - haijima
+  - odagiri
+  - chihaya
+  claims:
+  - place: 三号室
+    true_place: E3
+    t0: 1380
+    t1: 1810
+    'true': true
+    t0s: '23:00'
+    t1s: 06:15
+  - place: 三号室
+    true_place: library
+    t0: 1820
+    t1: 1835
+    'true': false
+    lie_cover: E017
+    lie_motive: 凶器の入手を隠す
+    t0s: 06:15
+    t1s: 06:45
+  - place: 三号室
+    true_place: cliff
+    t0: 1840
+    t1: 1850
+    'true': false
+    lie_cover: E017
+    lie_motive: 凶器の入手を隠す
+    t0s: 06:30
+    t1s: 07:00
+  lie: true
+  hides:
+  - E017
+- id: S013
+  t: 1875
+  clock: 2日目 07:15
+  place: w_cor
+  speaker: enami
+  audience:
+  - kashiwagi
+  - shuichi
+  - reiko
+  - kuga
+  - haijima
+  - odagiri
+  - chihaya
+  claims:
+  - place: 二号室
+    true_place: W1
+    t0: 1400
+    t1: 1850
+    'true': false
+    t0s: '23:15'
+    t1s: 07:00
+    with: haijima
+    lie_cover: S015
+    lie_motive: 仲間をかばう
+  sighting:
+    subject: togawa
+    place: 回廊
+    true_place: gallery
+    t: '22:50'
+    'true': true
+  lie: true
+  hides:
+  - S015
+- id: S014
+  t: 1875
+  clock: 2日目 07:15
+  place: w_cor
+  speaker: kuga
+  audience:
+  - kashiwagi
+  - shuichi
+  - reiko
+  - enami
+  - haijima
+  - odagiri
+  - chihaya
+  claims:
+  - place: 一号室
+    true_place: E1
+    t0: 1380
+    t1: 1850
+    'true': true
+    t0s: '23:00'
+    t1s: 07:00
+- id: S015
+  t: 1875
+  clock: 2日目 07:15
+  place: w_cor
+  speaker: haijima
+  audience:
+  - kashiwagi
+  - shuichi
+  - reiko
+  - enami
+  - kuga
+  - odagiri
+  - chihaya
+  claims:
+  - place: 二号室
+    true_place: billiard
+    t0: 1365
+    t1: 1410
+    'true': false
+    lie_cover: E015
+    lie_motive: 凶器の入手を隠す
+    t0s: '22:45'
+    t1s: '23:30'
+  - place: 二号室
+    true_place: W2
+    t0: 1450
+    t1: 1805
+    'true': true
+    t0s: 00:00
+    t1s: 06:15
+  - place: 二号室
+    true_place: garden
+    t0: 1820
+    t1: 1850
+    'true': false
+    lie_cover: E016
+    lie_motive: 殺人を隠す
+    t0s: 06:15
+    t1s: 07:00
+  lie: true
+  hides:
+  - E015
+  - E016
+- id: S016
+  t: 1875
+  clock: 2日目 07:15
+  place: w_cor
+  speaker: odagiri
+  audience:
+  - kashiwagi
+  - shuichi
+  - reiko
+  - enami
+  - kuga
+  - haijima
+  - chihaya
+  claims:
+  - place: 遊戯室
+    true_place: billiard
+    t0: 1365
+    t1: 1405
+    'true': true
+    t0s: '22:45'
+    t1s: '23:30'
+  - place: 二号室
+    true_place: E2
+    t0: 1420
+    t1: 1850
+    'true': true
+    t0s: '23:30'
+    t1s: 07:00
+  sighting:
+    subject: shuichi
+    place: 回廊
+    true_place: gallery
+    t: '23:30'
+    'true': true
+- id: S017
+  t: 1875
+  clock: 2日目 07:15
+  place: w_cor
+  speaker: chihaya
+  audience:
+  - kashiwagi
+  - shuichi
+  - reiko
+  - enami
+  - kuga
+  - haijima
+  - odagiri
+  claims:
+  - place: 四号室
+    true_place: E4
+    t0: 1380
+    t1: 1815
+    'true': true
+    t0s: '23:00'
+    t1s: 06:15
+  - place: 食堂
+    true_place: dining
+    t0: 1830
+    t1: 1850
+    'true': true
+    t0s: 06:30
+    t1s: 07:00
+- id: S018
+  t: 2125
+  clock: 2日目 11:25
+  place: billiard
+  speaker: shuichi
+  audience:
+  - reiko
+  - enami
+  - kuga
+  - haijima
+  - odagiri
+  - chihaya
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 1900
+    t1: 1935
+    'true': true
+    t0s: 07:30
+    t1s: 08:15
+  - place: 遊戯室
+    true_place: billiard
+    t0: 2095
+    t1: 2125
+    'true': true
+    t0s: '10:45'
+    t1s: '11:30'
+  sighting:
+    subject: kuga
+    place: ホール
+    true_place: hall
+    t: 09:55
+    'true': true
+- id: S019
+  t: 2125
+  clock: 2日目 11:25
+  place: billiard
+  speaker: reiko
+  audience:
+  - shuichi
+  - enami
+  - kuga
+  - haijima
+  - odagiri
+  - chihaya
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 1900
+    t1: 2035
+    'true': true
+    t0s: 07:30
+    t1s: '10:00'
+  - place: 遊戯室
+    true_place: billiard
+    t0: 2105
+    t1: 2125
+    'true': true
+    t0s: '11:00'
+    t1s: '11:30'
+  sighting:
+    subject: haijima
+    place: ホール
+    true_place: hall
+    t: '10:30'
+    'true': true
+- id: S020
+  t: 2125
+  clock: 2日目 11:25
+  place: billiard
+  speaker: enami
+  audience:
+  - shuichi
+  - reiko
+  - kuga
+  - haijima
+  - odagiri
+  - chihaya
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 1890
+    t1: 1935
+    'true': true
+    t0s: 07:30
+    t1s: 08:15
+  - place: 遊戯室
+    true_place: billiard
+    t0: 1940
+    t1: 1950
+    'true': true
+    t0s: 08:15
+    t1s: 08:30
+  - place: 二号室
+    true_place: W1
+    t0: 1960
+    t1: 2100
+    'true': false
+    t0s: 08:30
+    t1s: '11:00'
+    with: haijima
+    lie_cover: S022
+    lie_motive: 仲間をかばう
+  - place: 遊戯室
+    true_place: billiard
+    t0: 2110
+    t1: 2125
+    'true': true
+    t0s: '11:00'
+    t1s: '11:30'
+  sighting:
+    subject: chihaya
+    place: ホール
+    true_place: hall
+    t: 08:15
+    'true': true
+  lie: true
+  hides:
+  - S022
+- id: S021
+  t: 2125
+  clock: 2日目 11:25
+  place: billiard
+  speaker: kuga
+  audience:
+  - shuichi
+  - reiko
+  - enami
+  - haijima
+  - odagiri
+  - chihaya
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 1900
+    t1: 1935
+    'true': true
+    t0s: 07:30
+    t1s: 08:15
+  - place: 一号室
+    true_place: E1
+    t0: 1950
+    t1: 2025
+    'true': true
+    t0s: 08:30
+    t1s: 09:45
+  - place: 食堂
+    true_place: dining
+    t0: 2040
+    t1: 2070
+    'true': true
+    t0s: '10:00'
+    t1s: '10:30'
+  - place: 一号室
+    true_place: E1
+    t0: 2085
+    t1: 2100
+    'true': true
+    t0s: '10:45'
+    t1s: '11:00'
+  - place: 遊戯室
+    true_place: billiard
+    t0: 2115
+    t1: 2125
+    'true': true
+    t0s: '11:15'
+    t1s: '11:30'
+  sighting:
+    subject: haijima
+    place: ホール
+    true_place: hall
+    t: '10:30'
+    'true': true
+- id: S022
+  t: 2125
+  clock: 2日目 11:25
+  place: billiard
+  speaker: haijima
+  audience:
+  - shuichi
+  - reiko
+  - enami
+  - kuga
+  - odagiri
+  - chihaya
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 1900
+    t1: 1995
+    'true': true
+    t0s: 07:30
+    t1s: 09:15
+  - place: 二号室
+    true_place: billiard
+    t0: 2000
+    t1: 2010
+    'true': false
+    lie_cover: E022
+    lie_motive: 殺人を隠す
+    t0s: 09:15
+    t1s: 09:30
+  - place: 二号室
+    true_place: library
+    t0: 2015
+    t1: 2070
+    'true': false
+    lie_cover: E022
+    lie_motive: 殺人を隠す
+    t0s: 09:30
+    t1s: '10:30'
+  - place: 二号室
+    true_place: W2
+    t0: 2085
+    t1: 2100
+    'true': true
+    t0s: '10:45'
+    t1s: '11:00'
+  - place: 遊戯室
+    true_place: billiard
+    t0: 2110
+    t1: 2125
+    'true': true
+    t0s: '11:00'
+    t1s: '11:30'
+  lie: true
+  hides:
+  - E022
+  sighting:
+    subject: kuga
+    place: ホール
+    true_place: hall
+    t: '10:30'
+    'true': true
+- id: S023
+  t: 2125
+  clock: 2日目 11:25
+  place: billiard
+  speaker: odagiri
+  audience:
+  - shuichi
+  - reiko
+  - enami
+  - kuga
+  - haijima
+  - chihaya
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 1900
+    t1: 1995
+    'true': true
+    t0s: 07:30
+    t1s: 09:15
+  - place: 二号室
+    true_place: E2
+    t0: 2010
+    t1: 2085
+    'true': true
+    t0s: 09:30
+    t1s: '10:45'
+  - place: 遊戯室
+    true_place: billiard
+    t0: 2105
+    t1: 2125
+    'true': true
+    t0s: '11:00'
+    t1s: '11:30'
+  sighting:
+    subject: haijima
+    place: ホール
+    true_place: hall
+    t: 09:15
+    'true': true
+- id: S024
+  t: 2125
+  clock: 2日目 11:25
+  place: billiard
+  speaker: chihaya
+  audience:
+  - shuichi
+  - reiko
+  - enami
+  - kuga
+  - haijima
+  - odagiri
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 1895
+    t1: 1935
+    'true': true
+    t0s: 07:30
+    t1s: 08:15
+  - place: 崖
+    true_place: cliff
+    t0: 1945
+    t1: 1970
+    'true': true
+    t0s: 08:15
+    t1s: 09:00
+  - place: 四号室
+    true_place: E4
+    t0: 1990
+    t1: 2100
+    'true': true
+    t0s: 09:00
+    t1s: '11:00'
+  - place: 遊戯室
+    true_place: billiard
+    t0: 2115
+    t1: 2125
+    'true': true
+    t0s: '11:15'
+    t1s: '11:30'
+  sighting:
+    subject: kashiwagi
+    place: 庭
+    true_place: garden
+    t: 08:50
+    'true': true
+- id: S025
+  t: 2320
+  clock: 2日目 14:40
+  place: dining
+  speaker: shuichi
+  audience:
+  - reiko
+  - enami
+  - kuga
+  - odagiri
+  - chihaya
+  claims:
+  - place: 遊戯室
+    true_place: billiard
+    t0: 2125
+    t1: 2170
+    'true': true
+    t0s: '11:15'
+    t1s: '12:15'
+  - place: 食堂
+    true_place: dining
+    t0: 2195
+    t1: 2320
+    'true': true
+    t0s: '12:30'
+    t1s: '14:45'
+  sighting:
+    subject: chihaya
+    place: ホール
+    true_place: hall
+    t: '13:55'
+    'true': true
+- id: S026
+  t: 2320
+  clock: 2日目 14:40
+  place: dining
+  speaker: reiko
+  audience:
+  - shuichi
+  - enami
+  - kuga
+  - odagiri
+  - chihaya
+  claims:
+  - place: 遊戯室
+    true_place: billiard
+    t0: 2125
+    t1: 2190
+    'true': true
+    t0s: '11:15'
+    t1s: '12:30'
+  - place: 食堂
+    true_place: dining
+    t0: 2195
+    t1: 2320
+    'true': true
+    t0s: '12:30'
+    t1s: '14:45'
+  sighting:
+    subject: odagiri
+    place: 食堂
+    true_place: dining
+    t: '12:35'
+    'true': true
+- id: S027
+  t: 2320
+  clock: 2日目 14:40
+  place: dining
+  speaker: enami
+  audience:
+  - shuichi
+  - reiko
+  - kuga
+  - odagiri
+  - chihaya
+  claims:
+  - place: 一号室
+    true_place: W1
+    t0: 2140
+    t1: 2190
+    'true': true
+    t0s: '11:30'
+    t1s: '12:30'
+  - place: 食堂
+    true_place: dining
+    t0: 2205
+    t1: 2235
+    'true': true
+    t0s: '12:45'
+    t1s: '13:15'
+  - place: 遊戯室
+    true_place: billiard
+    t0: 2255
+    t1: 2295
+    'true': true
+    t0s: '13:30'
+    t1s: '14:15'
+  - place: 食堂
+    true_place: dining
+    t0: 2300
+    t1: 2320
+    'true': true
+    t0s: '14:15'
+    t1s: '14:45'
+  sighting:
+    subject: kuga
+    place: ホール
+    true_place: hall
+    t: '13:15'
+    'true': true
+- id: S028
+  t: 2320
+  clock: 2日目 14:40
+  place: dining
+  speaker: kuga
+  audience:
+  - shuichi
+  - reiko
+  - enami
+  - odagiri
+  - chihaya
+  claims:
+  - place: ホール
+    true_place: hall
+    t0: 2130
+    t1: 2190
+    'true': true
+    t0s: '11:30'
+    t1s: '12:30'
+  - place: 食堂
+    true_place: dining
+    t0: 2190
+    t1: 2235
+    'true': true
+    t0s: '12:30'
+    t1s: '13:15'
+  - place: ホール
+    true_place: hall
+    t0: 2235
+    t1: 2295
+    'true': true
+    t0s: '13:15'
+    t1s: '14:15'
+  - place: 食堂
+    true_place: dining
+    t0: 2295
+    t1: 2320
+    'true': true
+    t0s: '14:15'
+    t1s: '14:45'
+  sighting:
+    subject: chihaya
+    place: ホール
+    true_place: hall
+    t: '13:35'
+    'true': true
+- id: S029
+  t: 2320
+  clock: 2日目 14:40
+  place: dining
+  speaker: odagiri
+  audience:
+  - shuichi
+  - reiko
+  - enami
+  - kuga
+  - chihaya
+  claims:
+  - place: 遊戯室
+    true_place: billiard
+    t0: 2125
+    t1: 2190
+    'true': true
+    t0s: '11:15'
+    t1s: '12:30'
+  - place: 食堂
+    true_place: dining
+    t0: 2195
+    t1: 2320
+    'true': true
+    t0s: '12:30'
+    t1s: '14:45'
+  sighting:
+    subject: haijima
+    place: 食堂
+    true_place: dining
+    t: '12:35'
+    'true': true
+- id: S030
+  t: 2320
+  clock: 2日目 14:40
+  place: dining
+  speaker: chihaya
+  audience:
+  - shuichi
+  - reiko
+  - enami
+  - kuga
+  - odagiri
+  claims:
+  - place: 庭
+    true_place: garden
+    t0: 2135
+    t1: 2150
+    'true': true
+    t0s: '11:30'
+    t1s: '12:00'
+  - place: 遊戯室
+    true_place: billiard
+    t0: 2150
+    t1: 2180
+    'true': true
+    t0s: '11:45'
+    t1s: '12:30'
+  - place: 食堂
+    true_place: dining
+    t0: 2195
+    t1: 2235
+    'true': true
+    t0s: '12:30'
+    t1s: '13:15'
+  - place: 遊戯室
+    true_place: billiard
+    t0: 2240
+    t1: 2255
+    'true': true
+    t0s: '13:15'
+    t1s: '13:45'
+  - place: ホール
+    true_place: hall
+    t0: 2255
+    t1: 2285
+    'true': true
+    t0s: '13:30'
+    t1s: '14:15'
+  - place: 食堂
+    true_place: dining
+    t0: 2305
+    t1: 2320
+    'true': true
+    t0s: '14:15'
+    t1s: '14:45'
+  sighting:
+    subject: kuga
+    place: ホール
+    true_place: hall
+    t: '13:35'
+    'true': true
+- id: S031
+  t: 2680
+  clock: 2日目 20:40
+  place: dining
+  speaker: shuichi
+  audience:
+  - reiko
+  - enami
+  - kuga
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 2320
+    t1: 2680
+    'true': true
+    t0s: '14:30'
+    t1s: '20:45'
+  sighting:
+    subject: odagiri
+    place: 食堂
+    true_place: dining
+    t: '19:50'
+    'true': true
+- id: S032
+  t: 2680
+  clock: 2日目 20:40
+  place: dining
+  speaker: reiko
+  audience:
+  - shuichi
+  - enami
+  - kuga
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 2320
+    t1: 2680
+    'true': true
+    t0s: '14:30'
+    t1s: '20:45'
+  sighting:
+    subject: shuichi
+    place: 食堂
+    true_place: dining
+    t: '19:50'
+    'true': true
+- id: S033
+  t: 2680
+  clock: 2日目 20:40
+  place: dining
+  speaker: enami
+  audience:
+  - shuichi
+  - reiko
+  - kuga
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 2320
+    t1: 2330
+    'true': true
+    t0s: '14:30'
+    t1s: '15:00'
+  - place: ホール
+    true_place: hall
+    t0: 2430
+    t1: 2470
+    'true': true
+    t0s: '16:30'
+    t1s: '17:15'
+  - place: 一号室
+    true_place: W1
+    t0: 2480
+    t1: 2580
+    'true': true
+    t0s: '17:15'
+    t1s: '19:00'
+  - place: 食堂
+    true_place: dining
+    t0: 2595
+    t1: 2680
+    'true': true
+    t0s: '19:15'
+    t1s: '20:45'
+  sighting:
+    subject: odagiri
+    place: 食堂
+    true_place: dining
+    t: '19:15'
+    'true': true
+- id: S034
+  t: 2680
+  clock: 2日目 20:40
+  place: dining
+  speaker: kuga
+  audience:
+  - shuichi
+  - reiko
+  - enami
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 2320
+    t1: 2390
+    'true': true
+    t0s: '14:30'
+    t1s: '16:00'
+  - place: 遊戯室
+    true_place: billiard
+    t0: 2395
+    t1: 2435
+    'true': true
+    t0s: '15:45'
+    t1s: '16:45'
+  - place: 図書室
+    true_place: library
+    t0: 2440
+    t1: 2525
+    'true': true
+    t0s: '16:30'
+    t1s: '18:15'
+  - place: ホール
+    true_place: hall
+    t0: 2525
+    t1: 2555
+    'true': true
+    t0s: '18:00'
+    t1s: '18:45'
+  - place: 一号室
+    true_place: E1
+    t0: 2565
+    t1: 2580
+    'true': true
+    t0s: '18:45'
+    t1s: '19:00'
+  - place: 食堂
+    true_place: dining
+    t0: 2595
+    t1: 2680
+    'true': true
+    t0s: '19:15'
+    t1s: '20:45'
+  sighting:
+    subject: odagiri
+    place: 食堂
+    true_place: dining
+    t: '19:15'
+    'true': true
+- id: S035
+  t: 3405
+  clock: 3日目 08:45
+  place: hall
+  speaker: reiko
+  audience:
+  - kuga
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 2680
+    t1: 2745
+    'true': true
+    t0s: '20:30'
+    t1s: '21:45'
+  - place: 一号室
+    true_place: W1
+    t0: 2780
+    t1: 2815
+    'true': true
+    t0s: '22:15'
+    t1s: '23:00'
+  - place: 三号室
+    true_place: E3
+    t0: 2830
+    t1: 3330
+    'true': true
+    t0s: '23:00'
+    t1s: 07:30
+  - place: 三号室
+    true_place: dining
+    t0: 3345
+    t1: 3375
+    'true': false
+    lie_cover: E050
+    lie_motive: 殺人を隠す
+    t0s: 07:45
+    t1s: 08:15
+  - place: ホール
+    true_place: hall
+    t0: 3375
+    t1: 3405
+    'true': true
+    t0s: 08:15
+    t1s: 08:45
+  lie: true
+  hides:
+  - E050
+  sighting:
+    subject: enami
+    place: 回廊
+    true_place: gallery
+    t: 07:35
+    'true': true
+- id: S036
+  t: 3405
+  clock: 3日目 08:45
+  place: hall
+  speaker: kuga
+  audience:
+  - reiko
+  claims:
+  - place: 食堂
+    true_place: dining
+    t0: 2680
+    t1: 2745
+    'true': true
+    t0s: '20:30'
+    t1s: '21:45'
+  - place: 一号室
+    true_place: W1
+    t0: 2760
+    t1: 2815
+    'true': true
+    t0s: '22:00'
+    t1s: '23:00'
+  - place: 一号室
+    true_place: E1
+    t0: 2830
+    t1: 3265
+    'true': true
+    t0s: '23:00'
+    t1s: 06:30
+  - place: 遊戯室
+    true_place: billiard
+    t0: 3280
+    t1: 3325
+    'true': true
+    t0s: 06:30
+    t1s: 07:30
+  - place: 食堂
+    true_place: dining
+    t0: 3335
+    t1: 3375
+    'true': true
+    t0s: 07:30
+    t1s: 08:15
+  - place: ホール
+    true_place: hall
+    t0: 3375
+    t1: 3405
+    'true': true
+    t0s: 08:15
+    t1s: 08:45
+  sighting:
+    subject: reiko
+    place: 回廊
+    true_place: gallery
+    t: '23:00'
+    'true': true
+- id: S037
+  t: 3720
+  clock: 3日目 14:00
+  place: W3
+  speaker: reiko
+  audience:
+  - kuga
+  claims:
+  - place: 三号室
+    true_place: E3
+    t0: 3420
+    t1: 3560
+    'true': true
+    t0s: 09:00
+    t1s: '11:30'
+  - place: 食堂
+    true_place: dining
+    t0: 3575
+    t1: 3675
+    'true': true
+    t0s: '11:30'
+    t1s: '13:15'
+  - place: 三号室
+    true_place: W3
+    t0: 3690
+    t1: 3720
+    'true': true
+    t0s: '13:30'
+    t1s: '14:00'
+- id: S038
+  t: 3720
+  clock: 3日目 14:00
+  place: W3
+  speaker: kuga
+  audience:
+  - reiko
+  claims:
+  - place: 一号室
+    true_place: E1
+    t0: 3420
+    t1: 3455
+    'true': true
+    t0s: 09:00
+    t1s: 09:45
+  - place: 遊戯室
+    true_place: billiard
+    t0: 3470
+    t1: 3485
+    'true': true
+    t0s: 09:45
+    t1s: '10:15'
+  - place: 一号室
+    true_place: E1
+    t0: 3500
+    t1: 3630
+    'true': true
+    t0s: '10:15'
+    t1s: '12:30'
+  - place: 食堂
+    true_place: dining
+    t0: 3645
+    t1: 3675
+    'true': true
+    t0s: '12:45'
+    t1s: '13:15'
+  - place: 三号室
+    true_place: W3
+    t0: 3690
+    t1: 3720
+    'true': true
+    t0s: '13:30'
+    t1s: '14:00'
+- id: S039
+  t: 4110
+  clock: 3日目 20:30
+  place: E4
+  speaker: reiko
+  audience:
+  - kuga
+  claims:
+  - place: ホール
+    true_place: hall
+    t0: 3745
+    t1: 3770
+    'true': true
+    t0s: '14:15'
+    t1s: '15:00'
+  - place: 三号室
+    true_place: E3
+    t0: 3780
+    t1: 3815
+    'true': true
+    t0s: '15:00'
+    t1s: '15:45'
+  - place: 庭
+    true_place: garden
+    t0: 3830
+    t1: 3875
+    'true': true
+    t0s: '15:45'
+    t1s: '16:45'
+  - place: 遊戯室
+    true_place: billiard
+    t0: 3875
+    t1: 3935
+    'true': true
+    t0s: '16:30'
+    t1s: '17:45'
+  - place: 三号室
+    true_place: E3
+    t0: 3950
+    t1: 4020
+    'true': true
+    t0s: '17:45'
+    t1s: '19:00'
+  - place: 食堂
+    true_place: dining
+    t0: 4035
+    t1: 4065
+    'true': true
+    t0s: '19:15'
+    t1s: '19:45'
+  - place: 四号室
+    true_place: E4
+    t0: 4080
+    t1: 4110
+    'true': true
+    t0s: '20:00'
+    t1s: '20:30'
+  sighting:
+    subject: kuga
+    place: 二階の廊下
+    true_place: e_cor
+    t: '19:00'
+    'true': true
+- id: S040
+  t: 4110
+  clock: 3日目 20:30
+  place: E4
+  speaker: kuga
+  audience:
+  - reiko
+  claims:
+  - place: 一号室
+    true_place: E1
+    t0: 3740
+    t1: 3785
+    'true': true
+    t0s: '14:15'
+    t1s: '15:15'
+  - place: 図書室
+    true_place: library
+    t0: 3795
+    t1: 3845
+    'true': true
+    t0s: '15:15'
+    t1s: '16:15'
+  - place: 一号室
+    true_place: E1
+    t0: 3855
+    t1: 4020
+    'true': true
+    t0s: '16:15'
+    t1s: '19:00'
+  - place: 食堂
+    true_place: dining
+    t0: 4035
+    t1: 4065
+    'true': true
+    t0s: '19:15'
+    t1s: '19:45'
+  - place: 四号室
+    true_place: E4
+    t0: 4080
+    t1: 4110
+    'true': true
+    t0s: '20:00'
+    t1s: '20:30'
+  sighting:
+    subject: reiko
+    place: 二階の廊下
+    true_place: e_cor
+    t: '19:00'
+    'true': true
+stays:
+  kashiwagi:
+  - place: hall
+    from: 1日目 15:00
+    to: 1日目 16:00
+  - place: dining
+    from: 1日目 16:00
+    to: 1日目 16:15
+  - place: hall
+    from: 1日目 16:15
+    to: 1日目 16:45
+  - place: dining
+    from: 1日目 16:45
+    to: 1日目 18:00
+  - place: kitchen
+    from: 1日目 18:00
+    to: 1日目 18:45
+  - place: garden
+    from: 1日目 18:45
+    to: 1日目 19:00
+  - place: hall
+    from: 1日目 19:00
+    to: 1日目 19:05
+  - place: dining
+    from: 1日目 19:05
+    to: 1日目 20:15
+  - place: hall
+    from: 1日目 20:15
+    to: 1日目 22:00
+  - place: dining
+    from: 1日目 22:00
+    to: 1日目 22:05
+  - place: kitchen
+    from: 1日目 22:05
+    to: 1日目 22:40
+  - place: srv_a
+    from: 1日目 22:40
+    to: 2日目 06:45
+  - place: kitchen
+    from: 2日目 06:45
+    to: 2日目 06:50
+  - place: dining
+    from: 2日目 06:50
+    to: 2日目 06:55
+  - place: hall
+    from: 2日目 06:55
+    to: 2日目 07:00
+  - place: gallery
+    from: 2日目 07:00
+    to: 2日目 07:05
+  - place: w_cor
+    from: 2日目 07:05
+    to: 2日目 07:20
+  - place: gallery
+    from: 2日目 07:20
+    to: 2日目 07:25
+  - place: hall
+    from: 2日目 07:25
+    to: 2日目 07:30
+  - place: dining
+    from: 2日目 07:30
+    to: 2日目 08:15
+  - place: hall
+    from: 2日目 08:15
+    to: 2日目 08:20
+  - place: library
+    from: 2日目 08:20
+    to: 2日目 08:50
+  - place: garden
+    from: 2日目 08:50
+    to: 2日目 08:55
+  - place: billiard
+    from: 2日目 08:55
+    to: 2日目 09:25
+  sudo:
+  - place: dining
+    from: 1日目 15:00
+    to: 1日目 15:05
+  - place: kitchen
+    from: 1日目 15:05
+    to: 1日目 19:00
+  - place: dining
+    from: 1日目 19:00
+    to: 1日目 19:45
+  - place: kitchen
+    from: 1日目 19:45
+    to: 1日目 20:00
+  shuichi:
+  - place: library
+    from: 1日目 15:00
+    to: 1日目 15:45
+  - place: hall
+    from: 1日目 15:45
+    to: 1日目 15:50
+  - place: gallery
+    from: 1日目 15:50
+    to: 1日目 15:55
+  - place: w_cor
+    from: 1日目 15:55
+    to: 1日目 16:00
+  - place: W3
+    from: 1日目 16:00
+    to: 1日目 16:45
+  - place: w_cor
+    from: 1日目 16:45
+    to: 1日目 16:50
+  - place: w_stair
+    from: 1日目 16:50
+    to: 1日目 16:55
+  - place: billiard
+    from: 1日目 16:55
+    to: 1日目 18:15
+  - place: garden
+    from: 1日目 18:15
+    to: 1日目 18:20
+  - place: library
+    from: 1日目 18:20
+    to: 1日目 18:45
+  - place: hall
+    from: 1日目 18:45
+    to: 1日目 18:50
+  - place: dining
+    from: 1日目 18:50
+    to: 1日目 19:45
+  - place: kitchen
+    from: 1日目 19:45
+    to: 1日目 20:10
+  - place: dining
+    from: 1日目 20:10
+    to: 1日目 20:45
+  - place: hall
+    from: 1日目 20:45
+    to: 1日目 20:50
+  - place: gallery
+    from: 1日目 20:50
+    to: 1日目 20:55
+  - place: w_cor
+    from: 1日目 20:55
+    to: 1日目 22:10
+  - place: gallery
+    from: 1日目 22:10
+    to: 1日目 22:15
+  - place: hall
+    from: 1日目 22:15
+    to: 1日目 22:20
+  - place: dining
+    from: 1日目 22:20
+    to: 1日目 22:25
+  - place: kitchen
+    from: 1日目 22:25
+    to: 1日目 22:50
+  - place: dining
+    from: 1日目 22:50
+    to: 1日目 22:55
+  - place: hall
+    from: 1日目 22:55
+    to: 1日目 23:00
+  - place: dining
+    from: 1日目 23:00
+    to: 1日目 23:05
+  - place: kitchen
+    from: 1日目 23:05
+    to: 1日目 23:10
+  - place: dining
+    from: 1日目 23:10
+    to: 1日目 23:15
+  - place: kitchen
+    from: 1日目 23:15
+    to: 1日目 23:20
+  - place: dining
+    from: 1日目 23:20
+    to: 1日目 23:25
+  - place: hall
+    from: 1日目 23:25
+    to: 1日目 23:30
+  - place: gallery
+    from: 1日目 23:30
+    to: 1日目 23:35
+  - place: w_cor
+    from: 1日目 23:35
+    to: 1日目 23:40
+  - place: W3
+    from: 1日目 23:40
+    to: 2日目 06:45
+  - place: w_cor
+    from: 2日目 06:45
+    to: 2日目 07:30
+  - place: gallery
+    from: 2日目 07:30
+    to: 2日目 07:35
+  - place: hall
+    from: 2日目 07:35
+    to: 2日目 07:40
+  - place: dining
+    from: 2日目 07:40
+    to: 2日目 08:15
+  - place: hall
+    from: 2日目 08:15
+    to: 2日目 08:20
+  - place: gallery
+    from: 2日目 08:20
+    to: 2日目 08:25
+  - place: hall
+    from: 2日目 08:25
+    to: 2日目 08:30
+  - place: gallery
+    from: 2日目 08:30
+    to: 2日目 08:35
+  - place: w_cor
+    from: 2日目 08:35
+    to: 2日目 08:40
+  - place: gallery
+    from: 2日目 08:40
+    to: 2日目 08:45
+  - place: hall
+    from: 2日目 08:45
+    to: 2日目 08:50
+  - place: dining
+    from: 2日目 08:50
+    to: 2日目 08:55
+  - place: hall
+    from: 2日目 08:55
+    to: 2日目 09:00
+  - place: gallery
+    from: 2日目 09:00
+    to: 2日目 09:05
+  - place: w_cor
+    from: 2日目 09:05
+    to: 2日目 09:15
+  - place: gallery
+    from: 2日目 09:15
+    to: 2日目 09:20
+  - place: w_cor
+    from: 2日目 09:20
+    to: 2日目 09:40
+  - place: gallery
+    from: 2日目 09:40
+    to: 2日目 09:45
+  - place: w_cor
+    from: 2日目 09:45
+    to: 2日目 09:55
+  - place: gallery
+    from: 2日目 09:55
+    to: 2日目 10:00
+  - place: w_cor
+    from: 2日目 10:00
+    to: 2日目 10:15
+  - place: gallery
+    from: 2日目 10:15
+    to: 2日目 10:20
+  - place: w_cor
+    from: 2日目 10:20
+    to: 2日目 10:40
+  - place: w_stair
+    from: 2日目 10:40
+    to: 2日目 10:45
+  - place: w_cor
+    from: 2日目 10:45
+    to: 2日目 10:50
+  - place: w_stair
+    from: 2日目 10:50
+    to: 2日目 10:55
+  - place: billiard
+    from: 2日目 10:55
+    to: 2日目 11:35
+  - place: w_stair
+    from: 2日目 11:35
+    to: 2日目 11:40
+  - place: w_cor
+    from: 2日目 11:40
+    to: 2日目 11:50
+  - place: w_stair
+    from: 2日目 11:50
+    to: 2日目 11:55
+  - place: billiard
+    from: 2日目 11:55
+    to: 2日目 12:10
+  - place: w_stair
+    from: 2日目 12:10
+    to: 2日目 12:15
+  - place: billiard
+    from: 2日目 12:15
+    to: 2日目 12:20
+  - place: w_stair
+    from: 2日目 12:20
+    to: 2日目 12:25
+  - place: billiard
+    from: 2日目 12:25
+    to: 2日目 12:30
+  - place: hall
+    from: 2日目 12:30
+    to: 2日目 12:35
+  - place: dining
+    from: 2日目 12:35
+    to: 2日目 13:45
+  - place: hall
+    from: 2日目 13:45
+    to: 2日目 13:50
+  - place: dining
+    from: 2日目 13:50
+    to: 2日目 13:55
+  - place: hall
+    from: 2日目 13:55
+    to: 2日目 14:00
+  - place: gallery
+    from: 2日目 14:00
+    to: 2日目 14:05
+  - place: w_cor
+    from: 2日目 14:05
+    to: 2日目 14:10
+  - place: W3
+    from: 2日目 14:10
+    to: 2日目 14:15
+  - place: w_cor
+    from: 2日目 14:15
+    to: 2日目 14:20
+  - place: gallery
+    from: 2日目 14:20
+    to: 2日目 14:25
+  - place: hall
+    from: 2日目 14:25
+    to: 2日目 14:30
+  - place: dining
+    from: 2日目 14:30
+    to: 2日目 14:50
+  - place: hall
+    from: 2日目 14:50
+    to: 2日目 14:55
+  - place: gallery
+    from: 2日目 14:55
+    to: 2日目 15:00
+  - place: hall
+    from: 2日目 15:00
+    to: 2日目 15:05
+  - place: dining
+    from: 2日目 15:05
+    to: 2日目 15:15
+  - place: hall
+    from: 2日目 15:15
+    to: 2日目 15:20
+  - place: gallery
+    from: 2日目 15:20
+    to: 2日目 15:25
+  - place: e_cor
+    from: 2日目 15:25
+    to: 2日目 15:30
+  - place: gallery
+    from: 2日目 15:30
+    to: 2日目 15:35
+  - place: e_cor
+    from: 2日目 15:35
+    to: 2日目 15:45
+  - place: gallery
+    from: 2日目 15:45
+    to: 2日目 15:50
+  - place: e_cor
+    from: 2日目 15:50
+    to: 2日目 15:55
+  - place: gallery
+    from: 2日目 15:55
+    to: 2日目 16:00
+  - place: hall
+    from: 2日目 16:00
+    to: 2日目 16:05
+  - place: dining
+    from: 2日目 16:05
+    to: 2日目 16:15
+  - place: hall
+    from: 2日目 16:15
+    to: 2日目 16:20
+  - place: dining
+    from: 2日目 16:20
+    to: 2日目 16:25
+  - place: hall
+    from: 2日目 16:25
+    to: 2日目 16:30
+  - place: gallery
+    from: 2日目 16:30
+    to: 2日目 16:35
+  - place: hall
+    from: 2日目 16:35
+    to: 2日目 16:40
+  - place: dining
+    from: 2日目 16:40
+    to: 2日目 16:55
+  - place: hall
+    from: 2日目 16:55
+    to: 2日目 17:00
+  - place: dining
+    from: 2日目 17:00
+    to: 2日目 17:15
+  - place: hall
+    from: 2日目 17:15
+    to: 2日目 17:20
+  - place: gallery
+    from: 2日目 17:20
+    to: 2日目 17:25
+  - place: e_cor
+    from: 2日目 17:25
+    to: 2日目 17:35
+  - place: gallery
+    from: 2日目 17:35
+    to: 2日目 17:40
+  - place: e_cor
+    from: 2日目 17:40
+    to: 2日目 17:50
+  - place: gallery
+    from: 2日目 17:50
+    to: 2日目 17:55
+  - place: hall
+    from: 2日目 17:55
+    to: 2日目 18:00
+  - place: dining
+    from: 2日目 18:00
+    to: 2日目 18:15
+  - place: hall
+    from: 2日目 18:15
+    to: 2日目 18:20
+  - place: gallery
+    from: 2日目 18:20
+    to: 2日目 18:25
+  - place: e_cor
+    from: 2日目 18:25
+    to: 2日目 18:50
+  - place: gallery
+    from: 2日目 18:50
+    to: 2日目 18:55
+  - place: hall
+    from: 2日目 18:55
+    to: 2日目 19:00
+  - place: dining
+    from: 2日目 19:00
+    to: 2日目 19:45
+  - place: hall
+    from: 2日目 19:45
+    to: 2日目 19:50
+  - place: dining
+    from: 2日目 19:50
+    to: 2日目 19:55
+  - place: hall
+    from: 2日目 19:55
+    to: 2日目 20:00
+  - place: gallery
+    from: 2日目 20:00
+    to: 2日目 20:05
+  - place: e_cor
+    from: 2日目 20:05
+    to: 2日目 20:10
+  - place: gallery
+    from: 2日目 20:10
+    to: 2日目 20:15
+  - place: hall
+    from: 2日目 20:15
+    to: 2日目 20:20
+  - place: dining
+    from: 2日目 20:20
+    to: 2日目 20:45
+  - place: hall
+    from: 2日目 20:45
+    to: 2日目 20:50
+  - place: gallery
+    from: 2日目 20:50
+    to: 2日目 20:55
+  - place: w_cor
+    from: 2日目 20:55
+    to: 2日目 21:00
+  - place: W3
+    from: 2日目 21:00
+    to: 2日目 22:10
+  reiko:
+  - place: gallery
+    from: 1日目 15:00
+    to: 1日目 15:05
+  - place: e_cor
+    from: 1日目 15:05
+    to: 1日目 15:10
+  - place: E3
+    from: 1日目 15:10
+    to: 1日目 16:30
+  - place: e_cor
+    from: 1日目 16:30
+    to: 1日目 16:35
+  - place: gallery
+    from: 1日目 16:35
+    to: 1日目 16:40
+  - place: hall
+    from: 1日目 16:40
+    to: 1日目 16:45
+  - place: billiard
+    from: 1日目 16:45
+    to: 1日目 18:15
+  - place: hall
+    from: 1日目 18:15
+    to: 1日目 18:20
+  - place: gallery
+    from: 1日目 18:20
+    to: 1日目 18:25
+  - place: e_cor
+    from: 1日目 18:25
+    to: 1日目 18:30
+  - place: E3
+    from: 1日目 18:30
+    to: 1日目 19:00
+  - place: e_cor
+    from: 1日目 19:00
+    to: 1日目 19:05
+  - place: gallery
+    from: 1日目 19:05
+    to: 1日目 19:10
+  - place: hall
+    from: 1日目 19:10
+    to: 1日目 19:15
+  - place: dining
+    from: 1日目 19:15
+    to: 1日目 19:45
+  - place: hall
+    from: 1日目 19:45
+    to: 1日目 19:50
+  - place: gallery
+    from: 1日目 19:50
+    to: 1日目 19:55
+  - place: e_cor
+    from: 1日目 19:55
+    to: 1日目 20:00
+  - place: E3
+    from: 1日目 20:00
+    to: 1日目 22:10
+  - place: e_cor
+    from: 1日目 22:10
+    to: 1日目 22:15
+  - place: gallery
+    from: 1日目 22:15
+    to: 1日目 22:20
+  - place: hall
+    from: 1日目 22:20
+    to: 1日目 22:25
+  - place: dining
+    from: 1日目 22:25
+    to: 1日目 22:30
+  - place: kitchen
+    from: 1日目 22:30
+    to: 1日目 22:40
+  - place: garden
+    from: 1日目 22:40
+    to: 1日目 22:45
+  - place: library
+    from: 1日目 22:45
+    to: 1日目 22:50
+  - place: e_stair
+    from: 1日目 22:50
+    to: 1日目 22:55
+  - place: e_cor
+    from: 1日目 22:55
+    to: 1日目 23:00
+  - place: E3
+    from: 1日目 23:00
+    to: 2日目 06:10
+  - place: e_cor
+    from: 2日目 06:10
+    to: 2日目 06:15
+  - place: e_stair
+    from: 2日目 06:15
+    to: 2日目 06:20
+  - place: library
+    from: 2日目 06:20
+    to: 2日目 06:35
+  - place: garden
+    from: 2日目 06:35
+    to: 2日目 06:40
+  - place: cliff
+    from: 2日目 06:40
+    to: 2日目 06:50
+  - place: garden
+    from: 2日目 06:50
+    to: 2日目 06:55
+  - place: hall
+    from: 2日目 06:55
+    to: 2日目 07:00
+  - place: gallery
+    from: 2日目 07:00
+    to: 2日目 07:05
+  - place: w_cor
+    from: 2日目 07:05
+    to: 2日目 07:30
+  - place: gallery
+    from: 2日目 07:30
+    to: 2日目 07:35
+  - place: hall
+    from: 2日目 07:35
+    to: 2日目 07:40
+  - place: dining
+    from: 2日目 07:40
+    to: 2日目 09:55
+  - place: hall
+    from: 2日目 09:55
+    to: 2日目 10:00
+  - place: gallery
+    from: 2日目 10:00
+    to: 2日目 11:00
+  - place: hall
+    from: 2日目 11:00
+    to: 2日目 11:05
+  - place: billiard
+    from: 2日目 11:05
+    to: 2日目 12:30
+  - place: hall
+    from: 2日目 12:30
+    to: 2日目 12:35
+  - place: dining
+    from: 2日目 12:35
+    to: 2日目 21:45
+  - place: hall
+    from: 2日目 21:45
+    to: 2日目 21:50
+  - place: gallery
+    from: 2日目 21:50
+    to: 2日目 21:55
+  - place: w_cor
+    from: 2日目 21:55
+    to: 2日目 22:05
+  - place: W3
+    from: 2日目 22:05
+    to: 2日目 22:10
+  - place: w_cor
+    from: 2日目 22:10
+    to: 2日目 22:20
+  - place: W1
+    from: 2日目 22:20
+    to: 2日目 22:55
+  - place: w_cor
+    from: 2日目 22:55
+    to: 2日目 23:00
+  - place: gallery
+    from: 2日目 23:00
+    to: 2日目 23:05
+  - place: e_cor
+    from: 2日目 23:05
+    to: 2日目 23:10
+  - place: E3
+    from: 2日目 23:10
+    to: 3日目 07:30
+  - place: e_cor
+    from: 3日目 07:30
+    to: 3日目 07:35
+  - place: gallery
+    from: 3日目 07:35
+    to: 3日目 07:40
+  - place: hall
+    from: 3日目 07:40
+    to: 3日目 07:45
+  - place: dining
+    from: 3日目 07:45
+    to: 3日目 08:15
+  - place: hall
+    from: 3日目 08:15
+    to: 3日目 08:50
+  - place: gallery
+    from: 3日目 08:50
+    to: 3日目 08:55
+  - place: e_cor
+    from: 3日目 08:55
+    to: 3日目 09:00
+  - place: E3
+    from: 3日目 09:00
+    to: 3日目 11:20
+  - place: e_cor
+    from: 3日目 11:20
+    to: 3日目 11:25
+  - place: gallery
+    from: 3日目 11:25
+    to: 3日目 11:30
+  - place: hall
+    from: 3日目 11:30
+    to: 3日目 11:35
+  - place: dining
+    from: 3日目 11:35
+    to: 3日目 13:15
+  - place: hall
+    from: 3日目 13:15
+    to: 3日目 13:20
+  - place: gallery
+    from: 3日目 13:20
+    to: 3日目 13:25
+  - place: w_cor
+    from: 3日目 13:25
+    to: 3日目 13:30
+  - place: W3
+    from: 3日目 13:30
+    to: 3日目 14:05
+  - place: w_cor
+    from: 3日目 14:05
+    to: 3日目 14:10
+  - place: gallery
+    from: 3日目 14:10
+    to: 3日目 14:15
+  - place: e_cor
+    from: 3日目 14:15
+    to: 3日目 14:20
+  - place: gallery
+    from: 3日目 14:20
+    to: 3日目 14:25
+  - place: hall
+    from: 3日目 14:25
+    to: 3日目 14:50
+  - place: gallery
+    from: 3日目 14:50
+    to: 3日目 14:55
+  - place: e_cor
+    from: 3日目 14:55
+    to: 3日目 15:00
+  - place: E3
+    from: 3日目 15:00
+    to: 3日目 15:35
+  - place: e_cor
+    from: 3日目 15:35
+    to: 3日目 15:40
+  - place: gallery
+    from: 3日目 15:40
+    to: 3日目 15:45
+  - place: hall
+    from: 3日目 15:45
+    to: 3日目 15:50
+  - place: garden
+    from: 3日目 15:50
+    to: 3日目 16:35
+  - place: billiard
+    from: 3日目 16:35
+    to: 3日目 17:35
+  - place: hall
+    from: 3日目 17:35
+    to: 3日目 17:40
+  - place: gallery
+    from: 3日目 17:40
+    to: 3日目 17:45
+  - place: e_cor
+    from: 3日目 17:45
+    to: 3日目 17:50
+  - place: E3
+    from: 3日目 17:50
+    to: 3日目 19:00
+  - place: e_cor
+    from: 3日目 19:00
+    to: 3日目 19:05
+  - place: gallery
+    from: 3日目 19:05
+    to: 3日目 19:10
+  - place: hall
+    from: 3日目 19:10
+    to: 3日目 19:15
+  - place: dining
+    from: 3日目 19:15
+    to: 3日目 19:45
+  - place: hall
+    from: 3日目 19:45
+    to: 3日目 19:50
+  - place: gallery
+    from: 3日目 19:50
+    to: 3日目 19:55
+  - place: e_cor
+    from: 3日目 19:55
+    to: 3日目 20:00
+  - place: E4
+    from: 3日目 20:00
+    to: 3日目 20:35
+  - place: e_cor
+    from: 3日目 20:35
+    to: 3日目 20:40
+  - place: gallery
+    from: 3日目 20:40
+    to: 3日目 20:45
+  - place: hall
+    from: 3日目 20:45
+    to: 3日目 21:20
+  - place: billiard
+    from: 3日目 21:20
+    to: 3日目 22:20
+  - place: hall
+    from: 3日目 22:20
+    to: 3日目 22:25
+  - place: dining
+    from: 3日目 22:25
+    to: 3日目 23:00
+  - place: hall
+    from: 3日目 23:00
+    to: 3日目 23:05
+  - place: gallery
+    from: 3日目 23:05
+    to: 3日目 23:10
+  - place: w_cor
+    believed: e_cor
+    from: 3日目 23:10
+    to: 3日目 23:15
+  - place: W3
+    from: 3日目 23:15
+    to: 3日目 23:20
+  - place: w_cor
+    from: 3日目 23:20
+    to: 3日目 23:25
+  - place: gallery
+    from: 3日目 23:25
+    to: 3日目 23:30
+  - place: e_cor
+    from: 3日目 23:30
+    to: 3日目 23:35
+  - place: E3
+    from: 3日目 23:35
+    to: 4日目 07:00
+  enami:
+  - place: library
+    from: 1日目 15:00
+    to: 1日目 16:00
+  - place: hall
+    from: 1日目 16:00
+    to: 1日目 16:05
+  - place: gallery
+    from: 1日目 16:05
+    to: 1日目 16:10
+  - place: w_cor
+    from: 1日目 16:10
+    to: 1日目 16:15
+  - place: W1
+    from: 1日目 16:15
+    to: 1日目 16:30
+  - place: w_cor
+    from: 1日目 16:30
+    to: 1日目 16:35
+  - place: w_stair
+    from: 1日目 16:35
+    to: 1日目 16:40
+  - place: billiard
+    from: 1日目 16:40
+    to: 1日目 17:15
+  - place: hall
+    from: 1日目 17:15
+    to: 1日目 18:45
+  - place: gallery
+    from: 1日目 18:45
+    to: 1日目 18:50
+  - place: w_cor
+    from: 1日目 18:50
+    to: 1日目 18:55
+  - place: W1
+    from: 1日目 18:55
+    to: 1日目 19:00
+  - place: w_cor
+    from: 1日目 19:00
+    to: 1日目 19:05
+  - place: gallery
+    from: 1日目 19:05
+    to: 1日目 19:10
+  - place: hall
+    from: 1日目 19:10
+    to: 1日目 19:15
+  - place: dining
+    from: 1日目 19:15
+    to: 1日目 19:45
+  - place: hall
+    from: 1日目 19:45
+    to: 1日目 19:50
+  - place: billiard
+    from: 1日目 19:50
+    to: 1日目 20:45
+  - place: w_stair
+    from: 1日目 20:45
+    to: 1日目 20:50
+  - place: w_cor
+    from: 1日目 20:50
+    to: 1日目 20:55
+  - place: W1
+    from: 1日目 20:55
+    to: 1日目 22:10
+  - place: w_cor
+    from: 1日目 22:10
+    to: 1日目 22:15
+  - place: gallery
+    from: 1日目 22:15
+    to: 1日目 22:20
+  - place: hall
+    from: 1日目 22:20
+    to: 1日目 22:25
+  - place: dining
+    from: 1日目 22:25
+    to: 1日目 22:30
+  - place: kitchen
+    from: 1日目 22:30
+    to: 1日目 22:40
+  - place: dining
+    from: 1日目 22:40
+    to: 1日目 22:45
+  - place: hall
+    from: 1日目 22:45
+    to: 1日目 22:50
+  - place: gallery
+    from: 1日目 22:50
+    to: 1日目 22:55
+  - place: e_cor
+    believed: w_cor
+    from: 1日目 22:55
+    to: 1日目 23:00
+  - place: E1
+    from: 1日目 23:00
+    to: 1日目 23:05
+  - place: e_cor
+    from: 1日目 23:05
+    to: 1日目 23:10
+  - place: gallery
+    from: 1日目 23:10
+    to: 1日目 23:15
+  - place: w_cor
+    from: 1日目 23:15
+    to: 1日目 23:20
+  - place: W1
+    from: 1日目 23:20
+    to: 2日目 06:50
+  - place: w_cor
+    from: 2日目 06:50
+    to: 2日目 07:20
+  - place: gallery
+    from: 2日目 07:20
+    to: 2日目 07:25
+  - place: hall
+    from: 2日目 07:25
+    to: 2日目 07:30
+  - place: dining
+    from: 2日目 07:30
+    to: 2日目 08:15
+  - place: hall
+    from: 2日目 08:15
+    to: 2日目 08:20
+  - place: billiard
+    from: 2日目 08:20
+    to: 2日目 08:30
+  - place: w_stair
+    from: 2日目 08:30
+    to: 2日目 08:35
+  - place: w_cor
+    from: 2日目 08:35
+    to: 2日目 08:40
+  - place: W1
+    from: 2日目 08:40
+    to: 2日目 11:00
+  - place: w_cor
+    from: 2日目 11:00
+    to: 2日目 11:05
+  - place: w_stair
+    from: 2日目 11:05
+    to: 2日目 11:10
+  - place: billiard
+    from: 2日目 11:10
+    to: 2日目 11:30
+  - place: w_stair
+    from: 2日目 11:30
+    to: 2日目 11:35
+  - place: w_cor
+    from: 2日目 11:35
+    to: 2日目 11:40
+  - place: W1
+    from: 2日目 11:40
+    to: 2日目 12:30
+  - place: w_cor
+    from: 2日目 12:30
+    to: 2日目 12:35
+  - place: gallery
+    from: 2日目 12:35
+    to: 2日目 12:40
+  - place: hall
+    from: 2日目 12:40
+    to: 2日目 12:45
+  - place: dining
+    from: 2日目 12:45
+    to: 2日目 13:15
+  - place: hall
+    from: 2日目 13:15
+    to: 2日目 13:20
+  - place: gallery
+    from: 2日目 13:20
+    to: 2日目 13:25
+  - place: w_cor
+    from: 2日目 13:25
+    to: 2日目 13:30
+  - place: w_stair
+    from: 2日目 13:30
+    to: 2日目 13:35
+  - place: billiard
+    from: 2日目 13:35
+    to: 2日目 14:15
+  - place: hall
+    from: 2日目 14:15
+    to: 2日目 14:20
+  - place: dining
+    from: 2日目 14:20
+    to: 2日目 14:50
+  - place: hall
+    from: 2日目 14:50
+    to: 2日目 14:55
+  - place: gallery
+    from: 2日目 14:55
+    to: 2日目 15:00
+  - place: hall
+    from: 2日目 15:00
+    to: 2日目 15:05
+  - place: gallery
+    from: 2日目 15:05
+    to: 2日目 15:10
+  - place: e_cor
+    from: 2日目 15:10
+    to: 2日目 16:25
+  - place: gallery
+    from: 2日目 16:25
+    to: 2日目 16:30
+  - place: hall
+    from: 2日目 16:30
+    to: 2日目 17:10
+  - place: gallery
+    from: 2日目 17:10
+    to: 2日目 17:15
+  - place: w_cor
+    from: 2日目 17:15
+    to: 2日目 17:20
+  - place: W1
+    from: 2日目 17:20
+    to: 2日目 19:00
+  - place: w_cor
+    from: 2日目 19:00
+    to: 2日目 19:05
+  - place: gallery
+    from: 2日目 19:05
+    to: 2日目 19:10
+  - place: hall
+    from: 2日目 19:10
+    to: 2日目 19:15
+  - place: dining
+    from: 2日目 19:15
+    to: 2日目 20:45
+  - place: hall
+    from: 2日目 20:45
+    to: 2日目 20:50
+  - place: gallery
+    from: 2日目 20:50
+    to: 2日目 20:55
+  - place: w_cor
+    from: 2日目 20:55
+    to: 2日目 21:00
+  - place: W1
+    from: 2日目 21:00
+    to: 2日目 21:15
+  - place: w_cor
+    from: 2日目 21:15
+    to: 2日目 21:20
+  - place: gallery
+    from: 2日目 21:20
+    to: 2日目 21:25
+  - place: hall
+    from: 2日目 21:25
+    to: 2日目 21:45
+  - place: gallery
+    from: 2日目 21:45
+    to: 2日目 21:50
+  - place: w_cor
+    from: 2日目 21:50
+    to: 2日目 21:55
+  - place: W1
+    from: 2日目 21:55
+    to: 3日目 07:30
+  - place: w_cor
+    from: 3日目 07:30
+    to: 3日目 07:35
+  - place: gallery
+    from: 3日目 07:35
+    to: 3日目 07:40
+  - place: hall
+    from: 3日目 07:40
+    to: 3日目 07:45
+  kuga:
+  - place: garden
+    from: 1日目 15:00
+    to: 1日目 15:30
+  - place: hall
+    from: 1日目 15:30
+    to: 1日目 15:35
+  - place: dining
+    from: 1日目 15:35
+    to: 1日目 17:00
+  - place: hall
+    from: 1日目 17:00
+    to: 1日目 17:05
+  - place: gallery
+    from: 1日目 17:05
+    to: 1日目 17:10
+  - place: e_cor
+    from: 1日目 17:10
+    to: 1日目 17:15
+  - place: E1
+    from: 1日目 17:15
+    to: 1日目 17:30
+  - place: e_cor
+    from: 1日目 17:30
+    to: 1日目 17:35
+  - place: gallery
+    from: 1日目 17:35
+    to: 1日目 17:40
+  - place: hall
+    from: 1日目 17:40
+    to: 1日目 17:45
+  - place: garden
+    from: 1日目 17:45
+    to: 1日目 17:50
+  - place: pier
+    from: 1日目 17:50
+    to: 1日目 18:15
+  - place: garden
+    from: 1日目 18:15
+    to: 1日目 18:20
+  - place: library
+    from: 1日目 18:20
+    to: 1日目 18:25
+  - place: e_stair
+    from: 1日目 18:25
+    to: 1日目 18:30
+  - place: e_cor
+    from: 1日目 18:30
+    to: 1日目 18:35
+  - place: E1
+    from: 1日目 18:35
+    to: 1日目 19:00
+  - place: e_cor
+    from: 1日目 19:00
+    to: 1日目 19:05
+  - place: gallery
+    from: 1日目 19:05
+    to: 1日目 19:10
+  - place: hall
+    from: 1日目 19:10
+    to: 1日目 19:15
+  - place: dining
+    from: 1日目 19:15
+    to: 1日目 19:45
+  - place: hall
+    from: 1日目 19:45
+    to: 1日目 19:50
+  - place: gallery
+    from: 1日目 19:50
+    to: 1日目 19:55
+  - place: e_cor
+    from: 1日目 19:55
+    to: 1日目 20:00
+  - place: E1
+    from: 1日目 20:00
+    to: 1日目 22:10
+  - place: e_cor
+    from: 1日目 22:10
+    to: 1日目 22:15
+  - place: gallery
+    from: 1日目 22:15
+    to: 1日目 22:20
+  - place: hall
+    from: 1日目 22:20
+    to: 1日目 22:25
+  - place: dining
+    from: 1日目 22:25
+    to: 1日目 22:30
+  - place: kitchen
+    from: 1日目 22:30
+    to: 1日目 22:40
+  - place: garden
+    from: 1日目 22:40
+    to: 1日目 22:45
+  - place: library
+    from: 1日目 22:45
+    to: 1日目 22:50
+  - place: e_stair
+    from: 1日目 22:50
+    to: 1日目 22:55
+  - place: e_cor
+    from: 1日目 22:55
+    to: 1日目 23:00
+  - place: E1
+    from: 1日目 23:00
+    to: 2日目 06:50
+  - place: e_cor
+    from: 2日目 06:50
+    to: 2日目 06:55
+  - place: gallery
+    from: 2日目 06:55
+    to: 2日目 07:00
+  - place: w_cor
+    from: 2日目 07:00
+    to: 2日目 07:20
+  - place: gallery
+    from: 2日目 07:20
+    to: 2日目 07:25
+  - place: e_cor
+    from: 2日目 07:25
+    to: 2日目 07:30
+  - place: gallery
+    from: 2日目 07:30
+    to: 2日目 07:35
+  - place: hall
+    from: 2日目 07:35
+    to: 2日目 07:40
+  - place: dining
+    from: 2日目 07:40
+    to: 2日目 08:15
+  - place: hall
+    from: 2日目 08:15
+    to: 2日目 08:20
+  - place: gallery
+    from: 2日目 08:20
+    to: 2日目 08:25
+  - place: e_cor
+    from: 2日目 08:25
+    to: 2日目 08:30
+  - place: E1
+    from: 2日目 08:30
+    to: 2日目 09:45
+  - place: e_cor
+    from: 2日目 09:45
+    to: 2日目 09:50
+  - place: gallery
+    from: 2日目 09:50
+    to: 2日目 09:55
+  - place: hall
+    from: 2日目 09:55
+    to: 2日目 10:00
+  - place: dining
+    from: 2日目 10:00
+    to: 2日目 10:30
+  - place: hall
+    from: 2日目 10:30
+    to: 2日目 10:35
+  - place: gallery
+    from: 2日目 10:35
+    to: 2日目 10:40
+  - place: e_cor
+    from: 2日目 10:40
+    to: 2日目 10:45
+  - place: E1
+    from: 2日目 10:45
+    to: 2日目 11:00
+  - place: e_cor
+    from: 2日目 11:00
+    to: 2日目 11:05
+  - place: gallery
+    from: 2日目 11:05
+    to: 2日目 11:10
+  - place: hall
+    from: 2日目 11:10
+    to: 2日目 11:15
+  - place: billiard
+    from: 2日目 11:15
+    to: 2日目 11:30
+  - place: hall
+    from: 2日目 11:30
+    to: 2日目 12:30
+  - place: dining
+    from: 2日目 12:30
+    to: 2日目 13:15
+  - place: hall
+    from: 2日目 13:15
+    to: 2日目 14:15
+  - place: dining
+    from: 2日目 14:15
+    to: 2日目 15:50
+  - place: hall
+    from: 2日目 15:50
+    to: 2日目 15:55
+  - place: billiard
+    from: 2日目 15:55
+    to: 2日目 16:35
+  - place: garden
+    from: 2日目 16:35
+    to: 2日目 16:40
+  - place: library
+    from: 2日目 16:40
+    to: 2日目 18:05
+  - place: hall
+    from: 2日目 18:05
+    to: 2日目 18:35
+  - place: gallery
+    from: 2日目 18:35
+    to: 2日目 18:40
+  - place: e_cor
+    from: 2日目 18:40
+    to: 2日目 18:45
+  - place: E1
+    from: 2日目 18:45
+    to: 2日目 19:00
+  - place: e_cor
+    from: 2日目 19:00
+    to: 2日目 19:05
+  - place: gallery
+    from: 2日目 19:05
+    to: 2日目 19:10
+  - place: hall
+    from: 2日目 19:10
+    to: 2日目 19:15
+  - place: dining
+    from: 2日目 19:15
+    to: 2日目 21:45
+  - place: hall
+    from: 2日目 21:45
+    to: 2日目 21:50
+  - place: gallery
+    from: 2日目 21:50
+    to: 2日目 21:55
+  - place: w_cor
+    from: 2日目 21:55
+    to: 2日目 22:00
+  - place: W1
+    from: 2日目 22:00
+    to: 2日目 22:55
+  - place: w_cor
+    from: 2日目 22:55
+    to: 2日目 23:00
+  - place: gallery
+    from: 2日目 23:00
+    to: 2日目 23:05
+  - place: e_cor
+    from: 2日目 23:05
+    to: 2日目 23:10
+  - place: E1
+    from: 2日目 23:10
+    to: 3日目 06:25
+  - place: e_cor
+    from: 3日目 06:25
+    to: 3日目 06:30
+  - place: gallery
+    from: 3日目 06:30
+    to: 3日目 06:35
+  - place: hall
+    from: 3日目 06:35
+    to: 3日目 06:40
+  - place: billiard
+    from: 3日目 06:40
+    to: 3日目 07:25
+  - place: garden
+    from: 3日目 07:25
+    to: 3日目 07:30
+  - place: hall
+    from: 3日目 07:30
+    to: 3日目 07:35
+  - place: dining
+    from: 3日目 07:35
+    to: 3日目 08:15
+  - place: hall
+    from: 3日目 08:15
+    to: 3日目 08:50
+  - place: gallery
+    from: 3日目 08:50
+    to: 3日目 08:55
+  - place: e_cor
+    from: 3日目 08:55
+    to: 3日目 09:00
+  - place: E1
+    from: 3日目 09:00
+    to: 3日目 09:35
+  - place: e_cor
+    from: 3日目 09:35
+    to: 3日目 09:40
+  - place: gallery
+    from: 3日目 09:40
+    to: 3日目 09:45
+  - place: hall
+    from: 3日目 09:45
+    to: 3日目 09:50
+  - place: billiard
+    from: 3日目 09:50
+    to: 3日目 10:05
+  - place: hall
+    from: 3日目 10:05
+    to: 3日目 10:10
+  - place: gallery
+    from: 3日目 10:10
+    to: 3日目 10:15
+  - place: e_cor
+    from: 3日目 10:15
+    to: 3日目 10:20
+  - place: E1
+    from: 3日目 10:20
+    to: 3日目 12:30
+  - place: e_cor
+    from: 3日目 12:30
+    to: 3日目 12:35
+  - place: gallery
+    from: 3日目 12:35
+    to: 3日目 12:40
+  - place: hall
+    from: 3日目 12:40
+    to: 3日目 12:45
+  - place: dining
+    from: 3日目 12:45
+    to: 3日目 13:15
+  - place: hall
+    from: 3日目 13:15
+    to: 3日目 13:20
+  - place: gallery
+    from: 3日目 13:20
+    to: 3日目 13:25
+  - place: w_cor
+    from: 3日目 13:25
+    to: 3日目 13:30
+  - place: W3
+    from: 3日目 13:30
+    to: 3日目 14:05
+  - place: w_cor
+    from: 3日目 14:05
+    to: 3日目 14:10
+  - place: gallery
+    from: 3日目 14:10
+    to: 3日目 14:15
+  - place: e_cor
+    from: 3日目 14:15
+    to: 3日目 14:20
+  - place: E1
+    from: 3日目 14:20
+    to: 3日目 15:05
+  - place: e_cor
+    from: 3日目 15:05
+    to: 3日目 15:10
+  - place: e_stair
+    from: 3日目 15:10
+    to: 3日目 15:15
+  - place: library
+    from: 3日目 15:15
+    to: 3日目 16:05
+  - place: e_stair
+    from: 3日目 16:05
+    to: 3日目 16:10
+  - place: e_cor
+    from: 3日目 16:10
+    to: 3日目 16:15
+  - place: E1
+    from: 3日目 16:15
+    to: 3日目 16:50
+  - place: e_cor
+    from: 3日目 16:50
+    to: 3日目 16:55
+  - place: gallery
+    from: 3日目 16:55
+    to: 3日目 17:00
+  - place: hall
+    from: 3日目 17:00
+    to: 3日目 17:05
+  - place: gallery
+    from: 3日目 17:05
+    to: 3日目 17:10
+  - place: e_cor
+    from: 3日目 17:10
+    to: 3日目 17:15
+  - place: E1
+    from: 3日目 17:15
+    to: 3日目 19:00
+  - place: e_cor
+    from: 3日目 19:00
+    to: 3日目 19:05
+  - place: gallery
+    from: 3日目 19:05
+    to: 3日目 19:10
+  - place: hall
+    from: 3日目 19:10
+    to: 3日目 19:15
+  - place: dining
+    from: 3日目 19:15
+    to: 3日目 19:45
+  - place: hall
+    from: 3日目 19:45
+    to: 3日目 19:50
+  - place: gallery
+    from: 3日目 19:50
+    to: 3日目 19:55
+  - place: e_cor
+    from: 3日目 19:55
+    to: 3日目 20:00
+  - place: E4
+    from: 3日目 20:00
+    to: 3日目 20:35
+  - place: e_cor
+    from: 3日目 20:35
+    to: 3日目 20:40
+  - place: E1
+    from: 3日目 20:40
+    to: 4日目 07:00
+  haijima:
+  - place: library
+    from: 1日目 15:00
+    to: 1日目 16:30
+  - place: garden
+    from: 1日目 16:30
+    to: 1日目 17:00
+  - place: billiard
+    from: 1日目 17:00
+    to: 1日目 18:00
+  - place: garden
+    from: 1日目 18:00
+    to: 1日目 18:45
+  - place: pier
+    from: 1日目 18:45
+    to: 1日目 19:00
+  - place: garden
+    from: 1日目 19:00
+    to: 1日目 19:05
+  - place: hall
+    from: 1日目 19:05
+    to: 1日目 19:10
+  - place: dining
+    from: 1日目 19:10
+    to: 1日目 19:45
+  - place: hall
+    from: 1日目 19:45
+    to: 1日目 20:00
+  - place: garden
+    from: 1日目 20:00
+    to: 1日目 21:00
+  - place: hall
+    from: 1日目 21:00
+    to: 1日目 22:10
+  - place: dining
+    from: 1日目 22:10
+    to: 1日目 22:15
+  - place: kitchen
+    from: 1日目 22:15
+    to: 1日目 22:40
+  - place: garden
+    from: 1日目 22:40
+    to: 1日目 22:45
+  - place: billiard
+    from: 1日目 22:45
+    to: 1日目 23:30
+  - place: garden
+    from: 1日目 23:30
+    to: 1日目 23:35
+  - place: kitchen
+    from: 1日目 23:35
+    to: 1日目 23:40
+  - place: dining
+    from: 1日目 23:40
+    to: 1日目 23:45
+  - place: hall
+    from: 1日目 23:45
+    to: 1日目 23:50
+  - place: gallery
+    from: 1日目 23:50
+    to: 1日目 23:55
+  - place: w_cor
+    from: 1日目 23:55
+    to: 2日目 00:10
+  - place: W2
+    from: 2日目 00:10
+    to: 2日目 06:05
+  - place: w_cor
+    from: 2日目 06:05
+    to: 2日目 06:10
+  - place: w_stair
+    from: 2日目 06:10
+    to: 2日目 06:15
+  - place: billiard
+    from: 2日目 06:15
+    to: 2日目 06:20
+  - place: garden
+    from: 2日目 06:20
+    to: 2日目 06:50
+  - place: hall
+    from: 2日目 06:50
+    to: 2日目 06:55
+  - place: gallery
+    from: 2日目 06:55
+    to: 2日目 07:00
+  - place: w_cor
+    from: 2日目 07:00
+    to: 2日目 07:30
+  - place: gallery
+    from: 2日目 07:30
+    to: 2日目 07:35
+  - place: hall
+    from: 2日目 07:35
+    to: 2日目 07:40
+  - place: dining
+    from: 2日目 07:40
+    to: 2日目 09:15
+  - place: hall
+    from: 2日目 09:15
+    to: 2日目 09:20
+  - place: billiard
+    from: 2日目 09:20
+    to: 2日目 09:30
+  - place: garden
+    from: 2日目 09:30
+    to: 2日目 09:35
+  - place: library
+    from: 2日目 09:35
+    to: 2日目 10:30
+  - place: hall
+    from: 2日目 10:30
+    to: 2日目 10:35
+  - place: gallery
+    from: 2日目 10:35
+    to: 2日目 10:40
+  - place: w_cor
+    from: 2日目 10:40
+    to: 2日目 10:45
+  - place: W2
+    from: 2日目 10:45
+    to: 2日目 11:00
+  - place: w_cor
+    from: 2日目 11:00
+    to: 2日目 11:05
+  - place: w_stair
+    from: 2日目 11:05
+    to: 2日目 11:10
+  - place: billiard
+    from: 2日目 11:10
+    to: 2日目 12:30
+  - place: hall
+    from: 2日目 12:30
+    to: 2日目 12:35
+  - place: dining
+    from: 2日目 12:35
+    to: 2日目 14:15
+  odagiri:
+  - place: library
+    from: 1日目 15:00
+    to: 1日目 16:30
+  - place: e_stair
+    from: 1日目 16:30
+    to: 1日目 16:35
+  - place: e_cor
+    from: 1日目 16:35
+    to: 1日目 16:40
+  - place: E2
+    from: 1日目 16:40
+    to: 1日目 17:45
+  - place: e_cor
+    from: 1日目 17:45
+    to: 1日目 17:50
+  - place: gallery
+    from: 1日目 17:50
+    to: 1日目 17:55
+  - place: hall
+    from: 1日目 17:55
+    to: 1日目 18:15
+  - place: library
+    from: 1日目 18:15
+    to: 1日目 18:45
+  - place: garden
+    from: 1日目 18:45
+    to: 1日目 18:50
+  - place: billiard
+    from: 1日目 18:50
+    to: 1日目 19:00
+  - place: hall
+    from: 1日目 19:00
+    to: 1日目 19:05
+  - place: dining
+    from: 1日目 19:05
+    to: 1日目 19:45
+  - place: hall
+    from: 1日目 19:45
+    to: 1日目 19:50
+  - place: library
+    from: 1日目 19:50
+    to: 1日目 20:15
+  - place: garden
+    from: 1日目 20:15
+    to: 1日目 20:20
+  - place: billiard
+    from: 1日目 20:20
+    to: 1日目 21:45
+  - place: hall
+    from: 1日目 21:45
+    to: 1日目 21:50
+  - place: gallery
+    from: 1日目 21:50
+    to: 1日目 21:55
+  - place: e_cor
+    from: 1日目 21:55
+    to: 1日目 22:00
+  - place: E2
+    from: 1日目 22:00
+    to: 1日目 22:10
+  - place: e_cor
+    from: 1日目 22:10
+    to: 1日目 22:15
+  - place: gallery
+    from: 1日目 22:15
+    to: 1日目 22:20
+  - place: hall
+    from: 1日目 22:20
+    to: 1日目 22:25
+  - place: dining
+    from: 1日目 22:25
+    to: 1日目 22:30
+  - place: kitchen
+    from: 1日目 22:30
+    to: 1日目 22:40
+  - place: garden
+    from: 1日目 22:40
+    to: 1日目 22:45
+  - place: billiard
+    from: 1日目 22:45
+    to: 1日目 23:25
+  - place: hall
+    from: 1日目 23:25
+    to: 1日目 23:30
+  - place: gallery
+    from: 1日目 23:30
+    to: 1日目 23:35
+  - place: e_cor
+    from: 1日目 23:35
+    to: 1日目 23:40
+  - place: E2
+    from: 1日目 23:40
+    to: 2日目 06:50
+  - place: e_cor
+    from: 2日目 06:50
+    to: 2日目 06:55
+  - place: gallery
+    from: 2日目 06:55
+    to: 2日目 07:00
+  - place: w_cor
+    from: 2日目 07:00
+    to: 2日目 07:30
+  - place: gallery
+    from: 2日目 07:30
+    to: 2日目 07:35
+  - place: hall
+    from: 2日目 07:35
+    to: 2日目 07:40
+  - place: dining
+    from: 2日目 07:40
+    to: 2日目 09:15
+  - place: hall
+    from: 2日目 09:15
+    to: 2日目 09:20
+  - place: gallery
+    from: 2日目 09:20
+    to: 2日目 09:25
+  - place: e_cor
+    from: 2日目 09:25
+    to: 2日目 09:30
+  - place: E2
+    from: 2日目 09:30
+    to: 2日目 10:00
+  - place: e_cor
+    from: 2日目 10:00
+    to: 2日目 10:05
+  - place: gallery
+    from: 2日目 10:05
+    to: 2日目 10:10
+  - place: hall
+    from: 2日目 10:10
+    to: 2日目 10:15
+  - place: gallery
+    from: 2日目 10:15
+    to: 2日目 10:20
+  - place: e_cor
+    from: 2日目 10:20
+    to: 2日目 10:25
+  - place: E2
+    from: 2日目 10:25
+    to: 2日目 10:45
+  - place: e_cor
+    from: 2日目 10:45
+    to: 2日目 10:50
+  - place: e_stair
+    from: 2日目 10:50
+    to: 2日目 10:55
+  - place: library
+    from: 2日目 10:55
+    to: 2日目 11:00
+  - place: garden
+    from: 2日目 11:00
+    to: 2日目 11:05
+  - place: billiard
+    from: 2日目 11:05
+    to: 2日目 12:30
+  - place: hall
+    from: 2日目 12:30
+    to: 2日目 12:35
+  - place: dining
+    from: 2日目 12:35
+    to: 2日目 14:10
+  - place: hall
+    from: 2日目 14:10
+    to: 2日目 14:15
+  - place: dining
+    from: 2日目 14:15
+    to: 2日目 20:15
+  togawa:
+  - place: garden
+    from: 1日目 15:00
+    to: 1日目 15:05
+  - place: cliff
+    from: 1日目 15:05
+    to: 1日目 16:30
+  - place: garden
+    from: 1日目 16:30
+    to: 1日目 16:35
+  - place: hall
+    from: 1日目 16:35
+    to: 1日目 17:45
+  - place: gallery
+    from: 1日目 17:45
+    to: 1日目 17:50
+  - place: w_cor
+    from: 1日目 17:50
+    to: 1日目 17:55
+  - place: W4
+    from: 1日目 17:55
+    to: 1日目 18:00
+  - place: w_cor
+    from: 1日目 18:00
+    to: 1日目 18:05
+  - place: w_stair
+    from: 1日目 18:05
+    to: 1日目 18:10
+  - place: billiard
+    from: 1日目 18:10
+    to: 1日目 18:45
+  - place: garden
+    from: 1日目 18:45
+    to: 1日目 19:00
+  - place: hall
+    from: 1日目 19:00
+    to: 1日目 19:05
+  - place: dining
+    from: 1日目 19:05
+    to: 1日目 19:45
+  - place: hall
+    from: 1日目 19:45
+    to: 1日目 19:50
+  - place: gallery
+    from: 1日目 19:50
+    to: 1日目 19:55
+  - place: w_cor
+    from: 1日目 19:55
+    to: 1日目 20:00
+  - place: w_stair
+    from: 1日目 20:00
+    to: 1日目 20:05
+  - place: billiard
+    from: 1日目 20:05
+    to: 1日目 20:45
+  - place: w_stair
+    from: 1日目 20:45
+    to: 1日目 20:50
+  - place: w_cor
+    from: 1日目 20:50
+    to: 1日目 20:55
+  - place: W4
+    from: 1日目 20:55
+    to: 1日目 21:15
+  - place: w_cor
+    from: 1日目 21:15
+    to: 1日目 21:20
+  - place: gallery
+    from: 1日目 21:20
+    to: 1日目 21:25
+  - place: hall
+    from: 1日目 21:25
+    to: 1日目 22:10
+  - place: dining
+    from: 1日目 22:10
+    to: 1日目 22:15
+  - place: kitchen
+    from: 1日目 22:15
+    to: 1日目 22:40
+  - place: dining
+    from: 1日目 22:40
+    to: 1日目 22:45
+  - place: hall
+    from: 1日目 22:45
+    to: 1日目 22:50
+  - place: gallery
+    from: 1日目 22:50
+    to: 1日目 22:55
+  - place: w_cor
+    from: 1日目 22:55
+    to: 1日目 23:00
+  - place: W4
+    from: 1日目 23:00
+    to: 2日目 06:05
+  - place: w_cor
+    from: 2日目 06:05
+    to: 2日目 06:10
+  chihaya:
+  - place: hall
+    from: 1日目 15:00
+    to: 1日目 15:15
+  - place: gallery
+    from: 1日目 15:15
+    to: 1日目 15:20
+  - place: e_cor
+    from: 1日目 15:20
+    to: 1日目 15:25
+  - place: E4
+    from: 1日目 15:25
+    to: 1日目 17:15
+  - place: e_cor
+    from: 1日目 17:15
+    to: 1日目 17:20
+  - place: gallery
+    from: 1日目 17:20
+    to: 1日目 17:25
+  - place: hall
+    from: 1日目 17:25
+    to: 1日目 17:30
+  - place: garden
+    from: 1日目 17:30
+    to: 1日目 18:45
+  - place: hall
+    from: 1日目 18:45
+    to: 1日目 19:00
+  - place: dining
+    from: 1日目 19:00
+    to: 1日目 19:45
+  - place: hall
+    from: 1日目 19:45
+    to: 1日目 19:50
+  - place: billiard
+    from: 1日目 19:50
+    to: 1日目 21:15
+  - place: hall
+    from: 1日目 21:15
+    to: 1日目 21:45
+  - place: billiard
+    from: 1日目 21:45
+    to: 1日目 22:00
+  - place: hall
+    from: 1日目 22:00
+    to: 1日目 22:05
+  - place: gallery
+    from: 1日目 22:05
+    to: 1日目 22:10
+  - place: hall
+    from: 1日目 22:10
+    to: 1日目 22:15
+  - place: dining
+    from: 1日目 22:15
+    to: 1日目 22:20
+  - place: kitchen
+    from: 1日目 22:20
+    to: 1日目 22:40
+  - place: garden
+    from: 1日目 22:40
+    to: 1日目 22:45
+  - place: library
+    from: 1日目 22:45
+    to: 1日目 22:50
+  - place: e_stair
+    from: 1日目 22:50
+    to: 1日目 22:55
+  - place: e_cor
+    from: 1日目 22:55
+    to: 1日目 23:00
+  - place: E4
+    from: 1日目 23:00
+    to: 2日目 06:15
+  - place: e_cor
+    from: 2日目 06:15
+    to: 2日目 06:20
+  - place: gallery
+    from: 2日目 06:20
+    to: 2日目 06:25
+  - place: hall
+    from: 2日目 06:25
+    to: 2日目 06:30
+  - place: dining
+    from: 2日目 06:30
+    to: 2日目 06:50
+  - place: hall
+    from: 2日目 06:50
+    to: 2日目 06:55
+  - place: gallery
+    from: 2日目 06:55
+    to: 2日目 07:00
+  - place: w_cor
+    from: 2日目 07:00
+    to: 2日目 07:20
+  - place: w_stair
+    from: 2日目 07:20
+    to: 2日目 07:25
+  - place: billiard
+    from: 2日目 07:25
+    to: 2日目 07:30
+  - place: hall
+    from: 2日目 07:30
+    to: 2日目 07:35
+  - place: dining
+    from: 2日目 07:35
+    to: 2日目 08:15
+  - place: hall
+    from: 2日目 08:15
+    to: 2日目 08:20
+  - place: garden
+    from: 2日目 08:20
+    to: 2日目 08:25
+  - place: cliff
+    from: 2日目 08:25
+    to: 2日目 08:50
+  - place: garden
+    from: 2日目 08:50
+    to: 2日目 08:55
+  - place: library
+    from: 2日目 08:55
+    to: 2日目 09:00
+  - place: e_stair
+    from: 2日目 09:00
+    to: 2日目 09:05
+  - place: e_cor
+    from: 2日目 09:05
+    to: 2日目 09:10
+  - place: E4
+    from: 2日目 09:10
+    to: 2日目 11:00
+  - place: e_cor
+    from: 2日目 11:00
+    to: 2日目 11:05
+  - place: gallery
+    from: 2日目 11:05
+    to: 2日目 11:10
+  - place: hall
+    from: 2日目 11:10
+    to: 2日目 11:15
+  - place: billiard
+    from: 2日目 11:15
+    to: 2日目 11:30
+  - place: hall
+    from: 2日目 11:30
+    to: 2日目 11:35
+  - place: garden
+    from: 2日目 11:35
+    to: 2日目 11:50
+  - place: billiard
+    from: 2日目 11:50
+    to: 2日目 12:20
+  - place: garden
+    from: 2日目 12:20
+    to: 2日目 12:25
+  - place: library
+    from: 2日目 12:25
+    to: 2日目 12:30
+  - place: hall
+    from: 2日目 12:30
+    to: 2日目 12:35
+  - place: dining
+    from: 2日目 12:35
+    to: 2日目 13:15
+  - place: hall
+    from: 2日目 13:15
+    to: 2日目 13:20
+  - place: billiard
+    from: 2日目 13:20
+    to: 2日目 13:35
+  - place: hall
+    from: 2日目 13:35
+    to: 2日目 14:05
+  - place: gallery
+    from: 2日目 14:05
+    to: 2日目 14:10
+  - place: e_cor
+    from: 2日目 14:10
+    to: 2日目 14:15
+  - place: gallery
+    from: 2日目 14:15
+    to: 2日目 14:20
+  - place: hall
+    from: 2日目 14:20
+    to: 2日目 14:25
+  - place: dining
+    from: 2日目 14:25
+    to: 2日目 14:45
+  - place: hall
+    from: 2日目 14:45
+    to: 2日目 15:15
+  - place: gallery
+    from: 2日目 15:15
+    to: 2日目 15:20
+  - place: e_cor
+    from: 2日目 15:20
+    to: 2日目 15:25
+  - place: E4
+    from: 2日目 15:25
+    to: 2日目 19:00
+  - place: e_cor
+    from: 2日目 19:00
+    to: 2日目 19:05
+  - place: gallery
+    from: 2日目 19:05
+    to: 2日目 19:10
+  - place: hall
+    from: 2日目 19:10
+    to: 2日目 19:15
+  - place: dining
+    from: 2日目 19:15
+    to: 2日目 19:45
+  - place: hall
+    from: 2日目 19:45
+    to: 2日目 19:50
+  - place: gallery
+    from: 2日目 19:50
+    to: 2日目 19:55
+  - place: e_cor
+    from: 2日目 19:55
+    to: 2日目 20:00
+  - place: E4
+    from: 2日目 20:00
+    to: 2日目 20:20
