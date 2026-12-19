@@ -22,17 +22,17 @@
 - 書き手に渡すのは、マスターが知っていることに絞った抜粋。マスターの知らない秘密（エーリカの気づき、砦の覚書、マグダの結末など）は入れない。
 
 ## 動かし方
+書き手（済み）：各ハーネスで書かせ、`out/<ハーネス>/scenario_<モデル>_<推論の強さ>.md` に置く。
+
+読者：
 ```
 cd Series_Grauwall/prequel_game/experiments/pg01
-python3 build_pack.py
-# models.json の slug（空欄）を埋める
-python3 run.py plan      # 誰が書き、誰が読むか
-python3 run.py write     # 書き手を全部呼ぶ（書き済みは飛ばす）
-python3 run.py read      # 読者を全部呼ぶ
+python3 run.py plan             # 見つかったシナリオと、それぞれを誰が読むか（読む本数が揃うよう割り当てる）
+python3 run.py reader-prompts   # 読者に渡す文面を out/prompts/reader/<シナリオ>__<読者>.md に書き出す
 ```
-- キーは OPENROUTER_API_KEY（環境変数か、上の階層の .env。Novel/.env でよい）。
-- HermesAgent・agy・omp から動かす場合は `python3 run.py prompts` で文面を書き出して渡し、返ってきた本文を `out/scenario_<id>.md` に置けば、`read` はそのまま使える。
-- 一回の書き手の呼び出しは入力 約 2.3 万字。
+- 手で動かす：書き出した文面を、ファイル名の `__` の後ろの読者モデルにそのまま渡す。答えを `out/readers/<同じファイル名>` に置く。
+- OpenRouter で動かす：models.json の readers の slug を埋めて `python3 run.py read`（置き済みの組は飛ばす）。
+- 新しいモデル名が出てきたら、models.json の companies に会社を足す（`plan` が知らせる）。
 
 ## 注意
 - 正常ルートの「正史」はモデルが選ぶので、モデルどうしで揃っても、それが正しいとは限らない。揃ったこと自体を材料にして、決めるのはプロデューサー。
