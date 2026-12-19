@@ -1,21 +1,49 @@
 {
-  "_note": "slug は OpenRouter のモデル名。空欄のものは実行前に埋める（OpenRouter のモデル一覧で確認）。company は読者を割り当てるとき、書き手と同じ会社を避けるために使う。",
-  "writers": [
-    {"id": "claude",   "company": "anthropic", "slug": "anthropic/claude-opus-5.5"},
-    {"id": "neon",     "company": "google",    "slug": ""},
-    {"id": "kimi",     "company": "moonshot",  "slug": ""},
-    {"id": "minimax",  "company": "minimax",   "slug": ""},
-    {"id": "ember",    "company": "muse",      "slug": ""},
-    {"id": "savant",   "company": "subq",      "slug": ""},
-    {"id": "qwen",     "company": "alibaba",   "slug": ""}
-  ],
+  "_note": "書き手は out/<ハーネス>/scenario_<モデル>_<推論の強さ>.md から自動で見つける。company は先頭のモデル名で引く（下の companies）。読者は書き手と別の会社から readers_per_scenario 人を、偏らないよう割り当てる。slug は OpenRouter で呼ぶとき（run.py read）だけ使う。手で動かすときは run.py reader-prompts で文面を書き出す。",
   "readers": [
-    {"id": "r-claude",  "company": "anthropic", "slug": "anthropic/claude-opus-5.5"},
-    {"id": "r-luna",    "company": "openai",    "slug": ""},
-    {"id": "r-kimi",    "company": "moonshot",  "slug": ""},
-    {"id": "r-neon",    "company": "google",    "slug": ""}
+    {
+      "id": "opus55",
+      "company": "anthropic",
+      "slug": "anthropic/claude-opus-5.5"
+    },
+    {
+      "id": "luna6",
+      "company": "openai",
+      "slug": ""
+    },
+    {
+      "id": "neon",
+      "company": "google",
+      "slug": ""
+    },
+    {
+      "id": "kimi31p",
+      "company": "moonshot",
+      "slug": ""
+    }
   ],
   "readers_per_scenario": 3,
-  "temperature": {"writer": 0.9, "reader": 0.7},
-  "max_tokens": {"writer": 16000, "reader": 4000}
+  "temperature": {
+    "writer": 0.9,
+    "reader": 0.7
+  },
+  "max_tokens": {
+    "writer": 16000,
+    "reader": 4000
+  },
+  "companies": {
+    "opus55": "anthropic",
+    "haiku55": "anthropic",
+    "claude": "anthropic",
+    "astra63": "openai",
+    "luna6": "openai",
+    "herium": "google",
+    "neon": "google",
+    "ds41": "deepseek",
+    "ember11": "muse",
+    "kimi31p": "moonshot",
+    "mmaxm4": "minimax",
+    "qwen38": "alibaba",
+    "savant14": "subq"
+  }
 }
