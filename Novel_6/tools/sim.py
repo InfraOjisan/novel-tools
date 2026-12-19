@@ -104,6 +104,7 @@ class Agent:
         s.poison_due = None
         s.skip_meals = False
         s.night_hunt = {}
+        s.ally = None                          # 密約の相手（互いをかばい、標的にしない）
         s.bed = {d: hm(SCH["bed"][0]) + rng.randrange(0, hm(SCH["bed"][1]) - hm(SCH["bed"][0]) + 1, TICK) for d in range(1, 5)}
         s.rise = {d: hm(SCH["rise"][0]) + rng.randrange(0, hm(SCH["rise"][1]) - hm(SCH["rise"][0]) + 1, TICK) for d in range(1, 5)}
         s.stays = []                           # [place, believed, t0, t1]
@@ -140,6 +141,7 @@ class World:
         w.pending_exam = None
         w.pending_round = None
         w.will_read = False
+        w.alarm_starts = []
 
     # ---------------------------------------------------------- 記録
     def ev(w, kind, place, actors, **kw):
@@ -159,6 +161,13 @@ class World:
         return not night(w.t)
 
     def living(w): return [a for a in w.A.values() if a.alive]
+
+    def sees(w, o):
+        """o の「見た」知覚。まだ閉じていない（いま見ている）ものも含める"""
+        out = [r for r in o.perc if r["kind"] == "see"]
+        for (b, p), (t0, ident, sl, frm) in o.open_see.items():
+            if ident: out.append({"kind": "see", "subject": b, "place": p, "t": t0, "t1": w.t + TICK})
+        return out
 
     def at(w, p, awake=True):
         return [a for a in w.A.values() if a.alive and a.loc == p and (not awake or not a.asleep)]
@@ -320,6 +329,14 @@ class World:
                     w.items[i] = ("agent", a.id); a.items.add(i)
                     w.ev("take", a.loc, [a.id], item=i)
                     w.perceive(a, "act", what=f"{i.split('@')[0]}を手に取った")
+                    break
+        # 護身のために凶器を持ち出す（殺意のない用心深い者。人には言わない）
+        if not a.killer and w.fear >= 1 and a.caution >= 0.35 and not watchers and not w.weapon(a):
+            for i, (kind, where) in list(w.items.items()):
+                if kind == "place" and where == a.loc and i.split("@")[0] in ("knife", "candlestick") and w.rng.random() < 0.3:
+                    w.items[i] = ("agent", a.id); a.items.add(i)
+                    w.ev("arm", a.loc, [a.id], item=i, note="護身のため")
+                    w.perceive(a, "act", what=f"身を守るために{i.split('@')[0]}を持ち出した")
                     break
         # 合鍵を盗む（執事が眠っているとき）
         if a.killer and a.loc == "srv_a":
@@ -487,6 +504,7 @@ class World:
         w.sounds.append(("scream", c["place"], a.id))
         w.fear += 1
         w.alarm = (c["place"], w.t + 45, f"discovery:{vid}")
+        w.alarm_starts.append(w.t)
         w.pending_round = w.t + 30
         doc = w.A["enami"]
         if doc.alive:
@@ -500,7 +518,7 @@ class World:
             if b.killer and not b.target: w.pick_target(b)
 
     def pick_target(w, a):
-        cands = [b for b in w.living() if b.id != a.id]
+        cands = [b for b in w.living() if b.id != a.id and b.id != a.ally]
         if not cands: return
         best = max(cands, key=lambda b: a.susp[b.id] + w.rng.random() * 0.5)
         a.target = best.id
@@ -516,6 +534,7 @@ class World:
                 w.perceive(b, "told", speaker="enami", what=f"{w.A[vid].name}が死んだのは{hhmm(lo)}から{hhmm(hi)}のあいだ")
         w.pending_exam = None
         t0 = w.last_round
+        made = []
         for s in present:
             claims, hidden = w.claims(s, t0, w.t)
             st = {"id": f"S{len(w.statements) + 1:03d}", "t": w.t, "clock": clock(w.t), "place": place,
@@ -526,8 +545,43 @@ class World:
             if sight: st["sighting"] = sight
             if s.role == "trickster" and w.rng.random() < 0.4:
                 fake = w.fake_sighting(s, t0)
-                if fake: st["sighting"] = fake; st["lie"] = True
-            w.statements.append(st)
+                if fake:
+                    st["sighting"] = fake; st["lie"] = True
+                    if not fake["true"]: st.setdefault("hides", []).append("偽の目撃")
+            w.statements.append(st); made.append(st)
+        # 密約：互いに疑っていない二人のうち、少なくとも一方が手を下す気でいるとき
+        for x, y in itertools.combinations(present, 2):
+            if x.ally or y.ally or not (x.killer or y.killer): continue
+            if x.susp[y.id] < 0.2 and y.susp[x.id] < 0.2 and w.rng.random() < 0.12:
+                x.ally, y.ally = y.id, x.id
+                if x.target == y.id: x.target = None
+                if y.target == x.id: y.target = None
+                w.ev("pact", place, [x.id, y.id], note="互いのことは黙っていようと目で約した")
+                w.perceive(x, "act", what=f"{y.name}と、互いをかばうと約した")
+                w.perceive(y, "act", what=f"{x.name}と、互いをかばうと約した")
+        # 仲間をかばう：相手が人殺しを隠すために偽った区間に「一緒にいた」と言う
+        for st in made:
+            sp = w.A[st["speaker"]]
+            if not sp.ally: continue
+            pst = next((x for x in made if x["speaker"] == sp.ally), None)
+            if not pst: continue
+            for c in pst["claims"]:
+                if c.get("lie_motive") != "殺人を隠す": continue
+                own = [b for b in st["claims"] if b["t0"] < c["t1"] and b["t1"] > c["t0"]]
+                if any(not b["true"] for b in own): break        # 自分も偽っている区間なら、かばいきれない
+                if any(o.id != sp.id and r.get("subject") == sp.id and r["t"] < c["t1"] and r.get("t1", r["t"]) > c["t0"]
+                       for o in w.A.values() for r in w.sees(o)):
+                    break                                           # 自分が別の場所で見られていたら、かばえない
+                for b in own:
+                    b.update({"place": c["place"], "true": False, "with": sp.ally, "lie_cover": pst["id"], "lie_motive": "仲間をかばう"})
+                if not own:
+                    st["claims"].append({"place": c["place"], "true_place": c["true_place"], "t0": c["t0"], "t1": c["t1"],
+                                         "t0s": c["t0s"], "t1s": c["t1s"], "true": False, "with": sp.ally,
+                                         "lie_cover": pst["id"], "lie_motive": "仲間をかばう"})
+                st["lie"] = True; st.setdefault("hides", []).append(pst["id"])
+                break
+        for st in made:
+            s = w.A[st["speaker"]]
             for b in present:
                 if b.id == s.id: continue
                 w.perceive(b, "told", speaker=s.id, statement=st["id"])
@@ -544,26 +598,28 @@ class World:
             blocks.append({"place": spoken(bel or p), "true_place": p, "t0": a0, "t1": a1, "true": True,
                            **({"believed_place": bel} if bel else {})})
         hidden = []
-        bad = [e for e in w.events if e["t"] >= t0 and s.id in e["actors"][:1] and e["kind"] in ("murder", "poison_carafe", "poison_cup", "take", "steal", "unlock")]
+        MOT = {"murder": "殺人を隠す", "poison_carafe": "殺人を隠す", "poison_cup": "殺人を隠す", "take": "凶器の入手を隠す",
+               "steal": "盗みを隠す", "unlock": "忍び込みを隠す", "arm": "護身の凶器を隠す"}
+        bad = [e for e in w.events if e["t"] >= t0 and s.id in e["actors"][:1] and e["kind"] in MOT]
         def seen_by(b):
             n = 0
             for o in w.A.values():
                 if o.id == s.id: continue
-                if any(r["kind"] == "see" and r.get("subject") == s.id and r["place"] == b["true_place"]
-                       and r["t"] < b["t1"] and r.get("t1", r["t"]) > b["t0"] for r in o.perc):
+                if any(r.get("subject") == s.id and r["place"] == b["true_place"]
+                       and r["t"] < b["t1"] and r.get("t1", r["t"]) > b["t0"] for r in w.sees(o)):
                     n += 1
             return n
         for e in bad:
             for b in blocks:
                 if b["t0"] - 20 <= e["t"] <= b["t1"] + 20 and b["true_place"] != s.room and b["true"] and seen_by(b) < 2:
-                    b["place"] = spoken(s.room); b["true"] = False; b["lie_cover"] = e["id"]
+                    b["place"] = spoken(s.room); b["true"] = False; b["lie_cover"] = e["id"]; b["lie_motive"] = MOT[e["kind"]]
                     hidden.append(e["id"])
         if s.role == "trickster" and blocks and w.rng.random() < 0.3:
             b = w.rng.choice(blocks)
             if b["true"]:
                 alt = w.rng.choice(["library", "billiard", "hall", s.room])
                 if alt != b["true_place"]:
-                    b["place"] = spoken(alt); b["true"] = False; b["lie_cover"] = "気まぐれ"
+                    b["place"] = spoken(alt); b["true"] = False; b["lie_cover"] = "気まぐれ"; b["lie_motive"] = "気まぐれ"
                     hidden.append("気まぐれ")
         for b in blocks:
             b["t0s"], b["t1s"] = hhmm(b["t0"] // 15 * 15), hhmm(-(-b["t1"] // 15) * 15)
@@ -572,9 +628,11 @@ class World:
     def sighting(w, s, t0):
         # 死体が見つかった場所の近くで、名指しできた目撃があれば言う（本人が犯人でなければ）
         if not w.alarm: return None
-        place = w.alarm[0]
+        place = w.alarm[0]; t_found = w.alarm[1] - 45
+        # 捜索や集合で皆が連れ立って動きはじめる前の目撃だけ
+        cut = min([x for x in w.alarm_starts if t_found - 90 <= x <= t_found] or [t_found])
         for r in reversed(s.perc):
-            if r["kind"] == "see" and r.get("subject") and r["t"] >= t0 and r["place"] in ({place} | ADJ[place]) and r["subject"] != s.id:
+            if r["kind"] == "see" and r.get("subject") and t0 <= r["t"] and r.get("t1", r["t"]) <= cut and r["place"] in ({place} | ADJ[place]) and r["subject"] != s.id:
                 return {"subject": r["subject"], "place": spoken(r["place"]), "true_place": r["place"], "t": hhmm(r["t"]), "true": True}
         return None
 
@@ -589,8 +647,8 @@ class World:
 
     def check_contradiction(w, b, s, st):
         for c in st["claims"]:
-            for r in b.perc:
-                if r["kind"] == "see" and r.get("subject") == s.id and r["t"] < c["t1"] and r.get("t1", r["t"]) > c["t0"]:
+            for r in w.sees(b):
+                if r.get("subject") == s.id and r["t"] < c["t1"] and r.get("t1", r["t"]) > c["t0"]:
                     if spoken(r["place"]) != c["place"]:
                         b.susp[s.id] += 0.4
                         w.perceive(b, "contradiction", subject=s.id, statement=st["id"],
@@ -699,6 +757,7 @@ class World:
                 w.fear += 1
             return
         w.alarm = (c["place"], w.t + 45, f"search:{vid}")
+        w.alarm_starts.append(w.t)
 
     def run(w):
         while w.t < T_END and len(w.living()) > 1:
@@ -710,6 +769,95 @@ class World:
             a.perc.sort(key=lambda r: r["t"])
         w.ev("end", "pier", [a.id for a in w.living()], note="迎えの船" if w.t >= T_END else "生き残りは一人")
         return w
+
+# ------------------------------------------------------------------ 読者の見立て
+def public_window(w, d):
+    ex = next((e for e in w.events if e["kind"] == "exam" and e["victim"] == d["victim"]), None)
+    return tuple(ex["window"]) if ex else (d["t"] - 60, d["t"] + 15)
+
+def alibi_covers(w, c, d, win):
+    """c を、殺人の場所とその隣以外で、他の誰かが名指しで見ていた区間が、窓をすべて覆うか"""
+    near = {d["place"]} | ADJ[d["place"]]
+    iv = []
+    for o in w.A.values():
+        if o.id in (c, d["victim"]): continue
+        for r in o.perc:
+            if r["kind"] == "see" and r.get("subject") == c and r["place"] not in near:
+                hop = DIST[r["place"]][d["place"]]
+                slack = max(0, 2 * hop * TICK - 2 * TICK)   # 現場へ行って戻るより短い空白はアリバイを破らない
+                iv.append((r["t"] - slack // 2, r.get("t1", r["t"] + TICK) + slack // 2))
+    iv.sort(); cur = win[0]
+    for a, b in iv:
+        if a > cur: break
+        cur = max(cur, b)
+        if cur >= win[1]: return True
+    return cur >= win[1]
+
+def alive_at(w, c, t):
+    d = next((x for x in w.deaths if x["victim"] == c), None)
+    return d is None or d["t"] > t
+
+def consistent(w, d):
+    """読者から見て、この死に手を下しえた者（生きていて、アリバイが窓を覆っていない）"""
+    win = public_window(w, d)
+    out = []
+    for c in w.A:
+        if c == d["victim"] or not alive_at(w, c, d["t"]): continue
+        if d["method"] != "poison" and alibi_covers(w, c, d, win): continue  # 毒は不在でも盛れる
+        out.append(c)
+    return set(out), win
+
+def signal(w, c, ds, t_end):
+    """読者に「怪しい」と映る材料"""
+    s, why = 0.0, []
+    for d in ds:
+        near = {d["place"]} | ADJ[d["place"]]
+        win = public_window(w, d)
+        if any(r["kind"] == "see" and r.get("subject") == c and r["place"] in near and r["t"] < win[1] and r.get("t1", r["t"]) > win[0]
+               for o in w.A.values() if o.id not in (c, d["victim"]) for r in o.perc):
+            s += 1; why.append(f"{w.A[d['victim']].name}の死の前後に現場の近くで見られた")
+    con = sum(1 for o in w.A.values() for r in o.perc if r["kind"] == "contradiction" and r.get("subject") == c and r["t"] < t_end)
+    if con: s += min(2, 0.5 * con); why.append(f"申し立ての食い違いに気づかれた（{con}回）")
+    named = [st for st in w.statements if st["t"] < t_end and st.get("sighting", {}).get("subject") == c]
+    if named: s += len(named); why.append(f"目撃の申し立てで名指しされた（{len(named)}回）")
+    gl = sum(1 for o in w.A.values() for r in o.perc if r["kind"] == "see_act" and r.get("subject") == c and r["t"] < t_end)
+    if gl: s += 2 * gl; why.append("杯に手を伸ばすところを見られた")
+    return s, why
+
+def reader_view(w):
+    ds = w.deaths
+    rows = []
+    for d in ds:
+        cs, win = consistent(w, d)
+        rows.append({"victim": d["victim"], "t": d["t"], "window": win, "consistent": sorted(cs)})
+    best = None
+    for k in (3, 4):
+        if len(ds) < k + 1: continue
+        inter = set(rows[0]["consistent"])
+        for r in rows[1:k]: inter &= set(r["consistent"])
+        inter = {c for c in inter if alive_at(w, c, ds[k - 1]["t"])}
+        if not inter: continue
+        nxt = ds[k]
+        sig = {c: signal(w, c, ds[:k], nxt["t"]) for c in inter}
+        order = sorted(inter, key=lambda c: -sig[c][0])
+        c = order[0]
+        sc = sig[c][0]
+        margin = sc - (sig[order[1]][0] if len(order) > 1 else 0)
+        if sc < 2 or margin < 1: continue
+        if not alive_at(w, c, nxt["t"] - 1) or nxt["victim"] == c:
+            how = "殺された" if nxt["victim"] == c or any(x["victim"] == c for x in ds[:k + 1]) else "死んだ"
+        elif c not in set(rows[k]["consistent"]):
+            how = "アリバイがある"
+        else:
+            continue
+        real = {x["by"] for x in ds[:k + 1] if x["by"]}
+        if len(real) < 2: continue
+        val = 8 + min(3, margin) + (0.5 if k == 4 else 0) + (2 if how == "アリバイがある" else 0)
+        guilty = sorted({x["victim"] for x in ds[:k] if x["by"] == c})
+        cand = {"k": k, "suspect": c, "signal": sc, "margin": margin, "why": sig[c][1], "switch_at": k + 1, "how": how,
+                "suspect_did": guilty, "real_killers": sorted(real), "value": val, "others": {o: sig[o][0] for o in order[1:4]}}
+        if not best or val > best["value"]: best = cand
+    return rows, best
 
 # ------------------------------------------------------------------ 採点
 def analyze(w):
@@ -738,11 +886,15 @@ def analyze(w):
     killers = {d["by"] for d in w.deaths if d["by"]}
     surv = [a.id for a in w.living()]
     K = len(deaths)
+    rows, phase = reader_view(w)
+    motives = sorted({c.get("lie_motive") for st in w.statements for c in st["claims"] if not c["true"]} |
+                     ({"偽の目撃"} if any("偽の目撃" in st.get("hides", []) for st in w.statements) else set()))
     s = 0.0
-    if not surv or K < 3: s = -99
+    if not surv or K < 5: s = -99
     else:
+        s += phase["value"] if phase else 0                          # 「犯人は一人」に見える区間と、その崩れ
+        s += min(3, 0.7 * len(motives))                             # 嘘の動機の種類
         s += {1: 3, 2: 3, 3: 1}.get(len(surv), 0)
-        s += 3 if 4 <= K <= 7 else (1 if K in (3, 8) else 0)
         s += 2 if len(killers) >= 3 else (1 if len(killers) == 2 else 0)
         s += sum(1 for d in deaths if not d["trace"]) * 0.7          # 誰にも見られていない犯行
         s += min(2, sum(1 for d in deaths if d["delayed"]))         # 遅れて死ぬ毒
@@ -757,7 +909,8 @@ def analyze(w):
         s += 3 * solv
         s -= sum(1 for d in deaths if not (d["victim_saw_killer"] or d["trace"] or d["heard"] or d["delayed"])) * 0.8
     return {"seed": w.seed, "score": round(s, 2), "kills": K, "survivors": surv, "killers": sorted(killers),
-            "deaths": deaths, "lies": len(lies), "contradictions": contra, "disoriented": disor, "dark_silhouettes": silh}
+            "deaths": deaths, "lies": len(lies), "contradictions": contra, "disoriented": disor, "dark_silhouettes": silh,
+            "phase": phase, "reader_rows": rows, "motives": motives}
 
 # ------------------------------------------------------------------ 物理の検査
 def where(w, aid, t):
@@ -826,11 +979,28 @@ def write_summary(w, an, path):
         found = f"{clock(d['found_t'])} {name(w, d['found_by'])}" if d.get("found_t") else ("行方不明" if d["sea"] else "未発見")
         L.append(f"| {clock(d['t'])} | {name(w, d['victim'])} | {P[d['place']]['name']}（{spoken(d['place'])}） | {name(w, d['by'])} | {METHOD[d['method']]} | "
                  f"{'○' if d['victim_saw_killer'] else '—'} | {'、'.join(name(w, x) for x in d['trace']) or '—'} | {'、'.join(name(w, x) for x in d['heard']) or '—'} | {found} | {'・'.join(note)} |")
+    L += ["", "## 読者の見立て（犯人は一人に見える区間と、その崩れ）", ""]
+    ph = an["phase"]
+    if ph:
+        L.append(f"- 第1〜{ph['k']}の死まで、いちばん怪しく見えるのは **{name(w, ph['suspect'])}**（怪しさ {ph['signal']}、二番手との差 {ph['margin']}）："
+                 + "／".join(ph["why"]))
+        L.append(f"- 第{ph['switch_at']}の死（{name(w, an['deaths'][ph['k']]['victim'])}）で、{name(w, ph['suspect'])}は{ph['how']}。"
+                 f"ここで「犯人は一人ではない」と分かる")
+        did = "、".join(name(w, x) for x in ph["suspect_did"])
+        L.append(f"- 真相：第1〜{ph['switch_at']}の死に手を下したのは {'、'.join(name(w, x) for x in ph['real_killers'])}。"
+                 + (f"{name(w, ph['suspect'])}自身も{did}を手にかけている" if did else f"{name(w, ph['suspect'])}は誰も手にかけていない（濡れ衣）"))
+    else:
+        L.append("- 該当なし（4人目か5人目で崩れる「一人の犯人」の見立てが成り立たない）")
+    L += ["", "| 死 | 被害者 | 読者に見える時間の窓 | 手を下しえた者（アリバイが窓を覆っていない生存者） |", "|---|---|---|---|"]
+    for i, r in enumerate(an["reader_rows"], 1):
+        L.append(f"| {i} | {name(w, r['victim'])} | {hhmm(r['window'][0])}〜{hhmm(r['window'][1])} | {'、'.join(name(w, x) for x in r['consistent'])} |")
+    L += ["", f"嘘の動機：{'、'.join(an['motives']) or '—'}"]
     L += ["", "## 嘘", ""]
     for s in w.statements:
         if not s.get("lie"): continue
         bad = [c for c in s["claims"] if not c["true"]]
-        txt = "／".join(f"{c['t0s']}〜{c['t1s']}は{c['place']}（本当は{P[c['true_place']]['name']}）" for c in bad)
+        txt = "／".join(f"{c['t0s']}〜{c['t1s']}は{c['place']}" + (f"で{name(w, c['with'])}と一緒" if c.get("with") else "")
+                       + f"（本当は{P[c['true_place']]['name'] if not c.get('with') else '別々'}。{c.get('lie_motive', '')}）" for c in bad)
         sg = s.get("sighting")
         if sg and sg.get("fabricated"): txt += f"／{name(w, sg['subject'])}を{sg['t']}に{sg['place']}で見た（{'偶然に本当' if sg['true'] else '作り話'}）"
         L.append(f"- {s['clock']} {name(w, s['speaker'])}：{txt}")
@@ -843,7 +1013,7 @@ def write_summary(w, an, path):
     L += ["", "## 出来事（抜粋）", ""]
     for e in w.events:
         if e["kind"] in ("will", "resolve", "take", "steal", "unlock", "lock", "break_door", "knock", "open_door", "poison_carafe", "poison_cup",
-                         "drink_poison", "murder", "poison_death", "discovery", "exam", "missing", "boat_lost", "end", "search_unlock", "disoriented"):
+                         "drink_poison", "murder", "poison_death", "discovery", "exam", "missing", "boat_lost", "end", "search_unlock", "disoriented", "arm", "pact"):
             who = "、".join(name(w, x) for x in e["actors"])
             extra = e.get("note") or e.get("method") or e.get("item") or e.get("said") or e.get("how") or ""
             L.append(f"- {e['clock']} [{e['kind']}] {P[e['place']]['name']}：{who} {extra}")
@@ -910,13 +1080,16 @@ def main():
         if v and viol <= len(v): print(f"seed {seed} の物理違反:", *v[:10], sep="\n  ")
     res.sort(key=lambda r: -r["score"])
     os.makedirs(a.out, exist_ok=True)
-    L = [f"# スコアボード（{a.n}回）", "", "| 順位 | seed | 得点 | 死者 | 生存 | 手を下した者 | 嘘 | 矛盾 | 取り違え | 密室 | 毒 | 海 |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    L = [f"# スコアボード（{a.n}回）", "", "| 順位 | seed | 得点 | 死者 | 生存 | 手を下した者 | 一人に見える区間 | 崩れ方 | 嘘の動機 | 取り違え | 密室 | 毒 |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for i, r in enumerate(res[:30], 1):
-        L.append(f"| {i} | {r['seed']} | {r['score']} | {r['kills']} | {len(r['survivors'])} | {len(r['killers'])} | {r['lies']} | {r['contradictions']} | {r['disoriented']} | "
-                 f"{sum(d['locked_room'] for d in r['deaths'])} | {sum(d['delayed'] for d in r['deaths'])} | {sum(d['sea'] for d in r['deaths'])} |")
+        ph = r["phase"]
+        L.append(f"| {i} | {r['seed']} | {r['score']} | {r['kills']} | {len(r['survivors'])} | {len(r['killers'])} | "
+                 f"{'第1〜' + str(ph['k']) + '：' + CA['characters'][ph['suspect']]['name'] if ph else '—'} | {('第' + str(ph['switch_at']) + 'で' + ph['how']) if ph else '—'} | "
+                 f"{len(r['motives'])} | {r['disoriented']} | {sum(d['locked_room'] for d in r['deaths'])} | {sum(d['delayed'] for d in r['deaths'])} |")
     valid = [r for r in res if r["score"] > -99]
     L += ["", f"- 物理の検査（瞬間移動・同時に二か所・見えないものを見た・裏づけのない申し立て）：違反 {viol}件",
-          f"- 成立（生存者あり・死者3人以上）：{len(valid)}／{a.n}",
+          f"- 成立（生存者あり・死者5人以上）：{len(valid)}／{a.n}",
+          f"- そのうち「一人の犯人に見え、4人目か5人目で崩れる」回：{sum(1 for r in valid if r['phase'])}",
           f"- 死者の分布：{dict(sorted(__import__('collections').Counter(r['kills'] for r in res).items()))}",
           f"- 生存者の分布：{dict(sorted(__import__('collections').Counter(len(r['survivors']) for r in res).items()))}"]
     open(os.path.join(a.out, "SCOREBOARD.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
