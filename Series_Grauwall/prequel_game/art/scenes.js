@@ -330,6 +330,41 @@ const SCENES = {
     g.fillStyle = 'rgba(206,212,220,.6)'; g.beginPath(); g.moveTo(430, 694); g.bezierCurveTo(700, 640, 1260, 640, 1560, 704); g.bezierCurveTo(1480, 742, 1300, 706, 1160, 724); g.bezierCurveTo(960, 742, 760, 700, 640, 730); g.bezierCurveTo(560, 742, 480, 712, 430, 694); g.fill();
     path([[960, 672], [975, 716], [1090, 770], [900, 850], [820, 930]], 44, 150, [176, 182, 191], .55); const n = ridge(890, 80, 460, [40, 44, 51], [16, 18, 22]); conifers(n, [31, 35, 42], 34, 120, 260, 0, 480); conifers(n, [31, 35, 42], 34, 120, 260, 1450, W); snow(420, .55); finish(.5);
   },
+  // 13 尋問部屋。床から見上げる目の高さ。出口は一つ、扉の格子の外にだけ灯がある
+  '13_jinmon'() {
+    const back = [44, 46, 54], ink = [15, 15, 19];
+    sky([[0, [16, 17, 22]], [1, [20, 21, 26]]]);
+    // 左右の壁・天井・奥の壁
+    poly([[0, 0], [430, 150], [430, 720], [0, 1010]], [27, 28, 34]); poly([[W, 0], [1490, 150], [1490, 720], [W, 1010]], [23, 24, 30]);
+    poly([[430, 150], [1490, 150], [1490, 720], [430, 720]], back); g.save(); g.globalAlpha = .75; stones(430, 150, 1060, 570, [20, 21, 26], 78); g.restore();
+    g.strokeStyle = 'rgba(10,10,14,.55)'; g.lineWidth = 2;
+    for (const [x0, x1] of [[0, 430], [W, 1490]]) for (let k = 1; k < 10; k++) { g.beginPath(); g.moveTo(x0, 1010 * k / 10); g.lineTo(x1, 150 + 570 * k / 10); g.stroke(); }
+    for (const [x0, x1] of [[0, 430], [W, 1490]]) for (let k = 0; k < 10; k++) for (let m = 0; m < 4; m++) { const u = (m + (k % 2 ? .5 : 0) + range(.1, .3)) / 4; if (u >= 1) continue; const x = x0 + (x1 - x0) * u, a = 150 * u, b = 1010 - 290 * u, y = a + (b - a) * k / 10; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + (b - a) / 10); g.stroke(); }
+    // 床
+    const f = g.createLinearGradient(0, 720, 0, H); f.addColorStop(0, '#2c2c33'); f.addColorStop(1, '#0d0d11'); g.fillStyle = f; g.beginPath(); g.moveTo(430, 720); g.lineTo(1490, 720); g.lineTo(W, 1010); g.lineTo(W, H); g.lineTo(0, H); g.lineTo(0, 1010); g.fill();
+    g.strokeStyle = 'rgba(8,8,11,.6)'; for (let k = -7; k <= 7; k++) { g.beginPath(); g.moveTo(960 + k * 76, 720); g.lineTo(960 + k * 210, H); g.stroke(); } for (const y of [748, 790, 850, 935]) { const x = Math.max(0, 430 * (1 - (y - 720) / 290)); g.beginPath(); g.moveTo(x, y); g.lineTo(W - x, y); g.stroke(); }
+    // 天井の梁
+    poly([[0, 0], [W, 0], [1490, 150], [430, 150]], [12, 12, 16]); for (const [y, x] of [[104, 296], [40, 110]]) poly([[x, y], [W - x, y], [W - x, y + 26], [x, y + 26]], [20, 18, 19]);
+    // 扉と格子窓
+    poly([[1130, 720], [1130, 370], [1160, 330], [1350, 330], [1380, 370], [1380, 720]], ink); poly([[1152, 720], [1152, 378], [1172, 350], [1338, 350], [1358, 378], [1358, 720]], [40, 29, 24]);
+    g.strokeStyle = 'rgba(14,9,8,.8)'; g.lineWidth = 3; for (let x = 1186; x < 1350; x += 34) { g.beginPath(); g.moveTo(x, 352); g.lineTo(x, 720); g.stroke(); }
+    for (const y of [402, 640]) poly([[1152, y], [1330, y], [1330, y + 20], [1152, y + 20]], ink); g.strokeStyle = rgba(ink); g.lineWidth = 7; g.beginPath(); g.arc(1328, 568, 15, 0, 7); g.stroke();
+    win(1203, 452, 104, 74); g.fillStyle = rgba(ink); for (let k = 1; k < 5; k++) g.fillRect(1203 + 104 * k / 5 - 3.5, 448, 7, 82); g.strokeStyle = rgba(ink); g.lineWidth = 9; g.strokeRect(1203, 452, 104, 74);
+    g.fillStyle = 'rgb(236,150,72)'; g.fillRect(1158, 714, 196, 5);
+    // 格子を抜けた灯が床に落ちる
+    g.save(); g.globalCompositeOperation = 'lighter'; glow(1255, 490, 420, [220, 120, 48], .3); g.filter = 'blur(5px)';
+    for (let k = 0; k < 4; k++) { const a = k / 4 + .03, b = (k + 1) / 4 - .03, top = 1010, bot = 770; poly([[top + 200 * a, 782], [top + 200 * b, 782], [bot + 330 * b, 930], [bot + 330 * a, 930]], 'rgba(226,130,58,.2)'); }
+    g.restore();
+    // 机と、背の高い椅子
+    const d = [13, 12, 15];
+    poly([[700, 612], [1010, 612], [1036, 636], [674, 636]], [38, 29, 26]); poly([[674, 636], [1036, 636], [1036, 652], [674, 652]], d); for (const x of [690, 1000]) poly([[x, 652], [x + 20, 652], [x + 20, 772], [x, 772]], d);
+    poly([[806, 612], [806, 594], [872, 588], [872, 612]], [92, 84, 74]); poly([[912, 612], [918, 580], [938, 580], [944, 612]], d);
+    poly([[520, 470], [536, 462], [540, 800], [522, 800]], d); poly([[622, 462], [638, 470], [636, 800], [618, 800]], d); for (const y of [482, 532, 582]) poly([[528, y], [630, y], [630, y + 24], [528, y + 24]], d); poly([[508, 662], [650, 662], [664, 690], [496, 690]], d); for (const x of [500, 644]) poly([[x, 690], [x + 17, 690], [x + 17, 836], [x, 836]], d);
+    // 壁の鎖（空の枷）
+    const chain = (x, y, n, r) => { g.strokeStyle = 'rgb(12,12,15)'; g.lineWidth = r * .42; for (let i = 0; i < n; i++) { g.beginPath(); g.ellipse(x + Math.sin(i * .5) * 3, y + i * r * 1.55, i % 2 ? r * .3 : r * .62, r, 0, 0, 7); g.stroke(); } g.lineWidth = r * .6; g.beginPath(); g.arc(x, y + n * r * 1.55 + r * 1.1, r * 1.9, 0, 7); g.stroke(); };
+    chain(730, 270, 9, 10); chain(860, 270, 7, 10); for (const x of [730, 860]) { g.fillStyle = rgba(ink); g.beginPath(); g.arc(x, 262, 13, 0, 7); g.fill(); }
+    mist(700, 120, [120, 112, 108], .035, 12); finish(.6);
+  },
 };
 function sack(x, y, w) {
   const h = w * .52; g.fillStyle = 'rgb(118,112,110)'; g.beginPath(); g.moveTo(x - w * .46, y + h * .5); g.bezierCurveTo(x - w * .6, y + h * .1, x - w * .5, y - h * .5, x - w * .3, y - h * .46); g.quadraticCurveTo(x, y - h * .62, x + w * .3, y - h * .46); g.bezierCurveTo(x + w * .5, y - h * .5, x + w * .6, y + h * .1, x + w * .46, y + h * .5); g.closePath(); g.fill();
