@@ -13,24 +13,29 @@ function run(first, want, { eat = 2 } = {}) {
   }
   return s;
 }
-const N = ['pass', 'avoid'], U = ['ask', 'usagi', 'east'];
+const N = ['pass', 'avoid', 'kumi', 'h_none'], U = ['ask', 'usagi', 'east', 'kumi', 'h_none'];
 let s;
 s = run(N, ['R']); assert.deepStrictEqual([s.end, s.n], ['nebel', { L: 3, S: 3, K: 0 }]); console.log('紅玉だけ', s.end, dateOf(s.day));
 s = run(U, ['R']); assert.deepStrictEqual([s.end, s.n.L], ['nebel', 4]);
 s = run(N, ['L']); assert.strictEqual(s.end, 'nebelL');
 s = run(N, ['S']); assert.strictEqual(s.end, 'tower');
-s = run(N, ['K']); assert(s.end === 'nebel' && s.brandt && !s.chase);
-s = run(N, ['L', 'S', 'K']); assert(s.end === 'nebelL' && s.chase && s.cards.length === 18); console.log('全札', s.end, dateOf(s.day), `${s.day} 日目に宿を発つ`);
-s = run(['ask', 'fort'], []); assert.strictEqual(s.end, 'fort');
-s = run(['pass', 'walk', 'fort'], []); assert.strictEqual(s.end, 'fort');
-s = run(['pass', 'walk', 'usagi', 'east'], ['L']); assert(s.usagi && s.n.L === 7);
+s = run(N, ['K']); assert(s.end === 'nebel' && s.brandt && !s.chase && G.pippeOf(s) === 'kumiai');
+s = run(N, ['L', 'S', 'K']); assert(s.end === 'nebelL' && s.chase && s.cards.length === 18); console.log('全札', s.end, dateOf(s.day), `${s.day} 日目`);
+s = run(['pass', 'avoid', 'shokai', 'h_talk'], ['K']); assert.strictEqual(s.end, 'zolm');
+for (const b of ['none', 'avoid', 'follow', 'talk', 'kill']) { s = run(['pass', 'avoid', 'kumi', 'h_' + b], ['R']); assert(s.hood === b && G.pippeOf(s) === (b === 'talk' ? 'talk' : 'normal')); }
+// 北の砦：入れば北砦エンド、戻れば全部訊いてもノーマル（仮の案）
+s = run(['ask', 'fort', 'enter'], []); assert.deepStrictEqual([s.end, dateOf(s.day)], ['fort', '霜月十一日']);
+s = run(['pass', 'walk', 'fort', 'enter'], []); assert.strictEqual(s.end, 'fort');
+s = run(['ask', 'fort', 'back', 'kumi', 'h_none'], ['L', 'S', 'K']); assert(s.end === 'nebel' && s.cards.length === 12 && s.day <= 20); console.log('砦から戻る', s.end, dateOf(s.day), s.cards.length, '枚');
+s = run(['pass', 'walk', 'usagi', 'east', 'kumi', 'h_none'], ['L']); assert(s.usagi && s.n.L === 7);
+assert.deepStrictEqual(['gate-q', 'road-q'].map(at => G.choices({ ...G.start(), at })[0].id), ['usagi', 'usagi']);
 
 // でたらめに二万回
 const seen = {}; let seed = 7; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
 for (let i = 0; i < 20000; i++) {
   const s = G.start(); let k = 0;
   while (!s.end) { assert(++k < 5000); const o = G.choices(s).filter(c => !c.why); assert(o.length); pages(G.pick(s, o[Math.floor(rnd() * o.length)].id)); assert(s.used <= 8); assert(new Set(s.cards).size === s.cards.length); }
-  assert.strictEqual(s.end, s.end === 'fort' ? 'fort' : s.n.L >= NEED ? 'nebelL' : s.n.S >= NEED ? 'tower' : 'nebel');
+  assert.strictEqual(s.end, ['fort', 'zolm'].includes(s.end) ? s.end : s.n.L >= NEED ? 'nebelL' : s.n.S >= NEED ? 'tower' : 'nebel');
   seen[s.end] = (seen[s.end] || 0) + 1;
 }
 console.log('でたらめ', seen); console.log('問題なし');

@@ -1,4 +1,4 @@
-// 試作の決まりごと（企画メモ v12 第6-3・6-4・9-1節）。画面を持たないので、node からも動かせる（test.js）。
+// 試作の決まりごと（企画メモ v13 第6-3・6-4・9-1節）。画面を持たないので、node からも動かせる（test.js）。
 // s：day 日（1＝霜月八日）、used 使った線（0〜8）、at いる所、n 話題の数、cards 拾った札、end 結末
 const DAY = 8, MOVE = 4, NEED = 5;
 const KAN = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
@@ -8,23 +8,31 @@ const dateOf = day => day <= 23 ? `霜月${kan(day + 7)}日` : `師走${kan(day 
 function makeGame(STORY, CARDS) {
   const byId = Object.fromEntries(CARDS.cards.map(c => [c.id, c]));
   const me = t => ['元マスター', t], left = s => DAY - s.used;
-  const place = { gate: ['北門', '01_kitamon'], road: ['北街道', '02_kitakaido'], moor: ['棘草の荒れ野', '03_areno'], v: ['', '04_higashi_mura'], inn: ['石橋の宿', '05_ishibashi'] };
-  const where = s => s.at[0] === 'v' ? { name: CARDS.places[s.at[1]].name, bg: place.v[1] } : { name: place[s.at.split('-')[0]][0], bg: place[s.at.split('-')[0]][1] };
+  const place = { gate: ['北門', '01_kitamon'], road: ['北街道', '02_kitakaido'], moor: ['棘草の荒れ野', '03_areno'], v: ['', '04_higashi_mura'], inn: ['石橋の宿', '05_ishibashi'], fort: ['北の砦', '12_kitatoride'], haus: ['ハウゼン', '07_hausen'] };
+  const where = s => s.at[0] === 'v' ? { name: CARDS.places[s.at[1]].name, bg: place.v[1] } : { name: place[s.at.split('-')[0]][0], bg: place[s.at.split('-')[0]][1], fig: s.at === 'haus-q' ? 'zukin' : null };
   const textOf = s => s.at[0] === 'v' ? STORY.village[s.at[1]] : STORY[s.at.split('-')[0]];
 
-  const start = () => ({ day: 1, used: 0, at: 'gate', n: { L: 0, S: 0, K: 0 }, cards: [], ate: 0, usagi: false, rewrote: false, end: null, chase: false, brandt: false });
+  const start = () => ({ day: 1, used: 0, at: 'gate', n: { L: 0, S: 0, K: 0 }, cards: [], ate: 0, usagi: false, rewrote: false, via: {}, skip: false, route: null, job: null, hood: null, end: null, chase: false, brandt: false });
   const intro = s => [{ bg: where(s).bg, fig: null }, ...textOf(s).open];
   const arrive = (s, at) => { s.used += MOVE; s.at = at; return intro(s); };
 
-  function take(s, id, lead) {
-    const c = byId[id]; s.used++; s.cards.push(id); s.n[id[0]]++;
+  function take(s, id, lead, key) {
+    const c = byId[id]; s.via[id] = key; s.used++; s.cards.push(id); s.n[id[0]]++;
     return [{ fig: c.fig }, ...lead, [c.who, c.text], c.mind, { card: id }, `${STORY.got}`, { fig: null }];
   }
   function finish(s, key) {
     s.end = key; const e = STORY.ends[key], out = [...e.tail];
-    if (key.startsWith('nebel')) { if (s.brandt) out.push(...STORY.brandt); if (s.chase) out.push(...STORY.chase); }
     return out;
   }
+  // 北の村と峠で三日。砦に着くのは夕方
+  const toFort = s => { s.day += 3; s.used = 0; return arrive(s, 'fort'); };
+  // 石橋を渡ってハウゼンへ。橋で尾けられるのは、頭巾の娘と組合の話が両方そろったとき
+  function toHaus(s, route) {
+    s.route = route;
+    return [...STORY.bridge[route], ...(s.brandt ? STORY.brandt : []), ...(s.chase ? STORY.chase : []), ...arrive(s, 'haus')];
+  }
+  // ピッペの一言（第11-1節の優先順）
+  const pippeOf = s => s.hood === 'talk' ? 'talk' : s.n.K >= NEED && s.job === 'kumi' ? 'kumiai' : 'normal';
   // 石橋の宿を発つ朝の判定（第6-3節の順）
   function verdict(s) {
     s.brandt = s.n.K >= NEED; s.chase = s.brandt && s.n.L >= NEED;
@@ -39,22 +47,30 @@ function makeGame(STORY, CARDS) {
       add('pass', '会釈して通る', MOVE, () => [fig('roujin'), ...T.gate.pass, ...arrive(s, 'road')]);
       add('ask', '去年のことを訊く', 1, () => { s.used++; s.at = 'gate-q'; return [fig('roujin'), ...T.gate.ask]; });
     } else if (s.at === 'gate-q') {
-      add('fort', '北の砦について訊く', 1, () => { s.used++; return [...T.gate.fort, ...finish(s, 'fort')]; });
+      // 兎人を先に出す（プロデューサーの指示 2026-12-25）
       add('usagi', '兎人について訊く', 1, () => { s.used++; s.usagi = true; s.n.L++; s.at = 'gate-e'; return T.gate.usagi; });
+      add('fort', '北の砦について訊く', 1, () => [...T.gate.fort, ...toFort(s)]);
     } else if (s.at === 'gate-e') {
       add('east', '東へ逸れて荒れ野へ', MOVE, () => arrive(s, 'moor'));
     } else if (s.at === 'road') {
       add('avoid', '避けて荒れ野を行く', MOVE, () => [...T.road.avoid, ...arrive(s, 'moor')]);
       add('walk', '名乗って並んで歩く', 1, () => { s.used++; s.at = 'road-q'; return [fig('gorm'), ...T.road.walk]; });
     } else if (s.at === 'road-q') {
-      add('fort', '北の砦について訊く', 1, () => { s.used++; return [...T.road.fort, ...finish(s, 'fort')]; });
       add('usagi', '兎人について訊く', 1, () => { s.used++; s.usagi = true; s.n.L++; s.at = 'road-e'; return [...T.road.usagi, fig(null)]; });
+      add('fort', '北の砦について訊く', 1, () => [...T.road.fort, ...toFort(s)]);
+    } else if (s.at === 'fort') {
+      // 仮の案：戻ると村を二つ飛ばすので、札はどの話題も 4 枚までになり、ノーマルに落ち着く
+      add('back', '北門へ戻る', 0, () => { s.day += 3; s.used = 0; s.skip = true; return [...T.fort.back, ...arrive(s, 'moor')]; });
+      add('enter', '門の中へ入る', 0, () => [...T.fort.enter, ...finish(s, 'fort')]);
+    } else if (s.at === 'haus-q') {
+      const b = (key, label) => add('h_' + key, label, 0, () => { s.hood = key; return [...T.haus[key], ...finish(s, s.job === 'shokai' ? 'zolm' : s.route)]; });
+      b('none', '何もしない'); b('avoid', '並んで歩くのを避ける'); b('follow', '尾ける'); b('talk', '声をかける'); b('kill', '探られる前に始末する');
     } else if (s.at === 'road-e') {
       add('east', '東へ逸れて荒れ野へ', MOVE, () => arrive(s, 'moor'));
     } else {
-      const inn = s.at === 'inn', k = inn ? 6 : s.at === 'moor' ? 0 : +s.at[1], x = textOf(s);
+      const inn = s.at === 'inn', haus = s.at === 'haus', k = inn ? 6 : s.at === 'moor' || haus ? 0 : +s.at[1], x = textOf(s);
       if (k) {
-        const talk = (key, label, id, lead) => add(key, label, 1, () => take(s, id, T.lead[id] || lead || [me(T.question[key])]), s.cards.includes(id) ? 'もう聞いた' : '');
+        const talk = (key, label, id, lead) => add(key, label, 1, () => take(s, id, T.lead[id] || lead || [me(T.question[key])], key), !s.cards.includes(id) ? '' : s.via[id] === key ? 'もう聞いた' : '同じ話になった');
         const r = CARDS.places[k].ruby;
         talk('R', '紅玉のことを訊く', r + k, [me(T.question.R), T.ruby[r]]);
         talk('L', inn ? '銭を払って宿帳を訊く' : '頭巾の客のことを訊く', 'L' + k, inn && T.inn.pay);
@@ -62,14 +78,19 @@ function makeGame(STORY, CARDS) {
         talk('K', '組合の者だと名乗って訊く', 'K' + k);
         if (inn) add('W', '噂を書き換えて置いていく', 1, () => { s.used++; s.rewrote = true; return T.inn.rewrite; }, s.rewrote ? 'もう置いた' : '');
       }
-      add('eat', '飯にする', 1, () => { s.used++; s.ate++; return x.meal; }, s.ate >= 2 ? 'もう二度食べた' : '');
-      if (inn) add('go', '宿を発つ', MOVE, () => { s.used += MOVE; return finish(s, verdict(s)); });
+      add('eat', '飯にする', 1, () => { s.used++; s.ate++; return s.ate === 2 ? x.again : x.meal; }, s.ate >= 2 ? 'もう二度食べた' : '');
+      if (inn) add('go', '宿を発つ', MOVE, () => { const v = verdict(s); if (v !== 'tower') return toHaus(s, v); s.used += MOVE; return finish(s, v); });
+      else if (haus) {
+        const job = (key, label, why) => add(key, label, 1, () => { s.job = key; s.used = 7; s.at = 'haus-q'; return [...T.haus[key], ...T.haus.hood, ...(s.chase ? T.haus.chased : []), ...T.haus.weigh]; }, why);
+        job('kumi', '川舟の組の仕事を請ける');
+        if (s.brandt) job('shokai', 'ブラント商会の仕事を請ける');
+      } else if (!k && s.skip) add('go', '東の村へ発つ', MOVE, () => { s.day++; s.used = 0; return [...T.fort.skip, ...arrive(s, 'v3')]; });
       else { const next = k < 5 ? 'v' + (k + 1) : 'inn'; add('go', k === 0 ? '東の村へ発つ' : k < 5 ? '次の村へ発つ' : '石橋の宿へ発つ', MOVE, () => arrive(s, next)); }
     }
     // 北門と、話の途中のほかは、いつでも寝られる
-    if (!s.at.startsWith('gate') && !s.at.endsWith('-q')) add('sleep', '寝る（翌朝になる）', 0, () => {
+    if (!s.at.startsWith('gate') && !s.at.endsWith('-q') && s.at !== 'fort') add('sleep', '寝る（翌朝になる）', 0, () => {
       // 初日は食べる間がないまま荒れ野に着くので、村に入ってから数える
-      const hungry = !s.ate && (s.at[0] === 'v' || s.at === 'inn'), t = textOf(s).sleep || STORY.roadSleep; s.day++; s.used = 0; s.ate = 0;
+      const hungry = !s.ate && (s.at[0] === 'v' || s.at === 'inn' || s.at === 'haus'), t = textOf(s).sleep || STORY.roadSleep; s.day++; s.used = 0; s.ate = 0;
       return [{ fig: null }, ...t, { morning: true }, ...(hungry ? [STORY.hungry] : []), STORY.morning];
     });
     return out;
@@ -79,6 +100,6 @@ function makeGame(STORY, CARDS) {
     if (!c || c.why) throw new Error(`選べない: ${id}`);
     return c.run();
   }
-  return { start, intro, choices, pick, where, byId, dateOf };
+  return { start, intro, choices, pick, where, byId, dateOf, pippeOf };
 }
 if (typeof module !== 'undefined') module.exports = { makeGame, dateOf, DAY, NEED };

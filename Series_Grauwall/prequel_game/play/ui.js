@@ -2,9 +2,10 @@
 {
   const $ = id => document.getElementById(id), G = makeGame(STORY, CARDS);
   const art = f => ART ? ART[f] : `../art/${f}`;
-  const KEY = 'hatsuka-amari-play1', load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const KEY = 'hatsuka-amari-play2', load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
   const save = o => { try { localStorage.setItem(KEY, JSON.stringify({ ...load(), ...o })); } catch {} };
   const LINES = ['', 'ひとつ', 'ふたつ', 'みっつ', 'よっつ'];
+  const HOOD = { none: '何もしなかった', avoid: '避けた', follow: '尾けた', talk: '声をかけた', kill: '始末した' };
   let s = null, queue = [], clock = null;
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 
@@ -14,7 +15,7 @@
   function setFig(f) { if (f) $('fig').src = art(`chara/${f}.png`); $('fig').classList.toggle('on', !!f); }
   function head() {
     const w = G.where(s), day = $('clock').lastChild;
-    $('where').replaceChildren(s.end ? '' : w.name, el('small', `札 ${s.cards.length} 枚`));
+    $('where').replaceChildren(s.end === 'tower' ? '' : w.name, el('small', `札 ${s.cards.length} 枚`));
     $('clock').firstChild.src = art(`ui/rousoku_${clock || s.used}.png`);
     $('clock').firstChild.alt = clock ? '火の消えた蝋燭' : `刻み蝋燭。残りの線は ${DAY - s.used}`;
     day.textContent = clock ? '――' : dateOf(s.day);
@@ -42,7 +43,7 @@
     b.focus({ preventScroll: true });
   }
   function menu() {
-    save({ s }); setFig(null); head();
+    save({ s }); setFig(G.where(s).fig); head();
     const b = $('box'), left = DAY - s.used; b.className = 'choose'; b.disabled = true;
     b.replaceChildren(el('span', left ? `どうするか。蝋燭の線は、あと${left}本。` : '蝋燭が燃え尽きた。今日はもう、寝るしかない。'));
     $('menu').replaceChildren(...G.choices(s).map(c => {
@@ -70,7 +71,7 @@
     setBg('01_kitamon'); setFig(null); $('bg').style.filter = '';
     const go = el('button', '北門へ向かう', 'tool'), saved = load();
     go.onclick = () => { const n = G.start(); play(n, G.intro(n)); };
-    const kids = [el('h1', '二十日あまり'), el('p', '北門から石橋の宿まで。訊いた話で、行き先が変わる。'), go];
+    const kids = [el('h1', '二十日あまり'), el('p', '北門からハウゼンまで。訊いた話で、行き先が変わる。'), go];
     if (saved.s && !saved.s.end) { const c = el('button', `${dateOf(saved.s.day)}の続きから`, 'tool'); c.onclick = () => { setBg(G.where(saved.s).bg); play(saved.s, []); }; kids.push(c); }
     if (saved.ends?.length) kids.push(el('p', `見た結末：${saved.ends.map(k => STORY.ends[k].name).join('、')}`));
     cover(...kids); go.focus({ preventScroll: true });
@@ -80,7 +81,10 @@
     save({ s: null, ends: [...new Set([...(load().ends || []), s.end])] });
     const rows = [`${dateOf(s.day)}（${s.day} 日目）　札 ${s.cards.length} 枚`, ...Object.entries(CARDS.topics).map(([t, n]) => `${n}　${s.n[t]}${s.n[t] >= NEED ? '　← 5 に届いた' : ''}`)];
     if (s.usagi) rows.push('（頭巾の娘の足跡のうち 1 は、兎人について訊いた分）');
-    if (s.brandt) rows.push('ブラント商会の仕事が選べるようになった'); if (s.chase) rows.push('頭巾の旅人が、あとを尾けてくる');
+    if (s.brandt) rows.push('ブラント商会の仕事が選べるようになった'); if (s.chase) rows.push('頭巾の旅人に、橋から尾けられた');
+    if (s.skip) rows.push('北の砦から戻った（仮の道）。村を二つ飛ばした');
+    if (s.hood) rows.push(`頭巾の旅人に：${HOOD[s.hood]}`);
+    if (s.hood && s.end !== 'zolm') rows.push(`ネーベルで待っている一言：${STORY.pippe[G.pippeOf(s)]}`);
     ul.append(...rows.map(r => el('li', r)));
     again.onclick = title; setFig(null); cover(el('h1', e.name), el('p', e.note), ul, again); $('cover').firstChild.style.fontSize = 'clamp(28px,5vw,46px)'; again.focus({ preventScroll: true });
   }
