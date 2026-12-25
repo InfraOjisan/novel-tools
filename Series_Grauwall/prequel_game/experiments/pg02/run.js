@@ -1,0 +1,166 @@
+#!/usr/bin/env node
+/* pg02 の実行：モデルに試作を一手ずつ遊ばせ、何を選んだかを記録する（Node 18 以上。追加のインストールは要らない）
+
+  node run.js check           モデル名が OpenRouter にあるかと、値段を見る（お金はかからない）
+  node run.js play [id ...]   遊ばせる。途中で止めても、もう一度打てば続きから
+  node run.js report          out/plays/ を集計して 集計.md に書く
+  node run.js mock            でたらめに選ぶ偽のモデルで通す（動作確認用。out-mock/ に書く）
+
+キーは環境変数 OPENROUTER_API_KEY、なければ上の階層の .env を探す（pg01 と同じ）。
+費用の合計が models.json の budget_usd を超えたら止まる。 */
+const fs = require('fs'), path = require('path');
+const here = (...p) => path.join(__dirname, ...p), GAME = here('..', '..', 'play');
+const { makeGame, dateOf, DAY } = require(path.join(GAME, 'core.js')), STORY = require(path.join(GAME, 'story.js')), CARDS = require(path.join(GAME, 'cards.js'));
+const G = makeGame(STORY, CARDS), CFG = JSON.parse(fs.readFileSync(here('models.json'), 'utf8'));
+const BASE = process.env.NOVEL_LLM_BASE_URL || 'https://openrouter.ai/api/v1';
+const read = f => fs.readFileSync(here(f), 'utf8'), LIMIT = 150;
+const cmd = process.argv[2], ids = process.argv.slice(3), OUT = here(cmd === 'mock' ? 'out-mock' : 'out', 'plays');
+
+// 初見と、第1〜12回を読んだ人の二通り。読んだ人には pg01 の読者用のあらすじを渡す
+const digest = fs.readFileSync(here('..', 'pg01', 'READER_PACK.md'), 'utf8').split('## このゲームについて')[0].split('\n').filter(l => !/^#\s|^>/.test(l)).join('\n').trim();
+const COND = { 初見: '', 既刊読者: `\n\nあなたは、この男が出てくる小説のシリーズを第12回まで読んでいます。覚えている内容は次のとおりです。\n\n${digest}` };
+
+function key() {
+  if (process.env.OPENROUTER_API_KEY) return process.env.OPENROUTER_API_KEY;
+  for (let d = __dirname; ; d = path.dirname(d)) {
+    const f = path.join(d, '.env');
+    if (fs.existsSync(f)) for (const l of fs.readFileSync(f, 'utf8').split('\n')) {
+      const m = l.match(/^\s*(OPENROUTER_API_KEY|NOVEL_PROVIDER_APIKEY)\s*=\s*(.+?)\s*$/); if (m) return m[2].replace(/^["']|["']$/g, '');
+    }
+    if (d === path.dirname(d)) throw new Error('OPENROUTER_API_KEY が見つかりません');
+  }
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let spent = 0;
+
+async function call(m, messages) {
+  if (cmd === 'mock') return mock(messages);
+  // 前のやりとりは毎回同じなので、Anthropic には使い回しの印を付ける（ほかの会社は自動）
+  const msgs = m.slug.startsWith('anthropic/') ? messages.map((x, i) => i === 0 || i === messages.length - 1 ? { ...x, content: [{ type: 'text', text: x.content, cache_control: { type: 'ephemeral' } }] } : x) : messages;
+  const body = { model: m.slug, messages: msgs, max_tokens: CFG.max_tokens, usage: { include: true }, ...(CFG.reasoning && { reasoning: CFG.reasoning }), ...m.extra };
+  for (let t = 1; ; t++) {
+    let err, stop = false;
+    try {
+      const r = await fetch(`${BASE}/chat/completions`, { method: 'POST', headers: { Authorization: `Bearer ${key()}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(300000) });
+      const d = await r.json().catch(() => ({}));
+      spent += d.usage?.cost || 0;
+      const text = d.choices?.[0]?.message?.content;
+      if (r.ok && text) return { text, usage: d.usage };
+      err = `${r.status} ${JSON.stringify(d.error || d.choices?.[0]?.finish_reason || d).slice(0, 300)}`; stop = [400, 401, 402, 403, 404].includes(r.status);
+    } catch (e) { err = e.message; stop = /見つかりません/.test(err); }
+    if (stop || t >= 4) throw new Error(`${m.id}: ${err}`);
+    await wait(5000 * t);
+  }
+}
+let mockSeed = 11; const rnd = () => (mockSeed = (mockSeed * 48271) % 2147483647) / 2147483647;
+function mock(messages) {
+  const q = messages.at(-1).content, n = (q.match(/^\d+\. /gm) || []).length;
+  return { text: n ? '```json\n' + JSON.stringify({ choice: 1 + Math.floor(rnd() * n), why: 'なんとなく' }) + '\n```' : JSON.stringify({ fun: 3, next: 4, again: 3, candle: 2, expected: 3, best: 'a', dull: 'b', empty: 'c', line: 'd', wish: 'e', comment: 'f' }), usage: { prompt_tokens: Math.round(messages.reduce((a, x) => a + x.content.length, 0)), cost: 0 } };
+}
+const json = t => { const a = t.indexOf('{'), b = t.lastIndexOf('}'); try { return JSON.parse(t.slice(a, b + 1)); } catch { return null; } };
+
+// 画面を文字にする
+const show = pages => pages.flatMap(p => typeof p === 'string' ? [p] : Array.isArray(p) ? [`${p[0]}${p[1]}`] : p.morning ? ['（翌朝）'] : p.clock ? ['（画面が暗くなり、蝋燭の火が消える）'] : []).join('\n');
+const hash = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7);
+function shuffle(a, seed) { let s = seed || 1; a = [...a]; for (let i = a.length - 1; i > 0; i--) { s = (s * 48271) % 2147483647; const j = s % (i + 1);[a[i], a[j]] = [a[j], a[i]]; } return a; }
+// 選択肢の並びは毎回混ぜる。先頭ばかり選ぶ癖が、好みに見えないように
+function menu(s, name, n) {
+  const all = G.choices(s), open = shuffle(all.filter(c => !c.why), hash(`${name}/${n}`)), shut = all.filter(c => c.why);
+  const line = c => `${c.label}${c.cost ? `（線${c.cost}本）` : ''}`;
+  return { open, text: `【${G.where(s).name}　${dateOf(s.day)}　蝋燭の線はあと${DAY - s.used}本　札${s.cards.length}枚】\n${open.map((c, i) => `${i + 1}. ${line(c)}`).join('\n')}${shut.length ? `\n（いまは選べない：${shut.map(c => `${c.label}＝${c.why}`).join('、')}）` : ''}` };
+}
+function ending(s) {
+  const e = STORY.ends[s.end];
+  return `――${e.name}――\n${e.note}\n${dateOf(s.day)}（${s.day}日目）　札${s.cards.length}枚\n${Object.entries(CARDS.topics).map(([t, n]) => `${n} ${s.n[t]}`).join('　')}`;
+}
+
+async function play(m, cond, run) {
+  const name = `${m.id}__${cond}__${run}`, file = path.join(OUT, `${name}.json`);
+  const rec = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { model: m.id, tier: m.tier, slug: m.slug, cond, run, steps: [], tokens: 0, cost: 0 };
+  if (rec.after) return;
+  const save = () => fs.writeFileSync(file, JSON.stringify(rec, null, 1));
+  const s = G.start(), msgs = [{ role: 'system', content: read('player.md').trim() + COND[cond] }];
+  let text = show(G.intro(s)), n = 0;
+  const ask = async (content, ok) => {
+    let q = content;
+    for (let t = 0; t < 3; t++) {
+      const { text: a, usage } = await call(m, [...msgs, { role: 'user', content: q }]), j = json(a);
+      rec.tokens += usage?.prompt_tokens || 0; rec.cost += usage?.cost || 0;
+      if (j && ok(j)) { msgs.push({ role: 'user', content }, { role: 'assistant', content: JSON.stringify(j) }); return j; }
+      q = `${content}\n\n（指定の JSON だけを返してください）`;
+    }
+    throw new Error(`${name}: 答えの形が三回とも読めませんでした`);
+  };
+  while (!s.end && n < LIMIT) {
+    const { open, text: list } = menu(s, name, n);
+    let id = open[0].id;
+    if (open.length > 1) {
+      const screen = `${text}\n\n${list}`, old = rec.steps[n]; let j;
+      if (old) { j = { choice: old.shown.indexOf(old.pick) + 1, why: old.why }; msgs.push({ role: 'user', content: screen }, { role: 'assistant', content: JSON.stringify(j) }); }
+      else {
+        if (spent > CFG.budget_usd) throw new Error(`費用が ${CFG.budget_usd} ドルを超えたので止めました`);
+        j = await ask(screen, j => Number.isInteger(+j.choice) && open[+j.choice - 1]);
+        rec.steps.push({ at: s.at, day: s.day, left: DAY - s.used, shown: open.map(c => c.id), pick: open[j.choice - 1].id, why: String(j.why ?? '') }); save();
+      }
+      id = open[j.choice - 1].id; n++; text = '';
+    }
+    text = [text, show(G.pick(s, id))].filter(Boolean).join('\n');
+  }
+  Object.assign(rec, { end: s.end || '終わらず', day: s.day, n: s.n, cards: s.cards, brandt: s.brandt, chase: s.chase });
+  rec.after = await ask(`${text}\n\n${s.end ? ending(s) : '（ここで試遊の時間が終わりました）'}\n\n${read('after.md')}`, j => j.fun && j.comment);
+  save(); fs.writeFileSync(path.join(OUT, `${name}.md`), `# ${name}\n\n` + msgs.slice(1).map(x => x.role === 'user' ? x.content : `\n**→ ${x.content}**\n`).join('\n'));
+  console.log(`${name}：${s.end ? STORY.ends[s.end].name : '終わらず'}　${s.day}日目　札${s.cards.length}枚　選択${n}回`);
+}
+
+async function main() {
+  const models = CFG.models.filter(m => !ids.length || ids.includes(m.id));
+  if (cmd === 'check') {
+    const list = (await (await fetch(`${BASE}/models`)).json()).data;
+    for (const m of models) {
+      const x = list.find(x => x.id === m.slug), alt = list.filter(x => x.id.startsWith(m.slug.split('/')[0] + '/')).slice(0, 12).map(x => x.id);
+      console.log(x ? `○ ${m.id}　${m.slug}　入力 $${(x.pricing.prompt * 1e6).toFixed(2)} ／ 出力 $${(x.pricing.completion * 1e6).toFixed(2)}（百万トークン）` : `× ${m.id}　${m.slug} がありません。近いもの：${alt.join(', ')}`);
+    }
+  } else if (cmd === 'play' || cmd === 'mock') {
+    fs.mkdirSync(OUT, { recursive: true });
+    // モデルごとに並べて走らせ、同じモデルの中は一つずつ
+    const res = await Promise.allSettled(models.map(async m => { for (let r = 1; r <= CFG.runs; r++) for (const c of Object.keys(COND)) await play(m, c, r); }));
+    res.filter(r => r.status === 'rejected').forEach(r => console.error('止まった：', r.reason.message));
+    console.log(`費用 $${spent.toFixed(2)}`);
+    if (cmd === 'mock') report();
+    if (res.some(r => r.status === 'rejected')) process.exitCode = 1;
+  } else if (cmd === 'report') report();
+  else console.log(fs.readFileSync(__filename, 'utf8').match(/\/\*([\s\S]*?)\*\//)[1]);
+}
+
+function report() {
+  const all = fs.readdirSync(OUT).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8'))), P = all.filter(p => p.after);
+  const ms = CFG.models.filter(m => P.some(p => p.model === m.id)), mean = a => a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1) : '―', of = m => P.filter(p => p.model === m.id);
+  const table = (h, rows) => [`| ${h.join(' | ')} |`, `|${h.map(() => '---').join('|')}|`, ...rows.map(r => `| ${r.join(' | ')} |`)].join('\n');
+  const cell = x => String(x ?? '').replace(/\s*\n\s*/g, ' ').replace(/\|/g, '／'), count = (a, f) => a.filter(f).length, endName = e => STORY.ends[e]?.name || e;
+  const groups = [...ms.map(m => [`${m.id}（${m.tier}）`, of(m)]), ...Object.keys(COND).map(c => [c, P.filter(p => p.cond === c)]), ['**全部**', P]];
+  const out = ['# pg02 集計', '', `> run.js report が書き出したもの。遊び終えた ${P.length} 回${all.length > P.length ? `（ほかに途中の ${all.length - P.length} 回は数えていない）` : ''}。`, ''];
+  const add = (t, b, note) => out.push(`## ${t}`, '', ...(note ? [note, ''] : []), b, '');
+  add('1. 結末', table(['', ...Object.keys(STORY.ends).map(endName), '終わらず', '札', '日', 'ブラント', '追跡'], groups.map(([n, g]) => [n, ...[...Object.keys(STORY.ends), '終わらず'].map(e => count(g, p => p.end === e)), mean(g.map(p => p.cards.length)), mean(g.map(p => p.day)), count(g, p => p.brandt), count(g, p => p.chase)])));
+  const LABEL = { pass: '会釈して通る', ask: '去年のことを訊く', fort: '北の砦', usagi: '兎人', avoid: '避ける', walk: '並んで歩く', sleep: '寝る', R: '紅玉', L: '頭巾の客', S: '塔', K: '組合', W: '噂を書き換える', eat: '飯', go: '発つ' };
+  const POINT = { gate: 'P1 北門', 'gate-q': 'P1 の問い', road: 'P2 北街道', 'road-q': 'P2 の問い' };
+  add('2. 道の分かれ目', table(['', '選んだもの', ...ms.map(m => m.id), ...Object.keys(COND), '計'], Object.entries(POINT).flatMap(([at, n]) => {
+    const hit = (g, id) => g.flatMap(p => p.steps).filter(s => s.at === at && s.pick === id).length;
+    return [...new Set(P.flatMap(p => p.steps).filter(s => s.at === at).flatMap(s => s.shown))].map(id => [n, LABEL[id], ...ms.map(m => hit(of(m), id)), ...Object.keys(COND).map(c => hit(P.filter(p => p.cond === c), id)), hit(P, id)]);
+  })));
+  const inVil = p => p.steps.filter(s => s.at[0] === 'v' || s.at === 'inn'), rate = (g, id) => { const x = g.flatMap(inVil).filter(s => s.shown.includes(id)); return x.length ? `${Math.round(100 * count(x, s => s.pick === id) / x.length)}%` : '―'; };
+  const acts = ['R', 'L', 'S', 'K', 'W', 'eat', 'go', 'sleep'];
+  add('3. 村と宿で何を選ぶか', table(['', ...acts.map(a => LABEL[a])], groups.map(([n, g]) => [n, ...acts.map(a => rate(g, a))])), '選べたときに、実際に選んだ割合。');
+  const first = (g, id) => count(g, p => { const s = inVil(p).find(s => 'RLSK'.includes(s.pick)); return s && s.pick === id; });
+  add('4. 最初に訊いたこと', table(['', '紅玉', '頭巾の客', '塔', '組合', '何も訊かない'], groups.map(([n, g]) => [n, ...['R', 'L', 'S', 'K'].map(k => first(g, k)), count(g, p => !inVil(p).some(s => 'RLSK'.includes(s.pick)))])));
+  add('5. 札ごとの拾われ方', table(['札', '題', '拾った回'], CARDS.cards.map(c => [c.id, c.title, `${count(P, p => p.cards.includes(c.id))}／${P.length}`])));
+  const S = P.flatMap(p => p.steps), top = count(S, s => s.shown[0] === s.pick), exp = S.reduce((a, s) => a + 1 / s.shown.length, 0);
+  add('6. 並び順の癖', `先頭の選択肢を選んだのは ${top} 回。でたらめに選んだときの見込みは ${exp.toFixed(0)} 回（全 ${S.length} 回の選択）。大きく上回るなら、上の数字は割り引いて読む。`);
+  const Q = { fun: '面白い', next: '続きを', again: '遊び直し', candle: '蝋燭が効いた', expected: '結末に納得' };
+  add('7. 感想の点（1〜5）', table(['', ...Object.values(Q)], groups.map(([n, g]) => [n, ...Object.keys(Q).map(k => mean(g.map(p => +p.after[k]).filter(x => x)))])));
+  const W = { best: '良かった場面', dull: '退屈だった所', empty: 'どれでも同じに感じた選択', line: '引っかかった文章', wish: '欲しかった選択肢' };
+  add('8. 自由な感想', P.map(p => `### ${p.model}・${p.cond}・${p.run}回目（${endName(p.end)}、札${p.cards.length}枚）\n\n${String(p.after.comment).trim()}`).join('\n\n'));
+  for (const [k, t] of Object.entries(W)) add(`9. ${t}`, P.map(p => `- **${p.model}・${p.cond}**（${endName(p.end)}）：${cell(p.after[k])}`).join('\n'));
+  add('10. 分かれ目での理由', P.flatMap(p => p.steps.filter(s => POINT[s.at]).map(s => `- ${POINT[s.at]}／**${LABEL[s.pick]}**　${p.model}・${p.cond}：${cell(s.why)}`)).sort().join('\n'));
+  const f = path.join(OUT, '..', '..', cmd === 'mock' ? 'out-mock/集計.md' : '集計.md'); fs.writeFileSync(f, out.join('\n')); console.log(f);
+}
+main().catch(e => { console.error(e.message); process.exitCode = 1; });
