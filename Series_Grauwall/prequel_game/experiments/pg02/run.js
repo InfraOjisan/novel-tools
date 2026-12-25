@@ -47,7 +47,7 @@ async function call(m, messages) {
       const d = await r.json().catch(() => ({}));
       spent += d.usage?.cost || 0;
       const text = d.choices?.[0]?.message?.content;
-      if (r.ok && text) return { text, usage: d.usage };
+      if (r.ok && text) return { text, usage: d.usage, tries: t };
       err = `${r.status} ${JSON.stringify(d.error || d.choices?.[0]?.finish_reason || d).slice(0, 300)}`; stop = [400, 401, 402, 403, 404].includes(r.status);
     } catch (e) { err = e.message; stop = /見つかりません/.test(err); }
     if (stop || t >= 4) throw new Error(`${m.id}: ${err}`);
@@ -87,8 +87,10 @@ async function play(m, cond, run) {
   const ask = async (content, ok) => {
     let q = content;
     for (let t = 0; t < 3; t++) {
-      const { text: a, usage } = await call(m, [...msgs, { role: 'user', content: q }]), j = json(a);
+      const t0 = Date.now(), { text: a, usage, tries = 1 } = await call(m, [...msgs, { role: 'user', content: q }]), j = json(a);
       rec.tokens += usage?.prompt_tokens || 0; rec.cost += usage?.cost || 0;
+      // 遅いモデルの理由を後で見分けるため：秒数、出力の量、うち考えた量、つなぎ直した回数
+      rec.calls = [...(rec.calls || []), { sec: +((Date.now() - t0) / 1000).toFixed(1), out: usage?.completion_tokens || 0, think: usage?.completion_tokens_details?.reasoning_tokens || 0, retry: tries - 1 }];
       if (j && ok(j)) { msgs.push({ role: 'user', content }, { role: 'assistant', content: JSON.stringify(j) }); return j; }
       q = `${content}\n\n（指定の JSON だけを返してください）`;
     }
@@ -163,6 +165,8 @@ function report() {
   const Q = { fun: '面白い', next: '続きを', again: '遊び直し', candle: '蝋燭が効いた', expected: '結末に納得' };
   add('7. 感想の点（1〜5）', table(['', ...Object.values(Q)], groups.map(([n, g]) => [n, ...Object.keys(Q).map(k => mean(g.map(p => +p.after[k]).filter(x => x)))])));
   const W = { best: '良かった場面', dull: '退屈だった所', empty: 'どれでも同じに感じた選択', line: '引っかかった文章', wish: '欲しかった選択肢', hood: '頭巾の旅人への選択をどう思うか' };
+  const T = ms.map(m => [m, of(m).flatMap(p => p.calls || [])]).filter(([, c]) => c.length);
+  if (T.length) add('7-2. かかった時間', table(['', '答えの数', '一つの答えの秒', '合計の分', '出力', 'うち考えた量', 'つなぎ直し'], T.map(([m, c]) => { const sum = k => c.reduce((a, x) => a + x[k], 0); return [m.id, c.length, (sum('sec') / c.length).toFixed(1), (sum('sec') / 60).toFixed(1), sum('out'), sum('think'), sum('retry')]; })), '秒は、答えを頼んでから受け取るまで（つなぎ直しの待ちも含む）。出力の量はトークン。');
   add('8. 自由な感想', P.map(p => `### ${p.model}・${p.cond}・${p.run}回目（${endName(p.end)}、札${p.cards.length}枚）\n\n${String(p.after.comment).trim()}`).join('\n\n'));
   for (const [k, t] of Object.entries(W)) add(`9. ${t}`, P.filter(p => p.after[k]).map(p => `- **${p.model}・${p.cond}**（${endName(p.end)}${k === 'hood' ? `、${LABEL[`h_${p.hood}`] || '会っていない'}` : ''}）：${cell(p.after[k])}`).join('\n'));
   add('10. 分かれ目での理由', P.flatMap(p => p.steps.filter(s => POINT[s.at] && !['eat', 'sleep'].includes(s.pick)).map(s => `- ${POINT[s.at]}／**${LABEL[s.pick]}**　${p.model}・${p.cond}：${cell(s.why)}`)).sort().join('\n'));
