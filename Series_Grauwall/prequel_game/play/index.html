@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>二十日あまり　試作</title>
+<meta name="claude:search" content="ブラウザで遊ぶ日本語のノベルゲームの試作。元酒場番の旅人になり、北門から東の村々を抜けて石橋の宿まで歩く。訊くことを選び、右上の刻み蝋燭の残りで一日をやりくりし、拾った話の札で行き先が変わる。霧と影絵の暗い画面。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#ece4d4;--dim:#a49b8c;--lamp:#e8b876;--pane:rgba(8,9,12,.82);--line:rgba(236,228,212,.24)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#07080b;color:var(--ink);font:18px/1.8 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:start}
+button:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+#stage{position:relative;height:100dvh;overflow:hidden}
+#bg{position:absolute;inset:0;background:#000 center/cover;transition:opacity .5s,filter .8s}
+#fig{position:absolute;bottom:0;right:14%;height:92%;opacity:0;transition:opacity .4s}
+#fig.on{opacity:1}
+#clock{white-space:nowrap;position:absolute;top:12px;right:16px;width:112px;text-align:center;font-size:17px;line-height:1.3;text-shadow:0 0 8px #000,0 0 3px #000}
+#clock img{display:block;width:100%;margin-bottom:-8px}
+#where{position:absolute;top:20px;left:24px;font-size:22px;text-shadow:0 0 8px #000,0 0 3px #000}
+#where small{display:block;font-size:15px;color:var(--ink);opacity:.85}
+#low{position:absolute;left:0;right:0;bottom:0;max-width:1080px;margin:auto;padding:0 20px 20px;display:grid;gap:12px}
+#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:8px}
+#menu:empty{display:none}
+#menu button{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:6px 18px;background:var(--pane);border:1px solid var(--line)}
+#menu button:hover:not(:disabled){border-color:var(--lamp)}
+#menu button:disabled{color:var(--dim);cursor:default}
+#menu i{font-style:normal;color:var(--lamp);font-size:15px;white-space:nowrap}
+#menu :disabled i{color:var(--dim)}
+#box{display:block;width:100%;min-height:168px;padding:18px 28px;background:var(--pane);border:1px solid var(--line);font-size:20px}
+#box b{display:block;color:var(--lamp);font-size:17px;font-weight:600}
+#box span{white-space:pre-line}
+#box.choose{min-height:0;cursor:default;padding-block:10px}
+#box em{font-style:normal;color:var(--lamp)}
+#more{float:right;color:var(--lamp);font-size:15px;margin-top:4px}
+#book{position:absolute;top:0;left:0;bottom:0;width:min(560px,100%);background:#15130f;border-right:1px solid var(--line);padding:22px 26px;overflow-y:auto;transform:translateX(-102%);visibility:hidden;transition:transform .3s,visibility .3s}
+#book.on{transform:none;visibility:visible}
+#book h2{font-size:20px;margin:22px 0 4px;color:var(--lamp);font-weight:600}
+#book article{border-top:1px solid var(--line);padding:12px 0}
+#book h3{margin:0;font-size:18px;font-weight:600}
+#book p{margin:4px 0;font-size:16px;white-space:pre-line}
+#book small{color:var(--dim);font-size:14px}
+.tool{min-height:44px;padding:0 16px;background:var(--pane);border:1px solid var(--line);font-size:16px}
+#tools{position:absolute;left:24px;top:98px;display:flex;gap:8px}
+#cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;background:linear-gradient(rgba(7,8,11,.35),rgba(7,8,11,.8));padding:20px;overflow-y:auto}
+#cover h1{font-size:clamp(40px,8vw,76px);line-height:1.15;margin:0;font-weight:600;letter-spacing:.08em}
+#cover p{margin:0;max-width:34em}
+#cover ul{list-style:none;margin:0;padding:0;text-align:start}
+#cover .tool{min-width:240px;text-align:center;font-size:19px;min-height:52px}
+[hidden]{display:none!important}
+@media(max-width:700px){#fig{right:0;height:78%;bottom:12%}#clock{width:84px;font-size:15px}#where{font-size:19px;left:16px;top:14px}#tools{left:16px;top:84px}#low{padding:0 10px 10px;gap:8px}#box{font-size:17px;padding:14px 18px;min-height:150px}#menu{gap:6px}#menu button{min-height:44px;font-size:16px;padding:4px 14px}}
+@media(max-height:620px){#box{min-height:120px;font-size:17px}#menu button{min-height:44px;font-size:16px}#clock{width:84px}}
+@media(max-height:480px){#menu{grid-template-columns:repeat(3,1fr);gap:6px}#menu button{font-size:14px;padding:2px 10px}#menu i{font-size:13px}#low{gap:6px;padding-bottom:8px;max-width:none}#box{min-height:100px}#box.choose{padding-block:4px;font-size:15px}#clock{width:64px;font-size:13px;top:4px}#where{top:8px}#tools{top:8px;left:150px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<main id="stage">
+  <div id="bg"></div><img id="fig" alt="">
+  <div id="where"></div>
+  <div id="tools"><button class="tool" id="open">手帳</button></div>
+  <div id="clock"><img alt=""><span></span></div>
+  <div id="low"><div id="menu"></div><button id="box"></button></div>
+  <aside id="book" aria-label="手帳"></aside>
+  <section id="cover"></section>
+</main>
+<script>
+const ART = null; // 一枚の HTML にするとき、build.py が絵を入れる
+</script>
+<script src="cards.js"></script>
+<script src="story.js"></script>
+<script src="core.js"></script>
+<script src="ui.js"></script>
+</body></html>
