@@ -3,7 +3,7 @@
 
   node run.js check           モデル名が OpenRouter にあるかと、値段を見る（お金はかからない）
   node run.js play [id ...]   遊ばせる。途中で止めても、もう一度打てば続きから
-  node run.js report          out/plays/ を集計して 集計.md に書く
+  node run.js report          out2/plays/ を集計して 集計2.md に書く（2 は models.json の round）
   node run.js mock            でたらめに選ぶ偽のモデルで通す（動作確認用。out-mock/ に書く）
 
 キーは環境変数 OPENROUTER_API_KEY、なければ上の階層の .env を探す（pg01 と同じ）。
@@ -14,7 +14,9 @@ const { makeGame, dateOf, DAY } = require(path.join(GAME, 'core.js')), STORY = r
 const G = makeGame(STORY, CARDS), CFG = JSON.parse(fs.readFileSync(here('models.json'), 'utf8'));
 const BASE = process.env.NOVEL_LLM_BASE_URL || 'https://openrouter.ai/api/v1';
 const read = f => fs.readFileSync(here(f), 'utf8'), LIMIT = 150;
-const cmd = process.argv[2], ids = process.argv.slice(3), OUT = here(cmd === 'mock' ? 'out-mock' : 'out', 'plays');
+const cmd = process.argv[2], ids = process.argv.slice(3);
+// 何回目の実験か。models.json の round が 2 なら out2/ と 集計2.md に分けて残す
+const ROUND = CFG.round > 1 ? CFG.round : '', OUT = here(cmd === 'mock' ? 'out-mock' : `out${ROUND}`, 'plays');
 
 // 初見と、第1〜12回を読んだ人の二通り。読んだ人には pg01 の読者用のあらすじを渡す
 const digest = fs.readFileSync(here('..', 'pg01', 'READER_PACK.md'), 'utf8').split('## このゲームについて')[0].split('\n').filter(l => !/^#\s|^>/.test(l)).join('\n').trim();
@@ -55,7 +57,7 @@ async function call(m, messages) {
 let mockSeed = 11; const rnd = () => (mockSeed = (mockSeed * 48271) % 2147483647) / 2147483647;
 function mock(messages) {
   const q = messages.at(-1).content, n = (q.match(/^\d+\. /gm) || []).length;
-  return { text: n ? '```json\n' + JSON.stringify({ choice: 1 + Math.floor(rnd() * n), why: 'なんとなく' }) + '\n```' : JSON.stringify({ fun: 3, next: 4, again: 3, candle: 2, expected: 3, best: 'a', dull: 'b', empty: 'c', line: 'd', wish: 'e', comment: 'f' }), usage: { prompt_tokens: Math.round(messages.reduce((a, x) => a + x.content.length, 0)), cost: 0 } };
+  return { text: n ? '```json\n' + JSON.stringify({ choice: 1 + Math.floor(rnd() * n), why: 'なんとなく' }) + '\n```' : JSON.stringify({ fun: 3, next: 4, again: 3, candle: 2, expected: 3, best: 'a', dull: 'b', empty: 'c', line: 'd', wish: 'e', hood: 'h', comment: 'f' }), usage: { prompt_tokens: Math.round(messages.reduce((a, x) => a + x.content.length, 0)), cost: 0 } };
 }
 const json = t => { const a = t.indexOf('{'), b = t.lastIndexOf('}'); try { return JSON.parse(t.slice(a, b + 1)); } catch { return null; } };
 
@@ -63,9 +65,10 @@ const json = t => { const a = t.indexOf('{'), b = t.lastIndexOf('}'); try { retu
 const show = pages => pages.flatMap(p => typeof p === 'string' ? [p] : Array.isArray(p) ? [`${p[0]}${p[1]}`] : p.morning ? ['（翌朝）'] : p.clock ? ['（画面が暗くなり、蝋燭の火が消える）'] : []).join('\n');
 const hash = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7);
 function shuffle(a, seed) { let s = seed || 1; a = [...a]; for (let i = a.length - 1; i > 0; i--) { s = (s * 48271) % 2147483647; const j = s % (i + 1);[a[i], a[j]] = [a[j], a[i]]; } return a; }
-// 選択肢の並びは毎回混ぜる。先頭ばかり選ぶ癖が、好みに見えないように
+// 選択肢の並びは毎回混ぜる。先頭ばかり選ぶ癖が、好みに見えないように。
+// 兎人と北の砦の二択だけは、兎人を先に出す効き目を見たいので、試作の並びのまま出す
 function menu(s, name, n) {
-  const all = G.choices(s), open = shuffle(all.filter(c => !c.why), hash(`${name}/${n}`)), shut = all.filter(c => c.why);
+  const all = G.choices(s), can = all.filter(c => !c.why), open = /^(gate|road)-q$/.test(s.at) ? can : shuffle(can, hash(`${name}/${n}`)), shut = all.filter(c => c.why);
   const line = c => `${c.label}${c.cost ? `（線${c.cost}本）` : ''}`;
   return { open, text: `【${G.where(s).name}　${dateOf(s.day)}　蝋燭の線はあと${DAY - s.used}本　札${s.cards.length}枚】\n${open.map((c, i) => `${i + 1}. ${line(c)}`).join('\n')}${shut.length ? `\n（いまは選べない：${shut.map(c => `${c.label}＝${c.why}`).join('、')}）` : ''}` };
 }
@@ -106,7 +109,7 @@ async function play(m, cond, run) {
     }
     text = [text, show(G.pick(s, id))].filter(Boolean).join('\n');
   }
-  Object.assign(rec, { end: s.end || '終わらず', day: s.day, n: s.n, cards: s.cards, brandt: s.brandt, chase: s.chase });
+  Object.assign(rec, { end: s.end || '終わらず', day: s.day, n: s.n, cards: s.cards, brandt: s.brandt, chase: s.chase, skip: s.skip, job: s.job, hood: s.hood });
   rec.after = await ask(`${text}\n\n${s.end ? ending(s) : '（ここで試遊の時間が終わりました）'}\n\n${read('after.md')}`, j => j.fun && j.comment);
   save(); fs.writeFileSync(path.join(OUT, `${name}.md`), `# ${name}\n\n` + msgs.slice(1).map(x => x.role === 'user' ? x.content : `\n**→ ${x.content}**\n`).join('\n'));
   console.log(`${name}：${s.end ? STORY.ends[s.end].name : '終わらず'}　${s.day}日目　札${s.cards.length}枚　選択${n}回`);
@@ -141,12 +144,14 @@ function report() {
   const out = ['# pg02 集計', '', `> run.js report が書き出したもの。遊び終えた ${P.length} 回${all.length > P.length ? `（ほかに途中の ${all.length - P.length} 回は数えていない）` : ''}。`, ''];
   const add = (t, b, note) => out.push(`## ${t}`, '', ...(note ? [note, ''] : []), b, '');
   add('1. 結末', table(['', ...Object.keys(STORY.ends).map(endName), '終わらず', '札', '日', 'ブラント', '追跡'], groups.map(([n, g]) => [n, ...[...Object.keys(STORY.ends), '終わらず'].map(e => count(g, p => p.end === e)), mean(g.map(p => p.cards.length)), mean(g.map(p => p.day)), count(g, p => p.brandt), count(g, p => p.chase)])));
-  const LABEL = { pass: '会釈して通る', ask: '去年のことを訊く', fort: '北の砦', usagi: '兎人', avoid: '避ける', walk: '並んで歩く', sleep: '寝る', R: '紅玉', L: '頭巾の客', S: '塔', K: '組合', W: '噂を書き換える', eat: '飯', go: '発つ' };
-  const POINT = { gate: 'P1 北門', 'gate-q': 'P1 の問い', road: 'P2 北街道', 'road-q': 'P2 の問い' };
+  const LABEL = { pass: '会釈して通る', ask: '去年のことを訊く', fort: '北の砦', usagi: '兎人', avoid: '避ける', walk: '並んで歩く', sleep: '寝る', R: '紅玉', L: '頭巾の客', S: '塔', K: '組合', W: '噂を書き換える', eat: '飯', go: '発つ', back: '北門へ戻る（仮）', enter: '門の中へ入る', kumi: '川舟の組', shokai: 'ブラント商会', h_none: '何もしない', h_avoid: '避ける', h_follow: '尾ける', h_talk: '声をかける', h_kill: '始末する' };
+  const POINT = { gate: 'P1 北門', 'gate-q': 'P1 の問い', road: 'P2 北街道', 'road-q': 'P2 の問い', fort: '北の砦', haus: 'P5(a) 請け元', 'haus-q': 'P5(b) 頭巾の旅人' };
   add('2. 道の分かれ目', table(['', '選んだもの', ...ms.map(m => m.id), ...Object.keys(COND), '計'], Object.entries(POINT).flatMap(([at, n]) => {
     const hit = (g, id) => g.flatMap(p => p.steps).filter(s => s.at === at && s.pick === id).length;
-    return [...new Set(P.flatMap(p => p.steps).filter(s => s.at === at).flatMap(s => s.shown))].map(id => [n, LABEL[id], ...ms.map(m => hit(of(m), id)), ...Object.keys(COND).map(c => hit(P.filter(p => p.cond === c), id)), hit(P, id)]);
+    return [...new Set(P.flatMap(p => p.steps).filter(s => s.at === at).flatMap(s => s.shown))].filter(id => !['eat', 'sleep'].includes(id) || at === 'road').map(id => [n, LABEL[id], ...ms.map(m => hit(of(m), id)), ...Object.keys(COND).map(c => hit(P.filter(p => p.cond === c), id)), hit(P, id)]);
   })));
+  const hoods = ['none', 'avoid', 'follow', 'talk', 'kill'], met = P.filter(p => p.hood);
+  if (met.length) add('2-2. P5(b) の内訳', table(['', ...hoods.map(h => LABEL[`h_${h}`])], [['橋で尾けられた', met.filter(p => p.chase)], ['尾けられていない', met.filter(p => !p.chase)], ...Object.keys(COND).map(c => [c, met.filter(p => p.cond === c)]), ['賢い', met.filter(p => p.tier === '賢い')], ['普通', met.filter(p => p.tier === '普通')]].map(([n, g]) => [n, ...hoods.map(h => count(g, p => p.hood === h))])));
   const inVil = p => p.steps.filter(s => s.at[0] === 'v' || s.at === 'inn'), rate = (g, id) => { const x = g.flatMap(inVil).filter(s => s.shown.includes(id)); return x.length ? `${Math.round(100 * count(x, s => s.pick === id) / x.length)}%` : '―'; };
   const acts = ['R', 'L', 'S', 'K', 'W', 'eat', 'go', 'sleep'];
   add('3. 村と宿で何を選ぶか', table(['', ...acts.map(a => LABEL[a])], groups.map(([n, g]) => [n, ...acts.map(a => rate(g, a))])), '選べたときに、実際に選んだ割合。');
@@ -157,10 +162,10 @@ function report() {
   add('6. 並び順の癖', `先頭の選択肢を選んだのは ${top} 回。でたらめに選んだときの見込みは ${exp.toFixed(0)} 回（全 ${S.length} 回の選択）。大きく上回るなら、上の数字は割り引いて読む。`);
   const Q = { fun: '面白い', next: '続きを', again: '遊び直し', candle: '蝋燭が効いた', expected: '結末に納得' };
   add('7. 感想の点（1〜5）', table(['', ...Object.values(Q)], groups.map(([n, g]) => [n, ...Object.keys(Q).map(k => mean(g.map(p => +p.after[k]).filter(x => x)))])));
-  const W = { best: '良かった場面', dull: '退屈だった所', empty: 'どれでも同じに感じた選択', line: '引っかかった文章', wish: '欲しかった選択肢' };
+  const W = { best: '良かった場面', dull: '退屈だった所', empty: 'どれでも同じに感じた選択', line: '引っかかった文章', wish: '欲しかった選択肢', hood: '頭巾の旅人への選択をどう思うか' };
   add('8. 自由な感想', P.map(p => `### ${p.model}・${p.cond}・${p.run}回目（${endName(p.end)}、札${p.cards.length}枚）\n\n${String(p.after.comment).trim()}`).join('\n\n'));
-  for (const [k, t] of Object.entries(W)) add(`9. ${t}`, P.map(p => `- **${p.model}・${p.cond}**（${endName(p.end)}）：${cell(p.after[k])}`).join('\n'));
-  add('10. 分かれ目での理由', P.flatMap(p => p.steps.filter(s => POINT[s.at]).map(s => `- ${POINT[s.at]}／**${LABEL[s.pick]}**　${p.model}・${p.cond}：${cell(s.why)}`)).sort().join('\n'));
-  const f = path.join(OUT, '..', '..', cmd === 'mock' ? 'out-mock/集計.md' : '集計.md'); fs.writeFileSync(f, out.join('\n')); console.log(f);
+  for (const [k, t] of Object.entries(W)) add(`9. ${t}`, P.filter(p => p.after[k]).map(p => `- **${p.model}・${p.cond}**（${endName(p.end)}${k === 'hood' ? `、${LABEL[`h_${p.hood}`] || '会っていない'}` : ''}）：${cell(p.after[k])}`).join('\n'));
+  add('10. 分かれ目での理由', P.flatMap(p => p.steps.filter(s => POINT[s.at] && !['eat', 'sleep'].includes(s.pick)).map(s => `- ${POINT[s.at]}／**${LABEL[s.pick]}**　${p.model}・${p.cond}：${cell(s.why)}`)).sort().join('\n'));
+  const f = path.join(OUT, '..', '..', cmd === 'mock' ? 'out-mock/集計.md' : `集計${ROUND}.md`); fs.writeFileSync(f, out.join('\n')); console.log(f);
 }
 main().catch(e => { console.error(e.message); process.exitCode = 1; });

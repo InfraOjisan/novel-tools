@@ -7,6 +7,7 @@
     { "id": "ds41f", "tier": "普通", "slug": "deepseek/deepseek-v4.1-flash-1214" },
     { "id": "glm54", "tier": "普通", "slug": "z-ai/glm-5.4" }
   ],
+  "round": 2,
   "runs": 2,
   "budget_usd": 15,
   "max_tokens": 4000,
