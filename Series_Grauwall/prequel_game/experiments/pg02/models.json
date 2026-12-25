@@ -1,6 +1,6 @@
 {
   "models": [
-    { "id": "opus56", "tier": "賢い", "slug": "anthropic/claude-opus-5.6" },
+    { "id": "neon", "tier": "賢い", "slug": "google/gemini-4-neon" },
     { "id": "sol62pro", "tier": "賢い", "slug": "openai/gpt-6.2-sol-pro" },
     { "id": "kimi31p", "tier": "賢い", "slug": "moonshotai/kimi-k3.1-pro" },
     { "id": "haiku55", "tier": "普通", "slug": "anthropic/claude-haiku-5.5" },
