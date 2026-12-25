@@ -1,11 +1,11 @@
 {
   "models": [
-    { "id": "opus55", "tier": "賢い", "slug": "anthropic/claude-opus-5.5" },
-    { "id": "luna6pro", "tier": "賢い", "slug": "openai/gpt-6-luna-pro" },
-    { "id": "kimi3", "tier": "賢い", "slug": "moonshotai/kimi-k3" },
+    { "id": "opus56", "tier": "賢い", "slug": "anthropic/claude-opus-5.6" },
+    { "id": "sol62pro", "tier": "賢い", "slug": "openai/gpt-6.2-sol-pro" },
+    { "id": "kimi31p", "tier": "賢い", "slug": "moonshotai/kimi-k3.1-pro" },
     { "id": "haiku55", "tier": "普通", "slug": "anthropic/claude-haiku-5.5" },
-    { "id": "ds41f", "tier": "普通", "slug": "deepseek/deepseek-v4.1-flash" },
-    { "id": "qwen38f", "tier": "普通", "slug": "qwen/qwen3.8-flash" }
+    { "id": "ds41f", "tier": "普通", "slug": "deepseek/deepseek-v4.1-flash-1214" },
+    { "id": "glm54", "tier": "普通", "slug": "z-ai/glm-5.4" }
   ],
   "runs": 2,
   "budget_usd": 15,
