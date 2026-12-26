@@ -20,13 +20,13 @@
 - 北門と北街道の「兎人／北の砦」の二択だけは、並びを混ぜず、兎人を先に出す
 - 結果：P5(b) は16回とも「声をかける」、北の砦は減らず、戻る道は誰も選ばなかった
 
-## 三回目（途中。24回のうち8回）
+## 三回目（24回のうち20回）
 
 市の立つ村と山すその村に頭巾姿の人の前振りを入れ、P5(b)「声をかける」に代償を付けた（企画メモ v14 第6-5節）。`round` を 3 にしたので、記録は `out3/`、集計は `集計3.md` に分かれる。
 
 - 見たいこと：前振りを読んでも「声をかける」に集まるか、選んだ人が代償を自分の選択の結果だと感じるか（`after.md` の hood の答え）
 - 二回目は16回とも「声をかける」だった
-- qwen4 と muse11 の8回が済んでいる。途中のまとめは [EVAL3.md](EVAL3.md)。残りは kimi31p・haiku55・ds41f・luna6 の16回で、`play` を打てばそこから始まる
+- まとめは [EVAL3.md](EVAL3.md)。haiku55 の4回だけ、最初の答えの前に止まっていて記録がない。やり直すときは `node run.js play haiku55`
 - 三回目のモデルは OpenCode Go のもの（`models.json`）
 
 ## 動かし方
@@ -61,6 +61,7 @@ NOVEL_PROVIDER_APIKEY=（OpenCode Go のキー）
 
 - `OPENROUTER_API_KEY` は残したままでよい。OpenCode Go を選んだときは使わない
 - `NOVEL_LLM_BASE_URL` は書かなくてよい。書けばそちらが優先。OpenCode Go の既定は、いまの公式の説明にある `https://opencode.ai/inference/go/openai/v1`。`https://opencode.ai/inference/go/v1` でも動いた（前の `https://opencode.ai/zen/go/v1` は説明から消えていて、まだ使えるかは分からない）
+- 途中で止まったモデルがあれば、理由を画面と `out3/止まった.txt` に残す（リポジトリには入れない）
 - 記録は `round` ごとに分かれる。同じ `round` に、同じ `id` で別のモデルの記録があれば止まる
 - つなぎ先・URL・キーの組が食い違うときは、送る前に止まる（キーを別の会社へ送らないため）
 - `models.json` の `slug` はつなぎ先で違う。OpenRouter は `moonshotai/kimi-k3.1-pro`、OpenCode Go は `kimi-k3.1-pro` のように会社名が付かない。`check` が、使えるモデルの一覧を出す

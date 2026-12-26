@@ -182,7 +182,10 @@ async function main() {
     fs.mkdirSync(OUT, { recursive: true }); console.log(`記録先：${path.relative(__dirname, OUT)}`);
     // モデルごとに並べて走らせ、同じモデルの中は一つずつ
     const res = await Promise.allSettled(models.map(async m => { for (let r = 1; r <= CFG.runs; r++) for (const c of Object.keys(COND)) await play(m, c, r); }));
-    res.filter(r => r.status === 'rejected').forEach(r => console.error('止まった：', r.reason.message));
+    const failed = res.filter(r => r.status === 'rejected').map(r => r.reason.message), note = path.join(path.dirname(OUT), '止まった.txt');
+    failed.forEach(e => console.error('止まった：', e));
+    // 画面を閉じても理由が分かるように、書き足して残す
+    if (cmd === 'play' && failed.length) fs.appendFileSync(note, `${new Date().toISOString()}\n${failed.join('\n')}\n`);
     console.log(`費用 $${paid.toFixed(2)}${GO ? `（定価なら $${spent.toFixed(2)}）` : ''}`);
     if (unpriced && cmd === 'play') console.log('費用を返さない答えがありました。budget_usd の上限は当てになりません');
     if (cmd === 'mock') report();
