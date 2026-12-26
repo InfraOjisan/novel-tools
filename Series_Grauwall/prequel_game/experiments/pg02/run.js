@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 /* pg02 の実行：モデルに試作を一手ずつ遊ばせ、何を選んだかを記録する（Node 18 以上。追加のインストールは要らない）
 
-  node run.js check           モデル名が OpenRouter にあるかと、値段を見る（お金はかからない）
+  node run.js check           つなぎ先と、モデル名がそこにあるかを見る（お金はかからない）
+  node run.js ping [id ...]   モデルごとに一言だけ答えさせて、本当に動くかを見る（ごくわずかにかかる）
   node run.js play [id ...]   遊ばせる。途中で止めても、もう一度打てば続きから
   node run.js report          out3/plays/ を集計して 集計3.md に書く（3 は models.json の round）
   node run.js mock            でたらめに選ぶ偽のモデルで通す（動作確認用。out-mock/ に書く）
 
-キーは環境変数 OPENROUTER_API_KEY、なければ上の階層の .env を探す（pg01 と同じ）。
+つなぎ先とキーは、環境変数か、上の階層の .env で決まる（README の「つなぎ先」）。
 費用の合計が models.json の budget_usd を超えたら止まる。 */
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const here = (...p) => path.join(__dirname, ...p), GAME = here('..', '..', 'play');
 const { makeGame, dateOf, DAY } = require(path.join(GAME, 'core.js')), STORY = require(path.join(GAME, 'story.js')), CARDS = require(path.join(GAME, 'cards.js'));
 const G = makeGame(STORY, CARDS), CFG = JSON.parse(fs.readFileSync(here('models.json'), 'utf8'));
-const BASE = process.env.NOVEL_LLM_BASE_URL || 'https://openrouter.ai/api/v1';
 const read = f => fs.readFileSync(here(f), 'utf8'), LIMIT = 150;
 const cmd = process.argv[2], ids = process.argv.slice(3);
 // 何回目の実験か。models.json の round が 3 なら out3/ と 集計3.md に分けて残す
@@ -22,36 +22,67 @@ const ROUND = CFG.round > 1 ? CFG.round : '', OUT = here(cmd === 'mock' ? 'out-m
 const digest = fs.readFileSync(here('..', 'pg01', 'READER_PACK.md'), 'utf8').split('## このゲームについて')[0].split('\n').filter(l => !/^#\s|^>/.test(l)).join('\n').trim();
 const COND = { 初見: '', 既刊読者: `\n\nあなたは、この男が出てくる小説のシリーズを第12回まで読んでいます。覚えている内容は次のとおりです。\n\n${digest}` };
 
-function key() {
-  if (process.env.OPENROUTER_API_KEY) return process.env.OPENROUTER_API_KEY;
+// 環境変数、なければ上の階層の .env（同じ名前が何か所にもあれば、いちばん近いもの）
+const ENV = (() => {
+  const out = {};
   for (let d = __dirname; ; d = path.dirname(d)) {
     const f = path.join(d, '.env');
     if (fs.existsSync(f)) for (const l of fs.readFileSync(f, 'utf8').split('\n')) {
-      const m = l.match(/^\s*(OPENROUTER_API_KEY|NOVEL_PROVIDER_APIKEY)\s*=\s*(.+?)\s*$/); if (m) return m[2].replace(/^["']|["']$/g, '');
+      const m = l.match(/^\s*(?:export\s+)?([A-Z_]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|(.*?))\s*(?:\s#.*)?$/), v = m && (m[2] ?? m[3] ?? m[4]);
+      if (v && !(m[1] in out)) out[m[1]] = v;
     }
-    if (d === path.dirname(d)) throw new Error('OPENROUTER_API_KEY が見つかりません');
+    if (d === path.dirname(d)) return out;
   }
+})();
+const env = k => process.env[k] || ENV[k];
+
+// つなぎ先。.env の NOVEL_PROVIDER で選ぶ。キーは、選んだつなぎ先のものだけを使う
+const PROVIDERS = {
+  openrouter: { base: 'https://openrouter.ai/api/v1', host: 'openrouter.ai', keys: ['OPENROUTER_API_KEY', 'NOVEL_PROVIDER_APIKEY'] },
+  opencodego: { base: 'https://opencode.ai/inference/go/openai/v1', host: 'opencode.ai', keys: ['NOVEL_PROVIDER_APIKEY'] },
+};
+const NAME = (env('NOVEL_PROVIDER') || 'openrouter').toLowerCase(), GO = NAME === 'opencodego', AT = PROVIDERS[NAME];
+const BASE = (env('NOVEL_LLM_BASE_URL') || AT?.base || '').replace(/\/+$/, '');
+let KEY = '';
+// キーを別の会社へ送らないように、つなぎ先・URL・キーの組が合っているかを先に見る
+function connect() {
+  if (!AT) throw new Error(`NOVEL_PROVIDER は ${Object.keys(PROVIDERS).join(' か ')} にしてください（いまは ${NAME}）`);
+  const host = new URL(BASE).hostname, other = Object.entries(PROVIDERS).find(([n, p]) => n !== NAME && p.host === host);
+  if (other) throw new Error(`NOVEL_PROVIDER は ${NAME} なのに、NOVEL_LLM_BASE_URL が ${host} です。どちらかを直してください`);
+  const from = AT.keys.find(env); KEY = from ? env(from) : '';
+  if (KEY && GO && KEY.startsWith('sk-or-')) throw new Error(`${from} が OpenRouter のキーです。OpenCode Go のキーに替えてください`);
+  console.log(`つなぎ先：${NAME}　${BASE}　（キー：${from || 'なし'}）`);
+}
+function headers(session) {
+  if (!KEY) throw new Error(`キーが見つかりません（${AT.keys.join(' か ')}）`);
+  // OpenCode Go は、名乗りと、ひと続きの会話ごとに変わらない番号を求めている
+  return { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', ...(GO && { 'User-Agent': 'playtest-runner/1.0', 'x-opencode-session': session }) };
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
-let spent = 0;
+let spent = 0, paid = 0, unpriced = false;
+const plain = new Set(); // 考える量の指定を受け付けなかったモデル
 
-async function call(m, messages) {
+async function call(m, messages, session) {
   if (cmd === 'mock') return mock(messages);
   // 前のやりとりは毎回同じなので、Anthropic には使い回しの印を付ける（ほかの会社は自動）
-  const msgs = m.slug.startsWith('anthropic/') ? messages.map((x, i) => i === 0 || i === messages.length - 1 ? { ...x, content: [{ type: 'text', text: x.content, cache_control: { type: 'ephemeral' } }] } : x) : messages;
-  const body = { model: m.slug, messages: msgs, max_tokens: CFG.max_tokens, usage: { include: true }, ...(CFG.reasoning && { reasoning: CFG.reasoning }), ...m.extra };
+  const msgs = !GO && m.slug.startsWith('anthropic/') ? messages.map((x, i) => i === 0 || i === messages.length - 1 ? { ...x, content: [{ type: 'text', text: x.content, cache_control: { type: 'ephemeral' } }] } : x) : messages;
+  const body = { model: m.slug, messages: msgs, max_tokens: CFG.max_tokens, ...(GO ? CFG.reasoning?.effort && !plain.has(m.id) && { reasoning_effort: CFG.reasoning.effort } : { usage: { include: true }, ...(CFG.reasoning && { reasoning: CFG.reasoning }) }), ...m.extra };
   for (let t = 1; ; t++) {
-    let err, stop = false;
+    let err, stop = false, pause = 5000 * t;
     try {
-      const r = await fetch(`${BASE}/chat/completions`, { method: 'POST', headers: { Authorization: `Bearer ${key()}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(300000) });
+      const r = await fetch(`${BASE}/chat/completions`, { method: 'POST', headers: headers(session), body: JSON.stringify(body), signal: AbortSignal.timeout(300000) });
       const d = await r.json().catch(() => ({}));
-      spent += d.usage?.cost || 0;
+      // Go は定額の枠の中なら cost が 0 で、枠をどれだけ使ったかは定価（list_cost）で分かる。上限は大きいほうで数える
+      const cost = +d.usage?.cost || 0, list = +d.usage?.opencode?.list_cost || 0;
+      paid += cost; spent += Math.max(cost, list); if (r.ok && d.usage?.cost == null) unpriced = true;
       const text = d.choices?.[0]?.message?.content;
-      if (r.ok && text) return { text, usage: d.usage, tries: t };
-      err = `${r.status} ${JSON.stringify(d.error || d.choices?.[0]?.finish_reason || d).slice(0, 300)}`; stop = [400, 401, 402, 403, 404].includes(r.status);
-    } catch (e) { err = e.message; stop = /見つかりません/.test(err); }
+      if (r.ok && text) return { text, usage: { ...d.usage, cost, list }, tries: t };
+      err = `${r.status} ${JSON.stringify(d.error || d.choices?.[0]?.finish_reason || d).slice(0, 300)}`; stop = [400, 401, 402, 403, 404, 410].includes(r.status);
+      if (r.status === 400 && body.reasoning_effort && !m.extra?.reasoning_effort) { delete body.reasoning_effort; plain.add(m.id); stop = false; pause = 0; console.log(`${m.id}：考える量の指定を外してやり直します`); }
+      const after = +r.headers.get('retry-after'); if (after > 60) { stop = true; err += `（${Math.ceil(after / 60)} 分ほど空けてください）`; } else if (after > 0) pause = after * 1000;
+    } catch (e) { err = e.message; stop = /キーが見つかりません/.test(err); }
     if (stop || t >= 4) throw new Error(`${m.id}: ${err}`);
-    await wait(5000 * t);
+    await wait(pause);
   }
 }
 let mockSeed = 11; const rnd = () => (mockSeed = (mockSeed * 48271) % 2147483647) / 2147483647;
@@ -81,14 +112,15 @@ async function play(m, cond, run) {
   const name = `${m.id}__${cond}__${run}`, file = path.join(OUT, `${name}.json`);
   const rec = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { model: m.id, tier: m.tier, slug: m.slug, cond, run, steps: [], tokens: 0, cost: 0 };
   if (rec.after) return;
+  rec.provider ||= NAME; rec.session ||= crypto.randomUUID();
   const save = () => fs.writeFileSync(file, JSON.stringify(rec, null, 1));
   const s = G.start(), msgs = [{ role: 'system', content: read('player.md').trim() + COND[cond] }];
   let text = show(G.intro(s)), n = 0;
   const ask = async (content, ok) => {
     let q = content;
     for (let t = 0; t < 3; t++) {
-      const t0 = Date.now(), { text: a, usage, tries = 1 } = await call(m, [...msgs, { role: 'user', content: q }]), j = json(a);
-      rec.tokens += usage?.prompt_tokens || 0; rec.cost += usage?.cost || 0;
+      const t0 = Date.now(), { text: a, usage, tries = 1 } = await call(m, [...msgs, { role: 'user', content: q }], rec.session), j = json(a);
+      rec.tokens += usage?.prompt_tokens || 0; rec.cost += usage?.cost || 0; rec.list = (rec.list || 0) + (usage?.list || 0);
       // 遅いモデルの理由を後で見分けるため：秒数、出力の量、うち考えた量、つなぎ直した回数
       rec.calls = [...(rec.calls || []), { sec: +((Date.now() - t0) / 1000).toFixed(1), out: usage?.completion_tokens || 0, think: usage?.completion_tokens_details?.reasoning_tokens || 0, retry: tries - 1 }];
       if (j && ok(j)) { msgs.push({ role: 'user', content }, { role: 'assistant', content: JSON.stringify(j) }); return j; }
@@ -117,20 +149,40 @@ async function play(m, cond, run) {
   console.log(`${name}：${s.end ? STORY.ends[s.end].name : '終わらず'}　${s.day}日目　札${s.cards.length}枚　選択${n}回`);
 }
 
+// モデル一覧の形はつなぎ先で違う（並びのことも、名前つきの箱のこともある）ので、id を持つものを拾う
+const listed = x => !x || typeof x !== 'object' ? [] : typeof x.id === 'string' && !x.models ? [x] : Object.values(x).flatMap(listed);
+async function check(models) {
+  const root = BASE.replace(/\/openai\/v1$/, '/v1'), get = async p => {
+    const r = await fetch(root + p, { headers: GO ? headers(crypto.randomUUID()) : {} });
+    if (!r.ok) throw new Error(`${root}${p}：${r.status} ${(await r.text()).slice(0, 200)}`);
+    return r.json();
+  };
+  const list = listed(await get('/models')), yen = x => x.pricing ? [x.pricing.prompt * 1e6, x.pricing.completion * 1e6] : [x.cost?.input, x.cost?.output];
+  const word = s => s.split('/').pop().match(/^[a-z]+/i)?.[0];
+  for (const m of models) {
+    const x = list.find(x => x.id === m.slug), [i, o] = x ? yen(x) : [];
+    console.log(x ? `○ ${m.id}　${m.slug}${i >= 0 && o >= 0 ? `　入力 $${(+i).toFixed(2)} ／ 出力 $${(+o).toFixed(2)}（百万トークン）` : ''}` : `× ${m.id}　${m.slug} がありません。近いもの：${list.map(x => x.id).filter(id => word(id) === word(m.slug)).slice(0, 12).join(', ') || 'なし'}`);
+  }
+  if (models.some(m => !list.some(x => x.id === m.slug))) { process.exitCode = 1; if (GO) console.log(`使えるモデル：${list.map(x => x.id).join(', ')}`); }
+  if (GO) await get('/usage').then(d => console.log('枠の使い具合：' + [['rolling', '5時間'], ['weekly', '週'], ['monthly', '月']].map(([k, n]) => `${n} ${d.usage[k].percent}%`).join('　'))).catch(() => console.log('枠の使い具合は取れませんでした'));
+}
+
 async function main() {
   const models = CFG.models.filter(m => !ids.length || ids.includes(m.id));
-  if (cmd === 'check') {
-    const list = (await (await fetch(`${BASE}/models`)).json()).data;
-    for (const m of models) {
-      const x = list.find(x => x.id === m.slug), alt = list.filter(x => x.id.startsWith(m.slug.split('/')[0] + '/')).slice(0, 12).map(x => x.id);
-      console.log(x ? `○ ${m.id}　${m.slug}　入力 $${(x.pricing.prompt * 1e6).toFixed(2)} ／ 出力 $${(x.pricing.completion * 1e6).toFixed(2)}（百万トークン）` : `× ${m.id}　${m.slug} がありません。近いもの：${alt.join(', ')}`);
-    }
+  if (['check', 'ping', 'play'].includes(cmd)) connect();
+  if (cmd === 'check') await check(models);
+  else if (cmd === 'ping') {
+    for (const m of models) try {
+      const t0 = Date.now(), { text } = await call(m, [{ role: 'user', content: '「はい」とだけ答えてください。' }], crypto.randomUUID());
+      console.log(`○ ${m.id}　${((Date.now() - t0) / 1000).toFixed(1)} 秒　${text.trim().slice(0, 30)}`);
+    } catch (e) { console.log(`× ${e.message}`); process.exitCode = 1; }
   } else if (cmd === 'play' || cmd === 'mock') {
     fs.mkdirSync(OUT, { recursive: true });
     // モデルごとに並べて走らせ、同じモデルの中は一つずつ
     const res = await Promise.allSettled(models.map(async m => { for (let r = 1; r <= CFG.runs; r++) for (const c of Object.keys(COND)) await play(m, c, r); }));
     res.filter(r => r.status === 'rejected').forEach(r => console.error('止まった：', r.reason.message));
-    console.log(`費用 $${spent.toFixed(2)}`);
+    console.log(`費用 $${paid.toFixed(2)}${GO ? `（定価なら $${spent.toFixed(2)}）` : ''}`);
+    if (unpriced && cmd === 'play') console.log('費用を返さない答えがありました。budget_usd の上限は当てになりません');
     if (cmd === 'mock') report();
     if (res.some(r => r.status === 'rejected')) process.exitCode = 1;
   } else if (cmd === 'report') report();
