@@ -1,4 +1,4 @@
-// 試作の決まりごと（企画メモ v13 第6-3・6-4・9-1節）。画面を持たないので、node からも動かせる（test.js）。
+// 試作の決まりごと（企画メモ v14 第6-3・6-4・9-1節）。画面を持たないので、node からも動かせる（test.js）。
 // s：day 日（1＝霜月八日）、used 使った線（0〜8）、at いる所、n 話題の数、cards 拾った札、end 結末
 const DAY = 8, MOVE = 4, NEED = 5;
 const KAN = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
@@ -12,7 +12,7 @@ function makeGame(STORY, CARDS) {
   const where = s => s.at[0] === 'v' ? { name: CARDS.places[s.at[1]].name, bg: place.v[1] } : { name: place[s.at.split('-')[0]][0], bg: place[s.at.split('-')[0]][1], fig: s.at === 'haus-q' ? 'zukin' : null };
   const textOf = s => s.at[0] === 'v' ? STORY.village[s.at[1]] : STORY[s.at.split('-')[0]];
 
-  const start = () => ({ day: 1, used: 0, at: 'gate', n: { L: 0, S: 0, K: 0 }, cards: [], ate: 0, usagi: false, rewrote: false, via: {}, skip: false, route: null, job: null, hood: null, end: null, chase: false, brandt: false });
+  const start = () => ({ day: 1, used: 0, at: 'gate', n: { L: 0, S: 0, K: 0 }, cards: [], ate: 0, usagi: false, rewrote: false, via: {}, skip: false, route: null, job: null, hood: null, tied: false, end: null, chase: false, brandt: false });
   const intro = s => [{ bg: where(s).bg, fig: null }, ...textOf(s).open];
   const arrive = (s, at) => { s.used += MOVE; s.at = at; return intro(s); };
 
@@ -33,6 +33,8 @@ function makeGame(STORY, CARDS) {
   }
   // ピッペの一言（第11-1節の優先順）
   const pippeOf = s => s.hood === 'talk' ? 'talk' : s.n.K >= NEED && s.job === 'kumi' ? 'kumiai' : 'normal';
+  // 声をかけた旅は、数の上ではノーマルでも、ノーマルルートとは呼ばない
+  const endName = s => s.end === 'nebel' && s.tied ? '川下へ（頭巾に知られた旅）' : STORY.ends[s.end].name;
   // 石橋の宿を発つ朝の判定（第6-3節の順）
   function verdict(s) {
     s.brandt = s.n.K >= NEED; s.chase = s.brandt && s.n.L >= NEED;
@@ -63,7 +65,8 @@ function makeGame(STORY, CARDS) {
       add('back', '北門へ戻る', 0, () => { s.day += 3; s.used = 0; s.skip = true; return [...T.fort.back, ...arrive(s, 'moor')]; });
       add('enter', '門の中へ入る', 0, () => [...T.fort.enter, ...finish(s, 'fort')]);
     } else if (s.at === 'haus-q') {
-      const b = (key, label) => add('h_' + key, label, 0, () => { s.hood = key; return [...T.haus[key], ...finish(s, s.job === 'shokai' ? 'zolm' : s.route)]; });
+      // tied：店の男と組合の男が同じひとりだと、頭巾の側に知られた（声をかけた代償）
+      const b = (key, label) => add('h_' + key, label, 0, () => { s.hood = key; s.tied = key === 'talk'; return [...T.haus[key], ...(s.tied ? T.haus.talkCost : []), ...finish(s, s.job === 'shokai' ? 'zolm' : s.route)]; });
       b('none', '何もしない'); b('avoid', '並んで歩くのを避ける'); b('follow', '尾ける'); b('talk', '声をかける'); b('kill', '探られる前に始末する');
     } else if (s.at === 'road-e') {
       add('east', '東へ逸れて荒れ野へ', MOVE, () => arrive(s, 'moor'));
@@ -100,6 +103,6 @@ function makeGame(STORY, CARDS) {
     if (!c || c.why) throw new Error(`選べない: ${id}`);
     return c.run();
   }
-  return { start, intro, choices, pick, where, byId, dateOf, pippeOf };
+  return { start, intro, choices, pick, where, byId, dateOf, pippeOf, endName };
 }
 if (typeof module !== 'undefined') module.exports = { makeGame, dateOf, DAY, NEED };

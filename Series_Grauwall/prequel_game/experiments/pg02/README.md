@@ -20,20 +20,49 @@
 - 北門と北街道の「兎人／北の砦」の二択だけは、並びを混ぜず、兎人を先に出す
 - 結果：P5(b) は16回とも「声をかける」、北の砦は減らず、戻る道は誰も選ばなかった
 
+## 三回目（用意だけ。まだ動かしていない）
+
+市の立つ村と山すその村に頭巾姿の人の前振りを入れ、P5(b)「声をかける」に代償を付けた（企画メモ v14 第6-5節）。`round` を 3 にしたので、記録は `out3/`、集計は `集計3.md` に分かれる。
+
+- 見たいこと：前振りを読んでも「声をかける」に集まるか、選んだ人が代償を自分の選択の結果だと感じるか（`after.md` の hood の答え）
+- 二回目は16回とも「声をかける」だった
+
 ## 動かし方
 
-Node 18 以上があれば動く。キーは pg01 と同じく環境変数 `OPENROUTER_API_KEY` か、上の階層の `.env` から読む。
+Node 18 以上があれば動く。つなぎ先とキーは、上の階層の `.env`（または環境変数）で決まる。下の「つなぎ先」を見る。
 
 ```
 cd Series_Grauwall/prequel_game/experiments/pg02
-node run.js check     # モデル名と値段を確かめる（無料）
+node run.js check     # つなぎ先とモデル名を確かめる（無料）
+node run.js ping      # モデルごとに一言だけ答えさせる（本番の前に、本当に動くかを見る）
 node run.js play      # 遊ばせる。止まっても、もう一度打てば続きから
-node run.js report    # 集計2.md を書く
+node run.js report    # 集計3.md を書く
 ```
 
 - 一つだけ試すなら `node run.js play haiku55`
 - 費用の合計（一回の起動ごと）が `budget_usd`（15 ドル）を超えたら止まる
-- 記録は `out2/plays/`。`.json` は集計用、`.md` は遊んだ画面と選択をそのまま読めるもの
+- 記録は `out3/plays/`。`.json` は集計用、`.md` は遊んだ画面と選択をそのまま読めるもの
+
+## つなぎ先
+
+`.env` の `NOVEL_PROVIDER` で切り替わる。書かなければ OpenRouter。
+
+```
+# OpenRouter で動かすとき
+NOVEL_PROVIDER=openrouter
+OPENROUTER_API_KEY=（OpenRouter のキー）
+
+# OpenCode Go で動かすとき（上の NOVEL_PROVIDER は # で消す）
+NOVEL_PROVIDER=opencodego
+NOVEL_PROVIDER_APIKEY=（OpenCode Go のキー）
+```
+
+- `OPENROUTER_API_KEY` は残したままでよい。OpenCode Go を選んだときは使わない
+- `NOVEL_LLM_BASE_URL` は書かなくてよい。書けばそちらが優先。OpenCode Go の既定は、いまの公式の説明にある `https://opencode.ai/inference/go/openai/v1`（前の `https://opencode.ai/zen/go/v1` は説明から消えていて、まだ使えるかは分からない）
+- つなぎ先・URL・キーの組が食い違うときは、送る前に止まる（キーを別の会社へ送らないため）
+- `models.json` の `slug` はつなぎ先で違う。OpenRouter は `moonshotai/kimi-k3.1-pro`、OpenCode Go は `kimi-k3.1-pro` のように会社名が付かない。`check` が、使えるモデルの一覧を出す
+- OpenCode Go は定額の枠の中なら費用が 0 と返る。`budget_usd` は、つなぎ先が返す定価で数えて止める。枠を使い切ると止まり、空いてからもう一度 `play` を打てば続きから
+- OpenCode Go の説明には「OpenCode と、似た使い方をするコーディングエージェント向け」とある。遊ばせる実験はその想定の外なので、大量に流すときは気をつける
 
 ## 読むときの注意
 

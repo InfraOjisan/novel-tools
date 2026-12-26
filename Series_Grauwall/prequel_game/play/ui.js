@@ -84,9 +84,10 @@
     if (s.brandt) rows.push('ブラント商会の仕事が選べるようになった'); if (s.chase) rows.push('頭巾の旅人に、橋から尾けられた');
     if (s.skip) rows.push('北の砦から戻った（仮の道）。村を二つ飛ばした');
     if (s.hood) rows.push(`頭巾の旅人に：${HOOD[s.hood]}`);
+    if (s.tied) rows.push('代償：店の男と組合の男が同じひとりだと、頭巾の側に知られた');
     if (s.hood && s.end !== 'zolm') rows.push(`ネーベルで待っている一言：${STORY.pippe[G.pippeOf(s)]}`);
     ul.append(...rows.map(r => el('li', r)));
-    again.onclick = title; setFig(null); cover(el('h1', e.name), el('p', e.note), ul, again); $('cover').firstChild.style.fontSize = 'clamp(28px,5vw,46px)'; again.focus({ preventScroll: true });
+    again.onclick = title; setFig(null); cover(el('h1', G.endName(s)), el('p', e.note), ul, again); $('cover').firstChild.style.fontSize = 'clamp(28px,5vw,46px)'; again.focus({ preventScroll: true });
   }
 
   $('box').onclick = next; $('open').onclick = book;
