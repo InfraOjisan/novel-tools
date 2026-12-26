@@ -6,7 +6,7 @@
 
 ## 組み方
 
-- モデル（`models.json`）：賢い子 neon・sol62pro・kimi31p／普通の子 haiku55・ds41f・glm54（プロデューサーが選んだ。一回目は neon の代わりに opus56）
+- モデル（`models.json`）：プロデューサーが選んだ、賢い子3・普通の子3。一回目 opus56・sol62pro・kimi31p／haiku55・ds41f・glm54、二回目は opus56 を neon に、三回目は qwen4・muse11・kimi31p／haiku55・ds41f・luna6
 - 二通りの遊び手：**初見**（箱の裏の紹介だけ）と **既刊読者**（pg01 の読者用あらすじつき）。それぞれ 2 回ずつ、全部で 24 回
 - 文章、分岐、時間の決まりは試作と同じファイルを読む。試作を直せば、ここも変わる
 - 選択肢の並びは毎回混ぜる（先頭を選ぶ癖が好みに見えないように）
@@ -20,12 +20,14 @@
 - 北門と北街道の「兎人／北の砦」の二択だけは、並びを混ぜず、兎人を先に出す
 - 結果：P5(b) は16回とも「声をかける」、北の砦は減らず、戻る道は誰も選ばなかった
 
-## 三回目（用意だけ。まだ動かしていない）
+## 三回目（途中。24回のうち8回）
 
 市の立つ村と山すその村に頭巾姿の人の前振りを入れ、P5(b)「声をかける」に代償を付けた（企画メモ v14 第6-5節）。`round` を 3 にしたので、記録は `out3/`、集計は `集計3.md` に分かれる。
 
 - 見たいこと：前振りを読んでも「声をかける」に集まるか、選んだ人が代償を自分の選択の結果だと感じるか（`after.md` の hood の答え）
 - 二回目は16回とも「声をかける」だった
+- qwen4 と muse11 の8回が済んでいる。途中のまとめは [EVAL3.md](EVAL3.md)。残りは kimi31p・haiku55・ds41f・luna6 の16回で、`play` を打てばそこから始まる
+- 三回目のモデルは OpenCode Go のもの（`models.json`）
 
 ## 動かし方
 
@@ -58,7 +60,8 @@ NOVEL_PROVIDER_APIKEY=（OpenCode Go のキー）
 ```
 
 - `OPENROUTER_API_KEY` は残したままでよい。OpenCode Go を選んだときは使わない
-- `NOVEL_LLM_BASE_URL` は書かなくてよい。書けばそちらが優先。OpenCode Go の既定は、いまの公式の説明にある `https://opencode.ai/inference/go/openai/v1`（前の `https://opencode.ai/zen/go/v1` は説明から消えていて、まだ使えるかは分からない）
+- `NOVEL_LLM_BASE_URL` は書かなくてよい。書けばそちらが優先。OpenCode Go の既定は、いまの公式の説明にある `https://opencode.ai/inference/go/openai/v1`。`https://opencode.ai/inference/go/v1` でも動いた（前の `https://opencode.ai/zen/go/v1` は説明から消えていて、まだ使えるかは分からない）
+- 記録は `round` ごとに分かれる。同じ `round` に、同じ `id` で別のモデルの記録があれば止まる
 - つなぎ先・URL・キーの組が食い違うときは、送る前に止まる（キーを別の会社へ送らないため）
 - `models.json` の `slug` はつなぎ先で違う。OpenRouter は `moonshotai/kimi-k3.1-pro`、OpenCode Go は `kimi-k3.1-pro` のように会社名が付かない。`check` が、使えるモデルの一覧を出す
 - OpenCode Go は定額の枠の中なら費用が 0 と返る。`budget_usd` は、つなぎ先が返す定価で数えて止める。枠を使い切ると止まり、空いてからもう一度 `play` を打てば続きから
