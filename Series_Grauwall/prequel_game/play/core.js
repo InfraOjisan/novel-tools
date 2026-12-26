@@ -1,4 +1,4 @@
-// 試作の決まりごと（企画メモ v14 第6-3・6-4・9-1節）。画面を持たないので、node からも動かせる（test.js）。
+// 試作の決まりごと（企画メモ v15 第6-3・6-4・9-1節）。画面を持たないので、node からも動かせる（test.js）。
 // s：day 日（1＝霜月八日）、used 使った線（0〜8）、at いる所、n 話題の数、cards 拾った札、end 結末
 const DAY = 8, MOVE = 4, NEED = 5;
 const KAN = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
@@ -34,7 +34,9 @@ function makeGame(STORY, CARDS) {
   // ピッペの一言（第11-1節の優先順）
   const pippeOf = s => s.hood === 'talk' ? 'talk' : s.n.K >= NEED && s.job === 'kumi' ? 'kumiai' : 'normal';
   // 声をかけた旅は、数の上ではノーマルでも、ノーマルルートとは呼ばない
-  const endName = s => s.end === 'nebel' && s.tied ? '川下へ（頭巾に知られた旅）' : STORY.ends[s.end].name;
+  // 始末して組の舟で下った旅はグッドエンド。ゾルムへ向かう旅は、始末していてもゾルムのまま
+  const endKey = s => s.hood === 'kill' && (s.end === 'nebel' || s.end === 'nebelL') ? 'good' : s.end;
+  const endName = s => s.end === 'nebel' && s.tied ? '川下へ（頭巾に知られた旅）' : STORY.ends[endKey(s)].name;
   // 石橋の宿を発つ朝の判定（第6-3節の順）
   function verdict(s) {
     s.brandt = s.n.K >= NEED; s.chase = s.brandt && s.n.L >= NEED;
@@ -103,6 +105,6 @@ function makeGame(STORY, CARDS) {
     if (!c || c.why) throw new Error(`選べない: ${id}`);
     return c.run();
   }
-  return { start, intro, choices, pick, where, byId, dateOf, pippeOf, endName };
+  return { start, intro, choices, pick, where, byId, dateOf, pippeOf, endKey, endName };
 }
 if (typeof module !== 'undefined') module.exports = { makeGame, dateOf, DAY, NEED };

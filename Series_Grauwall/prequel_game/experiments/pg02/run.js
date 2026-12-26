@@ -88,7 +88,7 @@ async function call(m, messages, session) {
 let mockSeed = 11; const rnd = () => (mockSeed = (mockSeed * 48271) % 2147483647) / 2147483647;
 function mock(messages) {
   const q = messages.at(-1).content, n = (q.match(/^\d+\. /gm) || []).length;
-  return { text: n ? '```json\n' + JSON.stringify({ choice: 1 + Math.floor(rnd() * n), why: 'なんとなく' }) + '\n```' : JSON.stringify({ fun: 3, next: 4, again: 3, candle: 2, expected: 3, best: 'a', dull: 'b', empty: 'c', line: 'd', wish: 'e', hood: 'h', comment: 'f' }), usage: { prompt_tokens: Math.round(messages.reduce((a, x) => a + x.content.length, 0)), cost: 0 } };
+  return { text: n ? '```json\n' + JSON.stringify({ choice: 1 + Math.floor(rnd() * n), why: 'なんとなく' }) + '\n```' : JSON.stringify({ fun: 3, next: 4, again: 3, candle: 2, expected: 3, best: 'a', dull: 'b', empty: 'c', line: 'd', wish: 'e', hood: 'h', moor: 'm', comment: 'f' }), usage: { prompt_tokens: Math.round(messages.reduce((a, x) => a + x.content.length, 0)), cost: 0 } };
 }
 const json = t => { const a = t.indexOf('{'), b = t.lastIndexOf('}'); try { return JSON.parse(t.slice(a, b + 1)); } catch { return null; } };
 
@@ -104,7 +104,7 @@ function menu(s, name, n) {
   return { open, text: `【${G.where(s).name}　${dateOf(s.day)}　蝋燭の線はあと${DAY - s.used}本　札${s.cards.length}枚】\n${open.map((c, i) => `${i + 1}. ${line(c)}`).join('\n')}${shut.length ? `\n（いまは選べない：${shut.map(c => `${c.label}＝${c.why}`).join('、')}）` : ''}` };
 }
 function ending(s) {
-  const e = STORY.ends[s.end];
+  const e = STORY.ends[G.endKey(s)];
   return `――${G.endName(s)}――\n${e.note}\n${dateOf(s.day)}（${s.day}日目）　札${s.cards.length}枚\n${Object.entries(CARDS.topics).map(([t, n]) => `${n} ${s.n[t]}`).join('　')}`;
 }
 
@@ -145,10 +145,10 @@ async function play(m, cond, run) {
     }
     text = [text, show(G.pick(s, id))].filter(Boolean).join('\n');
   }
-  Object.assign(rec, { end: s.end || '終わらず', day: s.day, n: s.n, cards: s.cards, brandt: s.brandt, chase: s.chase, skip: s.skip, job: s.job, hood: s.hood });
+  Object.assign(rec, { end: s.end ? G.endKey(s) : '終わらず', day: s.day, n: s.n, cards: s.cards, brandt: s.brandt, chase: s.chase, skip: s.skip, job: s.job, hood: s.hood });
   rec.after = await ask(`${text}\n\n${s.end ? ending(s) : '（ここで試遊の時間が終わりました）'}\n\n${read('after.md')}`, j => j.fun && j.comment);
   save(); fs.writeFileSync(path.join(OUT, `${name}.md`), `# ${name}\n\n` + msgs.slice(1).map(x => x.role === 'user' ? x.content : `\n**→ ${x.content}**\n`).join('\n'));
-  console.log(`${name}：${s.end ? STORY.ends[s.end].name : '終わらず'}　${s.day}日目　札${s.cards.length}枚　選択${n}回`);
+  console.log(`${name}：${s.end ? G.endName(s) : '終わらず'}　${s.day}日目　札${s.cards.length}枚　選択${n}回`);
 }
 
 // モデル一覧の形はつなぎ先で違う（並びのことも、名前つきの箱のこともある）ので、id を持つものを拾う
@@ -221,7 +221,7 @@ function report() {
   add('6. 並び順の癖', `先頭の選択肢を選んだのは ${top} 回。でたらめに選んだときの見込みは ${exp.toFixed(0)} 回（全 ${S.length} 回の選択）。大きく上回るなら、上の数字は割り引いて読む。`);
   const Q = { fun: '面白い', next: '続きを', again: '遊び直し', candle: '蝋燭が効いた', expected: '結末に納得' };
   add('7. 感想の点（1〜5）', table(['', ...Object.values(Q)], groups.map(([n, g]) => [n, ...Object.keys(Q).map(k => mean(g.map(p => +p.after[k]).filter(x => x)))])));
-  const W = { best: '良かった場面', dull: '退屈だった所', empty: 'どれでも同じに感じた選択', line: '引っかかった文章', wish: '欲しかった選択肢', hood: '頭巾の旅人への選択をどう思うか' };
+  const W = { best: '良かった場面', dull: '退屈だった所', empty: 'どれでも同じに感じた選択', line: '引っかかった文章', wish: '欲しかった選択肢', hood: '頭巾の旅人への選択をどう思うか', moor: '荒れ野で埋めた跡を見た場面' };
   const T = ms.map(m => [m, of(m).flatMap(p => p.calls || [])]).filter(([, c]) => c.length);
   if (T.length) add('7-2. かかった時間', table(['', '答えの数', '一つの答えの秒', '合計の分', '出力', 'うち考えた量', 'つなぎ直し'], T.map(([m, c]) => { const sum = k => c.reduce((a, x) => a + x[k], 0); return [m.id, c.length, (sum('sec') / c.length).toFixed(1), (sum('sec') / 60).toFixed(1), sum('out'), sum('think'), sum('retry')]; })), '秒は、答えを頼んでから受け取るまで（つなぎ直しの待ちも含む）。出力の量はトークン。');
   add('8. 自由な感想', P.map(p => `### ${p.model}・${p.cond}・${p.run}回目（${endName(p.end)}、札${p.cards.length}枚）\n\n${String(p.after.comment).trim()}`).join('\n\n'));
