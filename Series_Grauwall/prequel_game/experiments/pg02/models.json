@@ -3,12 +3,13 @@
     { "id": "qwen4", "tier": "賢い", "slug": "qwen4-max" },
     { "id": "muse11", "tier": "賢い", "slug": "muse-ember-1.1" },
     { "id": "kimi31p", "tier": "賢い", "slug": "kimi-k3.1-pro" },
-    { "id": "haiku55", "tier": "普通", "slug": "claude-haiku-5-5" },
+    { "id": "glm54", "tier": "普通", "slug": "glm-5.4" },
     { "id": "ds41f", "tier": "普通", "slug": "deepseek-v4.1-flash" },
     { "id": "luna6", "tier": "普通", "slug": "gpt-6-luna" }
   ],
-  "round": 4,
-  "runs": 3,
+  "round": 5,
+  "asks": ["自分", "この男"],
+  "runs": 2,
   "budget_usd": 15,
   "max_tokens": 4000,
   "reasoning": { "effort": "low" }
