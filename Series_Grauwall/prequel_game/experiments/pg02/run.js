@@ -3,7 +3,7 @@
 
   node run.js check           モデル名が OpenRouter にあるかと、値段を見る（お金はかからない）
   node run.js play [id ...]   遊ばせる。途中で止めても、もう一度打てば続きから
-  node run.js report          out2/plays/ を集計して 集計2.md に書く（2 は models.json の round）
+  node run.js report          out3/plays/ を集計して 集計3.md に書く（3 は models.json の round）
   node run.js mock            でたらめに選ぶ偽のモデルで通す（動作確認用。out-mock/ に書く）
 
 キーは環境変数 OPENROUTER_API_KEY、なければ上の階層の .env を探す（pg01 と同じ）。
@@ -15,7 +15,7 @@ const G = makeGame(STORY, CARDS), CFG = JSON.parse(fs.readFileSync(here('models.
 const BASE = process.env.NOVEL_LLM_BASE_URL || 'https://openrouter.ai/api/v1';
 const read = f => fs.readFileSync(here(f), 'utf8'), LIMIT = 150;
 const cmd = process.argv[2], ids = process.argv.slice(3);
-// 何回目の実験か。models.json の round が 2 なら out2/ と 集計2.md に分けて残す
+// 何回目の実験か。models.json の round が 3 なら out3/ と 集計3.md に分けて残す
 const ROUND = CFG.round > 1 ? CFG.round : '', OUT = here(cmd === 'mock' ? 'out-mock' : `out${ROUND}`, 'plays');
 
 // 初見と、第1〜12回を読んだ人の二通り。読んだ人には pg01 の読者用のあらすじを渡す
@@ -74,7 +74,7 @@ function menu(s, name, n) {
 }
 function ending(s) {
   const e = STORY.ends[s.end];
-  return `――${e.name}――\n${e.note}\n${dateOf(s.day)}（${s.day}日目）　札${s.cards.length}枚\n${Object.entries(CARDS.topics).map(([t, n]) => `${n} ${s.n[t]}`).join('　')}`;
+  return `――${G.endName(s)}――\n${e.note}\n${dateOf(s.day)}（${s.day}日目）　札${s.cards.length}枚\n${Object.entries(CARDS.topics).map(([t, n]) => `${n} ${s.n[t]}`).join('　')}`;
 }
 
 async function play(m, cond, run) {
