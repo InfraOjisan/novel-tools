@@ -22,7 +22,9 @@ s = run(N, ['S']); assert.strictEqual(s.end, 'tower');
 s = run(N, ['K']); assert(s.end === 'nebel' && s.brandt && !s.chase && G.pippeOf(s) === 'kumiai');
 s = run(N, ['L', 'S', 'K']); assert(s.end === 'nebelL' && s.chase && s.cards.length === 18); console.log('全札', s.end, dateOf(s.day), `${s.day} 日目`);
 s = run(['pass', 'avoid', 'shokai', 'h_talk'], ['K']); assert.strictEqual(s.end, 'zolm');
-for (const b of ['none', 'avoid', 'follow', 'talk', 'kill']) { s = run(['pass', 'avoid', 'kumi', 'h_' + b], ['R']); assert(s.hood === b && s.tied === (b === 'talk') && G.pippeOf(s) === (b === 'talk' ? 'talk' : 'normal')); assert.strictEqual(G.endName(s) === STORY.ends.nebel.name, b !== 'talk'); }
+for (const b of ['none', 'avoid', 'follow', 'talk', 'kill']) { s = run(['pass', 'avoid', 'kumi', 'h_' + b], ['R']); assert(s.hood === b && s.tied === (b === 'talk') && G.pippeOf(s) === (b === 'talk' ? 'talk' : 'normal')); assert.strictEqual(G.endName(s) === STORY.ends.nebel.name, !['talk', 'kill'].includes(b)); assert.strictEqual(G.endKey(s), b === 'kill' ? 'good' : 'nebel'); }
+s = run(['pass', 'avoid', 'kumi', 'h_kill'], ['L']); assert.deepStrictEqual([s.end, G.endKey(s)], ['nebelL', 'good']);
+s = run(['pass', 'avoid', 'shokai', 'h_kill'], ['K']); assert.strictEqual(G.endKey(s), 'zolm');
 // 北の砦：入れば北砦エンド、戻れば全部訊いてもノーマル（仮の案）
 s = run(['ask', 'fort', 'enter'], []); assert.deepStrictEqual([s.end, dateOf(s.day)], ['fort', '霜月十一日']);
 s = run(['pass', 'walk', 'fort', 'enter'], []); assert.strictEqual(s.end, 'fort');
@@ -30,6 +32,8 @@ s = run(['ask', 'fort', 'back', 'kumi', 'h_none'], ['L', 'S', 'K']); assert(s.en
 s = run(['pass', 'walk', 'usagi', 'east', 'kumi', 'h_none'], ['L']); assert(s.usagi && s.n.L === 7);
 assert.deepStrictEqual(['gate-q', 'road-q'].map(at => G.choices({ ...G.start(), at })[0].id), ['usagi', 'usagi']);
 
+// 埋めた跡は、東へ進むどの道でも通る荒れ野に出る
+assert(STORY.moor.open.some(p => p.includes('掘り返された様子はなかった')));
 // 頭巾姿の前振りは、どの道でもハウゼンより前に出る（市の立つ村と山すその村）
 for (const k of [4, 5]) assert(STORY.village[k].open.some(p => Array.isArray(p) && p[1].includes('頭巾')));
 

@@ -77,8 +77,8 @@
     cover(...kids); go.focus({ preventScroll: true });
   }
   function result() {
-    const e = STORY.ends[s.end], again = el('button', 'はじめに戻る', 'tool'), ul = el('ul');
-    save({ s: null, ends: [...new Set([...(load().ends || []), s.end])] });
+    const e = STORY.ends[G.endKey(s)], again = el('button', 'はじめに戻る', 'tool'), ul = el('ul');
+    save({ s: null, ends: [...new Set([...(load().ends || []), G.endKey(s)])] });
     const rows = [`${dateOf(s.day)}（${s.day} 日目）　札 ${s.cards.length} 枚`, ...Object.entries(CARDS.topics).map(([t, n]) => `${n}　${s.n[t]}${s.n[t] >= NEED ? '　← 5 に届いた' : ''}`)];
     if (s.usagi) rows.push('（頭巾の娘の足跡のうち 1 は、兎人について訊いた分）');
     if (s.brandt) rows.push('ブラント商会の仕事が選べるようになった'); if (s.chase) rows.push('頭巾の旅人に、橋から尾けられた');
