@@ -1,11 +1,11 @@
 {
   "models": [
-    { "id": "neon", "tier": "賢い", "slug": "google/gemini-4-neon" },
-    { "id": "sol62pro", "tier": "賢い", "slug": "openai/gpt-6.2-sol-pro" },
-    { "id": "kimi31p", "tier": "賢い", "slug": "moonshotai/kimi-k3.1-pro" },
-    { "id": "haiku55", "tier": "普通", "slug": "anthropic/claude-haiku-5.5" },
-    { "id": "ds41f", "tier": "普通", "slug": "deepseek/deepseek-v4.1-flash-1214" },
-    { "id": "glm54", "tier": "普通", "slug": "z-ai/glm-5.4" }
+    { "id": "qwen4", "tier": "賢い", "slug": "qwen4-max" },
+    { "id": "muse11", "tier": "賢い", "slug": "muse-ember-1.1" },
+    { "id": "kimi31p", "tier": "賢い", "slug": "kimi-k3.1-pro" },
+    { "id": "haiku55", "tier": "普通", "slug": "claude-haiku-5-5" },
+    { "id": "ds41f", "tier": "普通", "slug": "deepseek-v4.1-flash" },
+    { "id": "luna6", "tier": "普通", "slug": "gpt-6-luna" }
   ],
   "round": 3,
   "runs": 2,

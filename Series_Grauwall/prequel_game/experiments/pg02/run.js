@@ -111,7 +111,9 @@ function ending(s) {
 async function play(m, cond, run) {
   const name = `${m.id}__${cond}__${run}`, file = path.join(OUT, `${name}.json`);
   const rec = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { model: m.id, tier: m.tier, slug: m.slug, cond, run, steps: [], tokens: 0, cost: 0 };
-  if (rec.after) return;
+  // 同じ id で別のモデルの記録があるときは止める（id の使い回しや、round の上げ忘れで、前の記録と混ざるのを防ぐ）
+  if (rec.slug !== m.slug) throw new Error(`${name}：${path.relative(__dirname, OUT)} に ${rec.slug} の記録があります。models.json の round を上げるか、id を変えてください`);
+  if (rec.after) return console.log(`${name}：もう終わっているので飛ばします`);
   rec.provider ||= NAME; rec.session ||= crypto.randomUUID();
   const save = () => fs.writeFileSync(file, JSON.stringify(rec, null, 1));
   const s = G.start(), msgs = [{ role: 'system', content: read('player.md').trim() + COND[cond] }];
@@ -177,7 +179,7 @@ async function main() {
       console.log(`○ ${m.id}　${((Date.now() - t0) / 1000).toFixed(1)} 秒　${text.trim().slice(0, 30)}`);
     } catch (e) { console.log(`× ${e.message}`); process.exitCode = 1; }
   } else if (cmd === 'play' || cmd === 'mock') {
-    fs.mkdirSync(OUT, { recursive: true });
+    fs.mkdirSync(OUT, { recursive: true }); console.log(`記録先：${path.relative(__dirname, OUT)}`);
     // モデルごとに並べて走らせ、同じモデルの中は一つずつ
     const res = await Promise.allSettled(models.map(async m => { for (let r = 1; r <= CFG.runs; r++) for (const c of Object.keys(COND)) await play(m, c, r); }));
     res.filter(r => r.status === 'rejected').forEach(r => console.error('止まった：', r.reason.message));
