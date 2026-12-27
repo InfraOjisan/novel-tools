@@ -6,7 +6,7 @@
   const save = o => { try { localStorage.setItem(KEY, JSON.stringify({ ...load(), ...o })); } catch {} };
   const LINES = ['', 'ひとつ', 'ふたつ', 'みっつ', 'よっつ'];
   const HOOD = { none: '何もしなかった', avoid: '避けた', follow: '尾けた', talk: '声をかけた', kill: '始末した' };
-  let s = null, queue = [], clock = null;
+  let s = null, queue = [], clock = null, place = null;
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 
   function setBg(name) {
@@ -15,7 +15,8 @@
   function setFig(f) { if (f) $('fig').src = art(`chara/${f}.png`); $('fig').classList.toggle('on', !!f); }
   function head() {
     const w = G.where(s), day = $('clock').lastChild;
-    $('where').replaceChildren(s.end === 'tower' ? '' : w.name, el('small', `札 ${s.cards.length} 枚`));
+    $('clock').hidden = !!place; // 始まりの語りのあいだは、まだ日を数えていない
+    $('where').replaceChildren(place || (s.end === 'tower' ? '' : w.name), el('small', `札 ${s.cards.length} 枚`));
     $('clock').firstChild.src = art(`ui/rousoku_${clock || s.used}.png`);
     $('clock').firstChild.alt = clock ? '火の消えた蝋燭' : `刻み蝋燭。残りの線は ${DAY - s.used}`;
     day.textContent = clock ? '――' : dateOf(s.day);
@@ -30,6 +31,7 @@
         if ('bg' in p) setBg(p.bg);
         if ('fig' in p) setFig(p.fig);
         if (p.clock) clock = p.clock;
+        if ('place' in p) place = p.place;
         if (p.card) { queue[0] = `札「${G.byId[p.card].title}」を、手帳に挟んだ。`; }
         head(); continue;
       }
@@ -62,17 +64,21 @@
         const c = G.byId[id], a = el('article'); a.append(el('h3', c.title), el('small', `${CARDS.places[id[1]].name}・${c.who}／${c.when}／${c.sure}`), el('p', c.text), el('p', `――${c.mind}`)); return a;
       })];
     });
-    b.replaceChildren(close, ...parts); b.classList.add('on'); b.scrollTop = 0; close.focus();
+    // 覚え書きは、始まりの語りで書いた三行。一行目は墨で消してある
+    const memo = STORY.prologue.filter(p => p[0] === '覚え書き').map(([, t], i) => el(i ? 'p' : 's', t));
+    b.replaceChildren(close, el('h2', '覚え書き'), ...memo, ...parts); b.classList.add('on'); b.scrollTop = 0; close.focus();
   }
 
   function cover(...kids) { $('cover').replaceChildren(...kids); $('cover').hidden = false; $('low').hidden = $('clock').hidden = $('tools').hidden = $('where').hidden = true; }
-  function play(state, pages) { s = state; queue = pages; clock = null; $('cover').hidden = true; $('low').hidden = $('clock').hidden = $('tools').hidden = $('where').hidden = false; head(); next(); }
+  function play(state, pages) { s = state; queue = pages; clock = place = null; $('cover').hidden = true; $('low').hidden = $('clock').hidden = $('tools').hidden = $('where').hidden = false; head(); next(); }
   function title() {
     setBg('01_kitamon'); setFig(null); $('bg').style.filter = '';
-    const go = el('button', '北門へ向かう', 'tool'), saved = load();
-    go.onclick = () => { const n = G.start(); play(n, G.intro(n)); };
+    const go = el('button', '旅を始める', 'tool'), saved = load();
+    const from = skip => () => { const n = G.start(); play(n, G.begin(n, skip)); };
+    go.onclick = from(false);
     const kids = [el('h1', '二十日あまり'), el('p', '師走三日までに、川港ネーベルへ。訊いた話で、行き先が変わる。この試作はハウゼンまで。'), go];
     if (saved.s && !saved.s.end) { const c = el('button', `${dateOf(saved.s.day)}の続きから`, 'tool'); c.onclick = () => { setBg(G.where(saved.s).bg); play(saved.s, []); }; kids.push(c); }
+    if (saved.ends?.length) { const k = el('button', '語りを飛ばして、北門から', 'tool'); k.onclick = from(true); kids.push(k); }
     if (saved.ends?.length) kids.push(el('p', `見た結末：${saved.ends.map(k => STORY.ends[k].name).join('、')}`));
     cover(...kids); go.focus({ preventScroll: true });
   }

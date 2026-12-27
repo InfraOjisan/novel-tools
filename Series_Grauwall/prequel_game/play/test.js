@@ -35,7 +35,9 @@ assert.deepStrictEqual(['gate-q', 'road-q'].map(at => G.choices({ ...G.start(), 
 // 追手の跡は、東へ進むどの道でも通る荒れ野に出る
 assert(STORY.moor.open.some(p => p.includes('掘り返された様子がなかった')));
 // 遊び手が最初に知っておくこと：頭巾の男、期日、砦に兎人はいないこと（問いを選ぶ前に出る）
-for (const w of ['茶色の頭巾', '師走三日']) assert(STORY.gate.open.some(p => p.includes(w)));
+for (const w of ['茶色の頭巾', '師走三日', '赤い石', '白塔']) assert(STORY.prologue.some(p => JSON.stringify(p).includes(w)));
+assert.strictEqual(G.begin(G.start()).length - G.begin(G.start(), true).length, STORY.prologue.length);
+pages(G.begin(G.start()));
 for (const p of [STORY.gate.ask, STORY.road.walk]) assert(p.at(-1).includes('砦に、兎人はいない'));
 // 頭巾姿の前振りは、どの道でもハウゼンより前に出る（市の立つ村と山すその村）
 for (const k of [4, 5]) assert(STORY.village[k].open.some(p => Array.isArray(p) && p[1].includes('頭巾')));

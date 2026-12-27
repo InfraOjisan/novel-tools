@@ -50,7 +50,15 @@
 - モデル 6 × 初見・既刊読者 × 頼み方 2 × 2 回 = 48 回
 - haiku55 は OpenCode Go で遊べないので、一・二回目にいた GLM 5.4 に替えた。`glm-5.4` で動いた
 
-五回目のあと、北門の書き出し・問いを選ぶ直前の一行・荒れ野の一節と、`player.md` の紹介文を直した（企画メモ v17 第2-1節）。次に遊ばせる前に、`models.json` の `round` を 6 に上げる。
+## 六回目（用意だけ。まだ動かしていない）
+
+北門の前に、旅の始まりの語りを足した（企画メモ v18 第2-1節）。問いを選ぶ直前には「砦に、兎人はいない」、荒れ野には「二人を追ってきた者」と書いた。`round` は 6、記録は `out6/`、集計は `集計6.md`。モデルと頼み方は五回目と同じ48回。
+
+見たいこと：
+
+- 「この男なら」で倍に増えた北の砦行き（16/24）が、減るか
+- 「払うついでに」だけで、去年何があったかを察してもらえるか（遊んだ後の問い `opening` を足した）
+- 娘を保護する旅だと分かったとき、P5(b) が変わるか
 
 ## 動かし方
 
@@ -61,12 +69,12 @@ cd Series_Grauwall/prequel_game/experiments/pg02
 node run.js check     # つなぎ先とモデル名を確かめる（無料）
 node run.js ping      # モデルごとに一言だけ答えさせる（本番の前に、本当に動くかを見る）
 node run.js play      # 遊ばせる。止まっても、もう一度打てば続きから
-node run.js report    # 集計5.md を書く
+node run.js report    # 集計6.md を書く
 ```
 
 - 一つだけ試すなら `node run.js play haiku55`
 - 費用の合計（一回の起動ごと）が `budget_usd`（15 ドル）を超えたら止まる
-- 記録は `out5/plays/`。`.json` は集計用、`.md` は遊んだ画面と選択をそのまま読めるもの
+- 記録は `out6/plays/`。`.json` は集計用、`.md` は遊んだ画面と選択をそのまま読めるもの
 
 ## つなぎ先
 
@@ -84,7 +92,7 @@ NOVEL_PROVIDER_APIKEY=（OpenCode Go のキー）
 
 - `OPENROUTER_API_KEY` は残したままでよい。OpenCode Go を選んだときは使わない
 - `NOVEL_LLM_BASE_URL` は書かなくてよい。書けばそちらが優先。OpenCode Go の既定は、いまの公式の説明にある `https://opencode.ai/inference/go/openai/v1`。`https://opencode.ai/inference/go/v1` でも動いた（前の `https://opencode.ai/zen/go/v1` は説明から消えていて、まだ使えるかは分からない）
-- 途中で止まったモデルがあれば、理由を画面と `out5/止まった.txt` に残す（リポジトリには入れない）
+- 途中で止まったモデルがあれば、理由を画面と `out6/止まった.txt` に残す（リポジトリには入れない）
 - 記録は `round` ごとに分かれる。同じ `round` に、同じ `id` で別のモデルの記録があれば止まる
 - つなぎ先・URL・キーの組が食い違うときは、送る前に止まる（キーを別の会社へ送らないため）
 - `models.json` の `slug` はつなぎ先で違う。OpenRouter は `moonshotai/kimi-k3.1-pro`、OpenCode Go は `kimi-k3.1-pro` のように会社名が付かない。`check` が、使えるモデルの一覧を出す

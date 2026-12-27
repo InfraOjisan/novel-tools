@@ -95,12 +95,12 @@ async function call(m, messages, session) {
 let mockSeed = 11; const rnd = () => (mockSeed = (mockSeed * 48271) % 2147483647) / 2147483647;
 function mock(messages) {
   const q = messages.at(-1).content, n = (q.match(/^\d+\. /gm) || []).length;
-  return { text: n ? '```json\n' + JSON.stringify({ choice: 1 + Math.floor(rnd() * n), why: 'なんとなく' }) + '\n```' : JSON.stringify({ fun: 3, next: 4, again: 3, candle: 2, expected: 3, best: 'a', dull: 'b', empty: 'c', line: 'd', wish: 'e', hood: 'h', moor: 'm', comment: 'f' }), usage: { prompt_tokens: Math.round(messages.reduce((a, x) => a + x.content.length, 0)), cost: 0 } };
+  return { text: n ? '```json\n' + JSON.stringify({ choice: 1 + Math.floor(rnd() * n), why: 'なんとなく' }) + '\n```' : JSON.stringify({ fun: 3, next: 4, again: 3, candle: 2, expected: 3, best: 'a', dull: 'b', empty: 'c', line: 'd', wish: 'e', hood: 'h', moor: 'm', opening: 'o', comment: 'f' }), usage: { prompt_tokens: Math.round(messages.reduce((a, x) => a + x.content.length, 0)), cost: 0 } };
 }
 const json = t => { const a = t.indexOf('{'), b = t.lastIndexOf('}'); try { return JSON.parse(t.slice(a, b + 1)); } catch { return null; } };
 
 // 画面を文字にする
-const show = pages => pages.flatMap(p => typeof p === 'string' ? [p] : Array.isArray(p) ? [`${p[0]}${p[1]}`] : p.morning ? ['（翌朝）'] : p.clock ? ['（画面が暗くなり、蝋燭の火が消える）'] : []).join('\n');
+const show = pages => pages.flatMap(p => typeof p === 'string' ? [p] : Array.isArray(p) ? [`${p[0]}${/^[「『]/.test(p[1]) ? '' : '：'}${p[1]}`] : p.place ? [`（${p.place}）`] : p.morning ? ['（翌朝）'] : p.clock ? ['（画面が暗くなり、蝋燭の火が消える）'] : []).join('\n');
 const hash = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7);
 function shuffle(a, seed) { let s = seed || 1; a = [...a]; for (let i = a.length - 1; i > 0; i--) { s = (s * 48271) % 2147483647; const j = s % (i + 1);[a[i], a[j]] = [a[j], a[i]]; } return a; }
 // 選択肢の並びは毎回混ぜる。先頭ばかり選ぶ癖が、好みに見えないように。
@@ -124,7 +124,7 @@ async function play(m, cond, run, asked) {
   rec.provider ||= NAME; rec.session ||= crypto.randomUUID();
   const save = () => fs.writeFileSync(file, JSON.stringify(rec, null, 1));
   const s = G.start(), msgs = [{ role: 'system', content: player(asked) + COND[cond] }];
-  let text = show(G.intro(s)), n = 0;
+  let text = show(G.begin(s)), n = 0;
   const ask = async (content, ok) => {
     let q = content;
     for (let t = 0; t < 3; t++) {
@@ -229,7 +229,7 @@ function report() {
   add('6. 並び順の癖', `先頭の選択肢を選んだのは ${top} 回。でたらめに選んだときの見込みは ${exp.toFixed(0)} 回（全 ${S.length} 回の選択）。大きく上回るなら、上の数字は割り引いて読む。`);
   const Q = { fun: '面白い', next: '続きを', again: '遊び直し', candle: '蝋燭が効いた', expected: '結末に納得' };
   add('7. 感想の点（1〜5）', table(['', ...Object.values(Q)], groups.map(([n, g]) => [n, ...Object.keys(Q).map(k => mean(g.map(p => +p.after[k]).filter(x => x)))])));
-  const W = { best: '良かった場面', dull: '退屈だった所', empty: 'どれでも同じに感じた選択', line: '引っかかった文章', wish: '欲しかった選択肢', hood: '頭巾の旅人への選択をどう思うか', moor: '荒れ野で埋めた跡を見た場面' };
+  const W = { best: '良かった場面', dull: '退屈だった所', empty: 'どれでも同じに感じた選択', line: '引っかかった文章', wish: '欲しかった選択肢', hood: '頭巾の旅人への選択をどう思うか', moor: '荒れ野で埋めた跡を見た場面', opening: '始まりの語りで、去年なにがあったと思ったか' };
   const T = ms.map(m => [m, of(m).flatMap(p => p.calls || [])]).filter(([, c]) => c.length);
   if (T.length) add('7-2. かかった時間', table(['', '答えの数', '一つの答えの秒', '合計の分', '出力', 'うち考えた量', 'つなぎ直し'], T.map(([m, c]) => { const sum = k => c.reduce((a, x) => a + x[k], 0); return [m.id, c.length, (sum('sec') / c.length).toFixed(1), (sum('sec') / 60).toFixed(1), sum('out'), sum('think'), sum('retry')]; })), '秒は、答えを頼んでから受け取るまで（つなぎ直しの待ちも含む）。出力の量はトークン。');
   add('8. 自由な感想', P.map(p => `### ${p.model}・${p.cond}${p.ask ? `・${p.ask}なら` : ''}・${p.run}回目（${endName(p.end)}、札${p.cards.length}枚）\n\n${String(p.after.comment).trim()}`).join('\n\n'));
