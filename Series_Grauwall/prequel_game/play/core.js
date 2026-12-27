@@ -12,7 +12,7 @@ function makeGame(STORY, CARDS) {
   const where = s => s.at[0] === 'v' ? { name: CARDS.places[s.at[1]].name, bg: place.v[1] } : { name: place[s.at.split('-')[0]][0], bg: place[s.at.split('-')[0]][1], fig: s.at === 'haus-q' ? 'zukin' : null };
   const textOf = s => s.at[0] === 'v' ? STORY.village[s.at[1]] : STORY[s.at.split('-')[0]];
 
-  const start = () => ({ day: 1, used: 0, at: 'gate', n: { L: 0, S: 0, K: 0 }, cards: [], ate: 0, usagi: false, rewrote: false, nights: 0, told: false, via: {}, skip: false, route: null, job: null, hood: null, tied: false, end: null, chase: false, brandt: false });
+  const start = () => ({ day: 1, used: 0, at: 'gate', n: { L: 0, S: 0, K: 0 }, cards: [], ate: 0, meals: 0, usagi: false, rewrote: false, nights: 0, told: false, via: {}, skip: false, route: null, job: null, hood: null, tied: false, end: null, chase: false, brandt: false });
   const intro = s => [{ bg: where(s).bg, fig: null }, ...textOf(s).open];
   // 旅の始まり。二度目からは、語りを飛ばして北門から始められる
   const begin = (s, skip) => [...(skip ? [] : STORY.prologue), ...intro(s)];
@@ -20,7 +20,7 @@ function makeGame(STORY, CARDS) {
   const inVillage = s => s.at[0] === 'v' || s.at === 'inn', spot = s => s.at === 'inn' ? '6' : s.at[1];
   const talkCost = s => s.cards.some(id => id[1] === spot(s)) ? 2 : 1;
   const arrive = (s, at) => {
-    s.used += MOVE; s.at = at; s.nights = 0; const out = intro(s);
+    s.used += MOVE; s.at = at; s.nights = 0; s.meals = 0; const out = intro(s);
     if (!inVillage(s) || s.told) return out;
     s.told = true; return [...out, ...STORY.manner];
   };
@@ -92,7 +92,7 @@ function makeGame(STORY, CARDS) {
         talk('K', '組合の者だと名乗って訊く', 'K' + k);
         if (inn) add('W', '噂を書き換えて置いていく', 1, () => { s.used++; s.rewrote = true; return T.inn.rewrite; }, s.rewrote ? 'もう置いた' : '');
       }
-      add('eat', '飯にする', 1, () => { s.used++; s.ate++; return s.ate === 2 ? x.again : x.meal; }, s.ate >= 2 ? 'もう二度食べた' : '');
+      add('eat', '飯にする', 1, () => { s.used++; s.ate++; s.meals++; return s.meals > 1 ? x.again : x.meal; }, s.ate >= 2 ? 'もう二度食べた' : '');
       if (inn) add('go', '宿を発つ', MOVE, () => { const v = verdict(s); if (v !== 'tower') return toHaus(s, v); s.used += MOVE; return finish(s, v); });
       else if (haus) {
         const job = (key, label, why) => add(key, label, 1, () => { s.job = key; s.used = 7; s.at = 'haus-q'; return [...T.haus[key], ...T.haus.hood, ...(s.chase ? T.haus.chased : []), ...T.haus.weigh]; }, why);

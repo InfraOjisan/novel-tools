@@ -27,6 +27,8 @@ for (const eat of [0, 1, 2]) for (const w of [['L', 'S', 'K'], ['S', 'K', 'L'], 
 s = { ...G.start(), at: 'v1', used: 4 }; const cost = id => G.choices(s).find(c => c.id === id);
 assert.deepStrictEqual([cost('L').cost, G.pick(s, 'L') && cost('S').cost], [1, 2]);
 G.pick(s, 'sleep'); assert(cost('sleep').why && !cost('S').why && G.pick(s, 'S') && G.pick(s, 'K') && cost('eat').why && !cost('go').why);
+// 泊まって翌朝また食べても、同じ飯の文は出ない
+s = { ...G.start(), at: 'v1', used: 4 }; { const a = G.pick(s, 'eat'); G.pick(s, 'sleep'); assert.notDeepStrictEqual(G.pick(s, 'eat'), a); }
 // 決まりの説明は、はじめて入った村で一度だけ
 s = G.start(); { let n = 0; while (!s.end && s.at !== 'haus') { const c = ['pass', 'avoid', 'go'].map(i => cost(i)).find(c => c && !c.why) || cost('sleep'); n += G.pick(s, c.id).includes(STORY.manner[0]); } assert.strictEqual(n, 1); }
 s = run(['pass', 'avoid', 'shokai', 'h_talk'], ['K']); assert.strictEqual(s.end, 'zolm');
