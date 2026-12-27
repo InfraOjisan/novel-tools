@@ -76,7 +76,7 @@
     const go = el('button', '旅を始める', 'tool'), saved = load();
     const from = skip => () => { const n = G.start(); play(n, G.begin(n, skip)); };
     go.onclick = from(false);
-    const kids = [el('h1', '二十日あまり'), el('p', '師走三日までに、川港ネーベルへ。訊いた話で、行き先が変わる。この試作はハウゼンまで。'), go];
+    const kids = [el('h1', '二十日あまり'), el('p', '師走三日までに、川港ネーベルへ。訊いた話で、行き先が変わる。'), go];
     if (saved.s && !saved.s.end) { const c = el('button', `${dateOf(saved.s.day)}の続きから`, 'tool'); c.onclick = () => { setBg(G.where(saved.s).bg); play(saved.s, []); }; kids.push(c); }
     if (saved.ends?.length) { const k = el('button', '語りを飛ばして、北門から', 'tool'); k.onclick = from(true); kids.push(k); }
     if (saved.ends?.length) kids.push(el('p', `見た結末：${saved.ends.map(k => STORY.ends[k].name).join('、')}`));
@@ -91,7 +91,6 @@
     if (s.skip) rows.push('北の砦から戻った（仮の道）。村を二つ飛ばした');
     if (s.hood) rows.push(`頭巾の旅人に：${HOOD[s.hood]}`);
     if (s.tied) rows.push('代償：店の男と組合の男が同じひとりだと、頭巾の側に知られた');
-    if (s.hood && s.end !== 'zolm') rows.push(`ネーベルで待っている一言：${STORY.pippe[G.pippeOf(s)]}`);
     ul.append(...rows.map(r => el('li', r)));
     again.onclick = title; setFig(null); cover(el('h1', G.endName(s)), el('p', e.note), ul, again); $('cover').firstChild.style.fontSize = 'clamp(28px,5vw,46px)'; again.focus({ preventScroll: true });
   }

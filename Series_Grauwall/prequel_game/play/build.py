@@ -22,7 +22,7 @@ if "--single" in sys.argv:
     html = (HERE / "index.html").read_text()
     html = re.sub(r'<script src="([\w.]+)"></script>', lambda m: "<script>\n" + (HERE / m[1]).read_text() + "</script>", html)
     used = sorted(set(re.findall(r"'(\d\d_\w+)'", (HERE / "core.js").read_text() + (HERE / "story.js").read_text())))
-    figs = sorted({c["fig"] for c in data["cards"] if c["fig"]} | {"roujin", "gorm", "zukin"})
+    figs = sorted({c["fig"] for c in data["cards"] if c["fig"]} | {"roujin", "gorm", "zukin"} | set(re.findall(r"fig: '(\w+)'", (HERE / "story.js").read_text())))
     files = [f"bg/{b}.jpg" for b in used] + [f"chara/{f}.png" for f in figs] + [f"ui/{p.name}" for p in sorted((HERE / "../art/ui").glob("*.png"))]
     mime = {"jpg": "image/jpeg", "png": "image/png"}
     art = {f: f"data:{mime[f[-3:]]};base64," + base64.b64encode((HERE / "../art" / f).read_bytes()).decode() for f in files}
