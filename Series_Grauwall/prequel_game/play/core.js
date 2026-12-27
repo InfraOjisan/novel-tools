@@ -1,4 +1,4 @@
-// 試作の決まりごと（企画メモ v16 第6-3・6-4・9-1節）。画面を持たないので、node からも動かせる（test.js）。
+// 試作の決まりごと（企画メモ v18 第6-3・6-4・9-1節）。画面を持たないので、node からも動かせる（test.js）。
 // s：day 日（1＝霜月八日）、used 使った線（0〜8）、at いる所、n 話題の数、cards 拾った札、end 結末
 const DAY = 8, MOVE = 4, NEED = 5;
 const KAN = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
@@ -14,6 +14,8 @@ function makeGame(STORY, CARDS) {
 
   const start = () => ({ day: 1, used: 0, at: 'gate', n: { L: 0, S: 0, K: 0 }, cards: [], ate: 0, usagi: false, rewrote: false, via: {}, skip: false, route: null, job: null, hood: null, tied: false, end: null, chase: false, brandt: false });
   const intro = s => [{ bg: where(s).bg, fig: null }, ...textOf(s).open];
+  // 旅の始まり。二度目からは、語りを飛ばして北門から始められる
+  const begin = (s, skip) => [...(skip ? [] : STORY.prologue), ...intro(s)];
   const arrive = (s, at) => { s.used += MOVE; s.at = at; return intro(s); };
 
   function take(s, id, lead, key) {
@@ -105,6 +107,6 @@ function makeGame(STORY, CARDS) {
     if (!c || c.why) throw new Error(`選べない: ${id}`);
     return c.run();
   }
-  return { start, intro, choices, pick, where, byId, dateOf, pippeOf, endKey, endName };
+  return { start, begin, intro, choices, pick, where, byId, dateOf, pippeOf, endKey, endName };
 }
 if (typeof module !== 'undefined') module.exports = { makeGame, dateOf, DAY, NEED };

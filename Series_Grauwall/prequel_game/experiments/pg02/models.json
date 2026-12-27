@@ -7,7 +7,7 @@
     { "id": "ds41f", "tier": "普通", "slug": "deepseek-v4.1-flash" },
     { "id": "luna6", "tier": "普通", "slug": "gpt-6-luna" }
   ],
-  "round": 5,
+  "round": 6,
   "asks": ["自分", "この男"],
   "runs": 2,
   "budget_usd": 15,
