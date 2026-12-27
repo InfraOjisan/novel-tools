@@ -4,7 +4,7 @@
   node run.js check           つなぎ先と、モデル名がそこにあるかを見る（お金はかからない）
   node run.js ping [id ...]   モデルごとに一言だけ答えさせて、本当に動くかを見る（ごくわずかにかかる）
   node run.js play [id ...]   遊ばせる。途中で止めても、もう一度打てば続きから
-  node run.js report          out3/plays/ を集計して 集計3.md に書く（3 は models.json の round）
+  node run.js report          out3/plays/ を集計して 集計3.md に書く（3 は models.json の round。前の回なら report 2）
   node run.js mock            でたらめに選ぶ偽のモデルで通す（動作確認用。out-mock/ に書く）
 
 つなぎ先とキーは、環境変数か、上の階層の .env で決まる（README の「つなぎ先」）。
@@ -16,7 +16,8 @@ const G = makeGame(STORY, CARDS), CFG = JSON.parse(fs.readFileSync(here('models.
 const read = f => fs.readFileSync(here(f), 'utf8'), LIMIT = 150;
 const cmd = process.argv[2], ids = process.argv.slice(3);
 // 何回目の実験か。models.json の round が 3 なら out3/ と 集計3.md に分けて残す
-const ROUND = CFG.round > 1 ? CFG.round : '', OUT = here(cmd === 'mock' ? 'out-mock' : `out${ROUND}`, 'plays');
+// 前の回を集計し直すときは node run.js report 6 のように書く
+const AT_ROUND = cmd === 'report' && +ids[0] || CFG.round, ROUND = AT_ROUND > 1 ? AT_ROUND : '', OUT = here(cmd === 'mock' ? 'out-mock' : `out${ROUND}`, 'plays');
 
 // 初見と、第1〜12回を読んだ人の二通り。読んだ人には pg01 の読者用のあらすじを渡す
 const digest = fs.readFileSync(here('..', 'pg01', 'READER_PACK.md'), 'utf8').split('## このゲームについて')[0].split('\n').filter(l => !/^#\s|^>/.test(l)).join('\n').trim();
@@ -95,7 +96,7 @@ async function call(m, messages, session) {
 let mockSeed = 11; const rnd = () => (mockSeed = (mockSeed * 48271) % 2147483647) / 2147483647;
 function mock(messages) {
   const q = messages.at(-1).content, n = (q.match(/^\d+\. /gm) || []).length;
-  return { text: n ? '```json\n' + JSON.stringify({ choice: 1 + Math.floor(rnd() * n), why: 'なんとなく' }) + '\n```' : JSON.stringify({ fun: 3, next: 4, again: 3, candle: 2, expected: 3, best: 'a', dull: 'b', empty: 'c', line: 'd', wish: 'e', hood: 'h', moor: 'm', opening: 'o', comment: 'f' }), usage: { prompt_tokens: Math.round(messages.reduce((a, x) => a + x.content.length, 0)), cost: 0 } };
+  return { text: n ? '```json\n' + JSON.stringify({ choice: 1 + Math.floor(rnd() * n), why: 'なんとなく' }) + '\n```' : JSON.stringify({ fun: 3, next: 4, again: 3, candle: 2, expected: 3, best: 'a', dull: 'b', empty: 'c', line: 'd', wish: 'e', hood: 'h', moor: 'm', opening: 'o', gaveup: 'g', comment: 'f' }), usage: { prompt_tokens: Math.round(messages.reduce((a, x) => a + x.content.length, 0)), cost: 0 } };
 }
 const json = t => { const a = t.indexOf('{'), b = t.lastIndexOf('}'); try { return JSON.parse(t.slice(a, b + 1)); } catch { return null; } };
 
@@ -229,7 +230,7 @@ function report() {
   add('6. 並び順の癖', `先頭の選択肢を選んだのは ${top} 回。でたらめに選んだときの見込みは ${exp.toFixed(0)} 回（全 ${S.length} 回の選択）。大きく上回るなら、上の数字は割り引いて読む。`);
   const Q = { fun: '面白い', next: '続きを', again: '遊び直し', candle: '蝋燭が効いた', expected: '結末に納得' };
   add('7. 感想の点（1〜5）', table(['', ...Object.values(Q)], groups.map(([n, g]) => [n, ...Object.keys(Q).map(k => mean(g.map(p => +p.after[k]).filter(x => x)))])));
-  const W = { best: '良かった場面', dull: '退屈だった所', empty: 'どれでも同じに感じた選択', line: '引っかかった文章', wish: '欲しかった選択肢', hood: '頭巾の旅人への選択をどう思うか', moor: '荒れ野で埋めた跡を見た場面', opening: '始まりの語りで、去年なにがあったと思ったか' };
+  const W = { best: '良かった場面', dull: '退屈だった所', empty: 'どれでも同じに感じた選択', line: '引っかかった文章', wish: '欲しかった選択肢', hood: '頭巾の旅人への選択をどう思うか', moor: '荒れ野で埋めた跡を見た場面', opening: '始まりの語りで、去年なにがあったと思ったか', gaveup: '村で訊くのを諦めた話' };
   const T = ms.map(m => [m, of(m).flatMap(p => p.calls || [])]).filter(([, c]) => c.length);
   if (T.length) add('7-2. かかった時間', table(['', '答えの数', '一つの答えの秒', '合計の分', '出力', 'うち考えた量', 'つなぎ直し'], T.map(([m, c]) => { const sum = k => c.reduce((a, x) => a + x[k], 0); return [m.id, c.length, (sum('sec') / c.length).toFixed(1), (sum('sec') / 60).toFixed(1), sum('out'), sum('think'), sum('retry')]; })), '秒は、答えを頼んでから受け取るまで（つなぎ直しの待ちも含む）。出力の量はトークン。');
   add('8. 自由な感想', P.map(p => `### ${p.model}・${p.cond}${p.ask ? `・${p.ask}なら` : ''}・${p.run}回目（${endName(p.end)}、札${p.cards.length}枚）\n\n${String(p.after.comment).trim()}`).join('\n\n'));

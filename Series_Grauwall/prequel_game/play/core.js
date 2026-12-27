@@ -1,4 +1,4 @@
-// 試作の決まりごと（企画メモ v18 第6-3・6-4・9-1節）。画面を持たないので、node からも動かせる（test.js）。
+// 試作の決まりごと（企画メモ v19 第6-3・6-4・9-1・9-2節）。画面を持たないので、node からも動かせる（test.js）。
 // s：day 日（1＝霜月八日）、used 使った線（0〜8）、at いる所、n 話題の数、cards 拾った札、end 結末
 const DAY = 8, MOVE = 4, NEED = 5;
 const KAN = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
@@ -12,14 +12,21 @@ function makeGame(STORY, CARDS) {
   const where = s => s.at[0] === 'v' ? { name: CARDS.places[s.at[1]].name, bg: place.v[1] } : { name: place[s.at.split('-')[0]][0], bg: place[s.at.split('-')[0]][1], fig: s.at === 'haus-q' ? 'zukin' : null };
   const textOf = s => s.at[0] === 'v' ? STORY.village[s.at[1]] : STORY[s.at.split('-')[0]];
 
-  const start = () => ({ day: 1, used: 0, at: 'gate', n: { L: 0, S: 0, K: 0 }, cards: [], ate: 0, usagi: false, rewrote: false, via: {}, skip: false, route: null, job: null, hood: null, tied: false, end: null, chase: false, brandt: false });
+  const start = () => ({ day: 1, used: 0, at: 'gate', n: { L: 0, S: 0, K: 0 }, cards: [], ate: 0, usagi: false, rewrote: false, nights: 0, told: false, via: {}, skip: false, route: null, job: null, hood: null, tied: false, end: null, chase: false, brandt: false });
   const intro = s => [{ bg: where(s).bg, fig: null }, ...textOf(s).open];
   // 旅の始まり。二度目からは、語りを飛ばして北門から始められる
   const begin = (s, skip) => [...(skip ? [] : STORY.prologue), ...intro(s)];
-  const arrive = (s, at) => { s.used += MOVE; s.at = at; return intro(s); };
+  // 村で訊く（第9-2節）：その村でひとつ目の話は線1本、ふたつ目からは2本。泊まるのは一晩まで
+  const inVillage = s => s.at[0] === 'v' || s.at === 'inn', spot = s => s.at === 'inn' ? '6' : s.at[1];
+  const talkCost = s => s.cards.some(id => id[1] === spot(s)) ? 2 : 1;
+  const arrive = (s, at) => {
+    s.used += MOVE; s.at = at; s.nights = 0; const out = intro(s);
+    if (!inVillage(s) || s.told) return out;
+    s.told = true; return [...out, ...STORY.manner];
+  };
 
   function take(s, id, lead, key) {
-    const c = byId[id]; s.via[id] = key; s.used++; s.cards.push(id); s.n[id[0]]++;
+    const c = byId[id]; s.via[id] = key; s.used += talkCost(s); s.cards.push(id); s.n[id[0]]++;
     return [{ fig: c.fig }, ...lead, [c.who, c.text], c.mind, { card: id }, `${STORY.got}`, { fig: null }];
   }
   function finish(s, key) {
@@ -77,7 +84,7 @@ function makeGame(STORY, CARDS) {
     } else {
       const inn = s.at === 'inn', haus = s.at === 'haus', k = inn ? 6 : s.at === 'moor' || haus ? 0 : +s.at[1], x = textOf(s);
       if (k) {
-        const talk = (key, label, id, lead) => add(key, label, 1, () => take(s, id, T.lead[id] || lead || [me(T.question[key])], key), !s.cards.includes(id) ? '' : s.via[id] === key ? 'もう聞いた' : '同じ話になった');
+        const talk = (key, label, id, lead) => add(key, label, talkCost(s), () => take(s, id, T.lead[id] || lead || [me(T.question[key])], key), !s.cards.includes(id) ? '' : s.via[id] === key ? 'もう聞いた' : '同じ話になった');
         const r = CARDS.places[k].ruby;
         talk('R', '紅玉のことを訊く', r + k, [me(T.question.R), T.ruby[r]]);
         talk('L', inn ? '銭を払って宿帳を訊く' : '頭巾の客のことを訊く', 'L' + k, inn && T.inn.pay);
@@ -97,9 +104,14 @@ function makeGame(STORY, CARDS) {
     // 北門と、話の途中のほかは、いつでも寝られる
     if (!s.at.startsWith('gate') && !s.at.endsWith('-q') && s.at !== 'fort') add('sleep', '寝る（翌朝になる）', 0, () => {
       // 初日は食べる間がないまま荒れ野に着くので、村に入ってから数える
-      const hungry = !s.ate && (s.at[0] === 'v' || s.at === 'inn' || s.at === 'haus'), t = textOf(s).sleep || STORY.roadSleep; s.day++; s.used = 0; s.ate = 0;
+      const hungry = !s.ate && (s.at[0] === 'v' || s.at === 'inn' || s.at === 'haus'), t = textOf(s).sleep || STORY.roadSleep; s.day++; s.nights = (s.nights || 0) + 1; s.used = 0; s.ate = 0;
       return [{ fig: null }, ...t, { morning: true }, ...(hungry ? [STORY.hungry] : []), STORY.morning];
     });
+    // 一晩泊まった村では、もう寝られない。発つ分の線（MOVE）に食い込むこともできないので、行き止まりにはならない
+    if (inVillage(s) && s.nights) for (const c of out) {
+      if (c.id === 'sleep') c.why = '二晩は泊まらない';
+      else if (c.id !== 'go' && !c.why && left(s) - c.cost < MOVE) c.why = '発てなくなる';
+    }
     return out;
   }
   function pick(s, id) {
