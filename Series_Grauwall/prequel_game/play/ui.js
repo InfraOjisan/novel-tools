@@ -71,7 +71,7 @@
     setBg('01_kitamon'); setFig(null); $('bg').style.filter = '';
     const go = el('button', '北門へ向かう', 'tool'), saved = load();
     go.onclick = () => { const n = G.start(); play(n, G.intro(n)); };
-    const kids = [el('h1', '二十日あまり'), el('p', '北門からハウゼンまで。訊いた話で、行き先が変わる。'), go];
+    const kids = [el('h1', '二十日あまり'), el('p', '師走三日までに、川港ネーベルへ。訊いた話で、行き先が変わる。この試作はハウゼンまで。'), go];
     if (saved.s && !saved.s.end) { const c = el('button', `${dateOf(saved.s.day)}の続きから`, 'tool'); c.onclick = () => { setBg(G.where(saved.s).bg); play(saved.s, []); }; kids.push(c); }
     if (saved.ends?.length) kids.push(el('p', `見た結末：${saved.ends.map(k => STORY.ends[k].name).join('、')}`));
     cover(...kids); go.focus({ preventScroll: true });
