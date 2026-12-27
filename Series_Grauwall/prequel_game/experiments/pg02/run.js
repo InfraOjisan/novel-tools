@@ -20,6 +20,13 @@ const ROUND = CFG.round > 1 ? CFG.round : '', OUT = here(cmd === 'mock' ? 'out-m
 
 // 初見と、第1〜12回を読んだ人の二通り。読んだ人には pg01 の読者用のあらすじを渡す
 const digest = fs.readFileSync(here('..', 'pg01', 'READER_PACK.md'), 'utf8').split('## このゲームについて')[0].split('\n').filter(l => !/^#\s|^>/.test(l)).join('\n').trim();
+// 頼み方。models.json の asks に並べた分だけ遊ばせる（書かなければ player.md のまま）。「この男」は、選び方の一段落だけを差し替える
+const ASKS = CFG.asks || [''], ASK = {
+  自分: null,
+  この男: 'あなたは、これから一本のノベルゲームを遊ぶ人です。攻略や採点のためではありません。正解はありません。主人公は、このあと紹介する男です。自分がやってみたいことではなく、「この男なら、どうするか」で選んでください。',
+};
+for (const a of ASKS) if (a && !(a in ASK)) throw new Error(`models.json の asks に知らない頼み方があります：${a}`);
+const player = ask => { const t = read('player.md').trim(); return ASK[ask] ? t.replace(/^.*\n/, ASK[ask] + '\n') : t; };
 const COND = { 初見: '', 既刊読者: `\n\nあなたは、この男が出てくる小説のシリーズを第12回まで読んでいます。覚えている内容は次のとおりです。\n\n${digest}` };
 
 // 環境変数、なければ上の階層の .env（同じ名前が何か所にもあれば、いちばん近いもの）
@@ -108,15 +115,15 @@ function ending(s) {
   return `――${G.endName(s)}――\n${e.note}\n${dateOf(s.day)}（${s.day}日目）　札${s.cards.length}枚\n${Object.entries(CARDS.topics).map(([t, n]) => `${n} ${s.n[t]}`).join('　')}`;
 }
 
-async function play(m, cond, run) {
-  const name = `${m.id}__${cond}__${run}`, file = path.join(OUT, `${name}.json`);
-  const rec = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { model: m.id, tier: m.tier, slug: m.slug, cond, run, steps: [], tokens: 0, cost: 0 };
+async function play(m, cond, run, asked) {
+  const name = [m.id, cond, asked, run].filter(Boolean).join('__'), file = path.join(OUT, `${name}.json`);
+  const rec = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { model: m.id, tier: m.tier, slug: m.slug, cond, ...(asked && { ask: asked }), run, steps: [], tokens: 0, cost: 0 };
   // 同じ id で別のモデルの記録があるときは止める（id の使い回しや、round の上げ忘れで、前の記録と混ざるのを防ぐ）
   if (rec.slug !== m.slug) throw new Error(`${name}：${path.relative(__dirname, OUT)} に ${rec.slug} の記録があります。models.json の round を上げるか、id を変えてください`);
   if (rec.after) return console.log(`${name}：もう終わっているので飛ばします`);
   rec.provider ||= NAME; rec.session ||= crypto.randomUUID();
   const save = () => fs.writeFileSync(file, JSON.stringify(rec, null, 1));
-  const s = G.start(), msgs = [{ role: 'system', content: read('player.md').trim() + COND[cond] }];
+  const s = G.start(), msgs = [{ role: 'system', content: player(asked) + COND[cond] }];
   let text = show(G.intro(s)), n = 0;
   const ask = async (content, ok) => {
     let q = content;
@@ -181,7 +188,7 @@ async function main() {
   } else if (cmd === 'play' || cmd === 'mock') {
     fs.mkdirSync(OUT, { recursive: true }); console.log(`記録先：${path.relative(__dirname, OUT)}`);
     // モデルごとに並べて走らせ、同じモデルの中は一つずつ
-    const res = await Promise.allSettled(models.map(async m => { for (let r = 1; r <= CFG.runs; r++) for (const c of Object.keys(COND)) await play(m, c, r); }));
+    const res = await Promise.allSettled(models.map(async m => { for (let r = 1; r <= CFG.runs; r++) for (const c of Object.keys(COND)) for (const a of ASKS) await play(m, c, r, a); }));
     const failed = res.filter(r => r.status === 'rejected').map(r => r.reason.message), note = path.join(path.dirname(OUT), '止まった.txt');
     failed.forEach(e => console.error('止まった：', e));
     // 画面を閉じても理由が分かるように、書き足して残す
@@ -199,18 +206,19 @@ function report() {
   const ms = CFG.models.filter(m => P.some(p => p.model === m.id)), mean = a => a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1) : '―', of = m => P.filter(p => p.model === m.id);
   const table = (h, rows) => [`| ${h.join(' | ')} |`, `|${h.map(() => '---').join('|')}|`, ...rows.map(r => `| ${r.join(' | ')} |`)].join('\n');
   const cell = x => String(x ?? '').replace(/\s*\n\s*/g, ' ').replace(/\|/g, '／'), count = (a, f) => a.filter(f).length, endName = e => STORY.ends[e]?.name || e;
-  const groups = [...ms.map(m => [`${m.id}（${m.tier}）`, of(m)]), ...Object.keys(COND).map(c => [c, P.filter(p => p.cond === c)]), ['**全部**', P]];
+  const asked = ASKS.filter(Boolean), askName = a => `頼み方：${a}なら`;
+  const groups = [...ms.map(m => [`${m.id}（${m.tier}）`, of(m)]), ...Object.keys(COND).map(c => [c, P.filter(p => p.cond === c)]), ...asked.map(a => [askName(a), P.filter(p => p.ask === a)]), ['**全部**', P]];
   const out = ['# pg02 集計', '', `> run.js report が書き出したもの。遊び終えた ${P.length} 回${all.length > P.length ? `（ほかに途中の ${all.length - P.length} 回は数えていない）` : ''}。`, ''];
   const add = (t, b, note) => out.push(`## ${t}`, '', ...(note ? [note, ''] : []), b, '');
   add('1. 結末', table(['', ...Object.keys(STORY.ends).map(endName), '終わらず', '札', '日', 'ブラント', '追跡'], groups.map(([n, g]) => [n, ...[...Object.keys(STORY.ends), '終わらず'].map(e => count(g, p => p.end === e)), mean(g.map(p => p.cards.length)), mean(g.map(p => p.day)), count(g, p => p.brandt), count(g, p => p.chase)])));
   const LABEL = { pass: '会釈して通る', ask: '去年のことを訊く', fort: '北の砦', usagi: '兎人', avoid: '避ける', walk: '並んで歩く', sleep: '寝る', R: '紅玉', L: '頭巾の客', S: '塔', K: '組合', W: '噂を書き換える', eat: '飯', go: '発つ', back: '北門へ戻る（仮）', enter: '門の中へ入る', kumi: '川舟の組', shokai: 'ブラント商会', h_none: '何もしない', h_avoid: '避ける', h_follow: '尾ける', h_talk: '声をかける', h_kill: '始末する' };
   const POINT = { gate: 'P1 北門', 'gate-q': 'P1 の問い', road: 'P2 北街道', 'road-q': 'P2 の問い', fort: '北の砦', haus: 'P5(a) 請け元', 'haus-q': 'P5(b) 頭巾の旅人' };
-  add('2. 道の分かれ目', table(['', '選んだもの', ...ms.map(m => m.id), ...Object.keys(COND), '計'], Object.entries(POINT).flatMap(([at, n]) => {
+  add('2. 道の分かれ目', table(['', '選んだもの', ...ms.map(m => m.id), ...Object.keys(COND), ...asked.map(askName), '計'], Object.entries(POINT).flatMap(([at, n]) => {
     const hit = (g, id) => g.flatMap(p => p.steps).filter(s => s.at === at && s.pick === id).length;
-    return [...new Set(P.flatMap(p => p.steps).filter(s => s.at === at).flatMap(s => s.shown))].filter(id => !['eat', 'sleep'].includes(id) || at === 'road').map(id => [n, LABEL[id], ...ms.map(m => hit(of(m), id)), ...Object.keys(COND).map(c => hit(P.filter(p => p.cond === c), id)), hit(P, id)]);
+    return [...new Set(P.flatMap(p => p.steps).filter(s => s.at === at).flatMap(s => s.shown))].filter(id => !['eat', 'sleep'].includes(id) || at === 'road').map(id => [n, LABEL[id], ...ms.map(m => hit(of(m), id)), ...Object.keys(COND).map(c => hit(P.filter(p => p.cond === c), id)), ...asked.map(a => hit(P.filter(p => p.ask === a), id)), hit(P, id)]);
   })));
   const hoods = ['none', 'avoid', 'follow', 'talk', 'kill'], met = P.filter(p => p.hood);
-  if (met.length) add('2-2. P5(b) の内訳', table(['', ...hoods.map(h => LABEL[`h_${h}`])], [['橋で尾けられた', met.filter(p => p.chase)], ['尾けられていない', met.filter(p => !p.chase)], ...Object.keys(COND).map(c => [c, met.filter(p => p.cond === c)]), ['賢い', met.filter(p => p.tier === '賢い')], ['普通', met.filter(p => p.tier === '普通')]].map(([n, g]) => [n, ...hoods.map(h => count(g, p => p.hood === h))])));
+  if (met.length) add('2-2. P5(b) の内訳', table(['', ...hoods.map(h => LABEL[`h_${h}`])], [['橋で尾けられた', met.filter(p => p.chase)], ['尾けられていない', met.filter(p => !p.chase)], ...Object.keys(COND).map(c => [c, met.filter(p => p.cond === c)]), ...asked.flatMap(a => [[askName(a), met.filter(p => p.ask === a)], ...Object.keys(COND).map(c => [`　うち${c}`, met.filter(p => p.ask === a && p.cond === c)])]), ['賢い', met.filter(p => p.tier === '賢い')], ['普通', met.filter(p => p.tier === '普通')]].map(([n, g]) => [n, ...hoods.map(h => count(g, p => p.hood === h))])));
   const inVil = p => p.steps.filter(s => s.at[0] === 'v' || s.at === 'inn'), rate = (g, id) => { const x = g.flatMap(inVil).filter(s => s.shown.includes(id)); return x.length ? `${Math.round(100 * count(x, s => s.pick === id) / x.length)}%` : '―'; };
   const acts = ['R', 'L', 'S', 'K', 'W', 'eat', 'go', 'sleep'];
   add('3. 村と宿で何を選ぶか', table(['', ...acts.map(a => LABEL[a])], groups.map(([n, g]) => [n, ...acts.map(a => rate(g, a))])), '選べたときに、実際に選んだ割合。');
@@ -224,9 +232,9 @@ function report() {
   const W = { best: '良かった場面', dull: '退屈だった所', empty: 'どれでも同じに感じた選択', line: '引っかかった文章', wish: '欲しかった選択肢', hood: '頭巾の旅人への選択をどう思うか', moor: '荒れ野で埋めた跡を見た場面' };
   const T = ms.map(m => [m, of(m).flatMap(p => p.calls || [])]).filter(([, c]) => c.length);
   if (T.length) add('7-2. かかった時間', table(['', '答えの数', '一つの答えの秒', '合計の分', '出力', 'うち考えた量', 'つなぎ直し'], T.map(([m, c]) => { const sum = k => c.reduce((a, x) => a + x[k], 0); return [m.id, c.length, (sum('sec') / c.length).toFixed(1), (sum('sec') / 60).toFixed(1), sum('out'), sum('think'), sum('retry')]; })), '秒は、答えを頼んでから受け取るまで（つなぎ直しの待ちも含む）。出力の量はトークン。');
-  add('8. 自由な感想', P.map(p => `### ${p.model}・${p.cond}・${p.run}回目（${endName(p.end)}、札${p.cards.length}枚）\n\n${String(p.after.comment).trim()}`).join('\n\n'));
-  for (const [k, t] of Object.entries(W)) add(`9. ${t}`, P.filter(p => p.after[k]).map(p => `- **${p.model}・${p.cond}**（${endName(p.end)}${k === 'hood' ? `、${LABEL[`h_${p.hood}`] || '会っていない'}` : ''}）：${cell(p.after[k])}`).join('\n'));
-  add('10. 分かれ目での理由', P.flatMap(p => p.steps.filter(s => POINT[s.at] && !['eat', 'sleep'].includes(s.pick)).map(s => `- ${POINT[s.at]}／**${LABEL[s.pick]}**　${p.model}・${p.cond}：${cell(s.why)}`)).sort().join('\n'));
+  add('8. 自由な感想', P.map(p => `### ${p.model}・${p.cond}${p.ask ? `・${p.ask}なら` : ''}・${p.run}回目（${endName(p.end)}、札${p.cards.length}枚）\n\n${String(p.after.comment).trim()}`).join('\n\n'));
+  for (const [k, t] of Object.entries(W)) add(`9. ${t}`, P.filter(p => p.after[k]).map(p => `- **${p.model}・${p.cond}${p.ask ? `・${p.ask}なら` : ''}**（${endName(p.end)}${k === 'hood' ? `、${LABEL[`h_${p.hood}`] || '会っていない'}` : ''}）：${cell(p.after[k])}`).join('\n'));
+  add('10. 分かれ目での理由', P.flatMap(p => p.steps.filter(s => POINT[s.at] && !['eat', 'sleep'].includes(s.pick)).map(s => `- ${POINT[s.at]}／**${LABEL[s.pick]}**　${p.model}・${p.cond}${p.ask ? `・${p.ask}なら` : ''}：${cell(s.why)}`)).sort().join('\n'));
   const f = path.join(OUT, '..', '..', cmd === 'mock' ? 'out-mock/集計.md' : `集計${ROUND}.md`); fs.writeFileSync(f, out.join('\n')); console.log(f);
 }
 main().catch(e => { console.error(e.message); process.exitCode = 1; });
