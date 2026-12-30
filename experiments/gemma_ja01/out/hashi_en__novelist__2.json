@@ -1,0 +1,33 @@
+{
+ "model": "novelist",
+ "slug": "gemma-4-31b-it-novelist",
+ "returned_model": "gemma-4-31b-it-novelist",
+ "task": "hashi_en",
+ "run": 2,
+ "seconds": 115.4,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 254,
+  "completion_tokens": 677,
+  "total_tokens": 931,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 254,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "The mist clung to the river’s surface like a damp shroud, blurring the line between the grey water and the pale dawn sky. Mio tightened the strap of her medicinal chest, the leather digging into her shoulder. Across the rushing current, the village of Omi sat silent, its people waiting for the tinctures and salves she carried. The bridge had been gone for three days, swept away by the flash flood that had roared through the valley with a sound like grinding stone.\n\nGen stood by the small, flat-bottomed boat, his silhouette stark against the fog. He was not preparing the oars. Instead, he was staring at the water, his weathered face carved into a mask of stony indifference.\n\n\"Please, Master Gen,\" Mio said, stepping toward him. The river’s roar was a constant, low thrum in her chest. \"The fever in Omi is worsening. I cannot wait another day.\"\n\nGen didn't look at her. He spat into the mud and shifted his weight. \"Water’s too high,\" he grunted. \"Not crossing.\"\n\n\"The current has slowed since yesterday,\" she replied, keeping her voice steady, though she could feel the prickle of sweat under her kimono. \"I can see the eddies forming by the bank. It is safe enough for a seasoned hand like yours.\"\n\n\"No.\" The word was a shutter slamming shut.\n\nMio took another step forward, her sandals sinking into the silt. \"I will pay double. Triple. Whatever you ask, I have the coin, and the village headman has promised a reward for the medicine.\"\n\nGen finally turned his head. His eyes were clouded, not with age, but with something that looked like old ash. He didn't answer her. His gaze drifted instead to a small patch of dry earth beside the mooring post. \n\nThere, placed with unnatural precision, sat a pair of men’s straw sandals. They were larger than Gen’s, the weave sturdy and well-worn, set side by side as if someone had just stepped out of them and vanished into the air. They were dry, untouched by the spray of the river, yet they looked profoundly abandoned.\n\nMio followed his gaze. She stopped speaking, the words dying in her throat. The river surged between them, carrying fragments of splintered timber and pale, unrecognizable debris from upstream. She looked at the sandals, then back to the old man’s clenched jaw and the way his knuckles were white where he gripped the piling. \n\nA sudden, cold realization flickered in her mind, but she pushed it back. To speak of it would be to break something that was already shattered.\n\n\"The children are sick, Master Gen,\" she said softly. Her voice didn't waver, but she lowered her head, allowing the morning wind to whip her hair across her face. \"If I do not cross now, some will not see the next moon.\"\n\nGen’s chest heaved. He looked at the sandals again, then at the churning, brown water that refused to give back what it had taken. He stood motionless for a long time, the silence between them filling with the roar of the torrent. Then, slowly, he reached for the heavy oar resting against the hull."
+}

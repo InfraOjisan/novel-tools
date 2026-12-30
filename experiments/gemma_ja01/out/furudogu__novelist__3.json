@@ -1,0 +1,33 @@
+{
+ "model": "novelist",
+ "slug": "gemma-4-31b-it-novelist",
+ "returned_model": "gemma-4-31b-it-novelist",
+ "task": "furudogu",
+ "run": 3,
+ "seconds": 25.7,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 153,
+  "total_tokens": 208,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "激しい雨が街を洗い流す夜、閉店間際の古道具屋に、不意に店の扉が開いた。軒先から滴る水音が静寂をかき消し、冷たい夜気と共に、濡れたコートを纏った客が一人、音もなく滑り込んできた。古びた電球が心細く揺れる店内に、雨に濡れた革靴の湿った匂いと、どこか懐かしい煙草の香りが混じり合う。店主が眼鏡を拭く手を止めると、客は傘を畳まずに、棚に並ぶ時代遅れの骨董品たちを、射抜くような視線でゆっくりと眺め始めた。"
+}

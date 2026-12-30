@@ -1,0 +1,33 @@
+{
+ "model": "meromero2",
+ "slug": "Gemma-4-31B-MeroMero-v2",
+ "returned_model": "Gemma-4-31B-MeroMero-v2",
+ "task": "furudogu",
+ "run": 4,
+ "seconds": 46.8,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 129,
+  "total_tokens": 184,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "不機嫌そうな雨が、街灯の鈍い光を塗りつぶしていた。閉店間際の古道具屋は、埃っぽさと古い木材の匂いが立ち込める静寂に包まれていた。店主が最後の一冊を棚に戻そうとしたとき、不意にドアのベルが鳴った。濡れたコートをまとった客が、ためらいがちに足を踏み入れる。ショーケースに囲まれた店内を、男の視線が静かに泳いだ。外の喧騒を切り離した店内で、雨足だけが激しくガラスを打ち続けていた。"
+}

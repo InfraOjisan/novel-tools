@@ -1,0 +1,33 @@
+{
+ "model": "meromero2",
+ "slug": "Gemma-4-31B-MeroMero-v2",
+ "returned_model": "Gemma-4-31B-MeroMero-v2",
+ "task": "furudogu",
+ "run": 2,
+ "seconds": 29.1,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 132,
+  "total_tokens": 187,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "軒先から滴る雨音が、しんとした店内に響いていた。店主が店仕舞いの準備を始めようとしたその時、古びたドアベルが乾いた音を立てる。濡れた外套を纏い、傘から雫を滴らせた男が一人、店に入ってきた。店内の古道具たちが放つ独特の埃っぽさと、雨の匂いが混じり合う。男は顔を上げることもなく、薄暗い店内をじっと見渡した。その目は、何か特定の品を探しているようにも、あるいは迷い込んだ自分自身を確認しているようにも見えた。"
+}

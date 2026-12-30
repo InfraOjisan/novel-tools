@@ -1,0 +1,33 @@
+{
+ "model": "garnet",
+ "slug": "gemma-4-31b-it-garnet",
+ "returned_model": "gemma-4-31b-it-garnet",
+ "task": "furudogu",
+ "run": 3,
+ "seconds": 35.5,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 26,
+  "total_tokens": 81,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨の夜だった。閉店間際の古道具屋の、薄暗い店内に、客が一人入ってきた。"
+}

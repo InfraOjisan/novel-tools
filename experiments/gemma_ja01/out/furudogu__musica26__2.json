@@ -1,0 +1,33 @@
+{
+ "model": "musica26",
+ "slug": "gemma-4-26b-a4b-it-musica",
+ "returned_model": "gemma-4-26b-a4b-it-musica",
+ "task": "furudogu",
+ "run": 2,
+ "seconds": 3.9,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 137,
+  "total_tokens": 192,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨粒が軒先を叩く音が、静まり返った店内に響いていた。閉店の準備を終え、煤けたランプの明かりを消そうとしたその時、古びた扉が軋み、冷気と共に一人の客が足を踏み入れた。濡れた外套から滴る雨音が、埃の舞う静寂を乱していく。その人物は、棚に並ぶ古びた時計や銅像を眺めることもなく、ただ濁った瞳で奥のカウンターへと視線を据えた。湿った空気が店内に充満し、止まったはずの時が再び動き出す予感。"
+}

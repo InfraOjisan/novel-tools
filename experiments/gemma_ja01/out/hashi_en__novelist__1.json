@@ -1,0 +1,33 @@
+{
+ "model": "novelist",
+ "slug": "gemma-4-31b-it-novelist",
+ "returned_model": "gemma-4-31b-it-novelist",
+ "task": "hashi_en",
+ "run": 1,
+ "seconds": 226.5,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 254,
+  "completion_tokens": 700,
+  "total_tokens": 954,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 254,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "The mist clung to the river like a damp shroud, blurring the line between the gray water and the pale light of dawn. Mio tightened the straps of her medicine chest, the weight of the wooden box digging into her shoulders. Across the churning current, the far bank remained a ghost of a shoreline, unreachable since the flood had taken the bridge three days ago.\n\nOld Gen sat on a weathered stump by the landing, his back curved like a bow. He was staring at the water, his eyes hooded and vacant. Beside his feet, a pair of men’s straw sandals sat neatly aligned on the packed earth, untouched by the mud that stained everything else.\n\n\"Please, Gen-san,\" Mio said, her voice steady despite the chill. \"The fever is spreading in the village over there. I have the herbs they need. If I wait another day, more people will fall.\"\n\nGen didn’t look up. He spat a glob of tobacco juice into the dirt. \"River's too high.\"\n\n\"I saw the water level drop an inch since yesterday,\" she replied, stepping closer. \"The current has slowed. If we go now, we can make the crossing before the wind picks up.\"\n\n\"Too high,\" he grunted again. He shifted his weight, his gnarled hands gripping the edge of the stump so hard that his knuckles turned the color of bone.\n\nMio paused, watching him. She noticed the way he avoided looking at the empty space where the bridge's stone pillar had once stood. He wasn’t looking at the river as a navigator does, searching for eddies and currents. He was looking at it as if it were a wall.\n\n\"I will pay double your usual fare,\" she offered softly. \"Triple, if you wish. I only ask that you help me reach those people.\"\n\nGen finally turned his head. His face was a map of deep creases and old scars, his eyes bloodshot. He looked at her, then flicked his gaze down to the sandals resting by his feet. He didn't move to touch them, nor did he move away. He simply stared at them for a long moment, his jaw tightening until a muscle leaped in his cheek.\n\n\"Go home, girl,\" he muttered. \"The river doesn't give back what it takes.\"\n\nMio felt a sudden, sharp coldness that had nothing to do with the morning air. She looked at the sandals again—too large for Gen, too sturdy for a child. They were placed with a precision that felt like a prayer, or a vigil. A realization hovered at the edge of her mind, a shape forming in the mist, but she forced herself to push it back. To speak it would be to break something that was already shattered.\n\nInstead, she stepped forward and placed her hand on the damp wood of the ferry boat.\n\n\"I cannot go home,\" she said, her tone polite but immovable. \"The medicines will spoil if I don't move them, and the people will die if I don't deliver them. I will wait here until the tide turns, or until you decide to row.\"\n\nGen let out a sharp, jagged breath. He looked at the sandals one last time, then stood up with a groan, his joints popping like dry twigs. He didn't speak, but he reached for the long pole leaning against the pier."
+}

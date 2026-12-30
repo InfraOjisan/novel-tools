@@ -1,0 +1,33 @@
+{
+ "model": "fabled",
+ "slug": "gemma-4-31b-it-fabled",
+ "returned_model": "gemma-4-31b-it-fabled",
+ "task": "furudogu",
+ "run": 4,
+ "seconds": 21.8,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 139,
+  "total_tokens": 194,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "激しさを増す雨に街が塗り潰され、店に吊るされた古ぼけた看板が不規則に揺れていた。閉店を知らせる明かりを落とそうとしたその時、錆びついたドアベルが鋭く鳴り響く。入り口に現れたのは、ずぶ濡れの外套を纏った、影のような一人の客だった。店内に流れ込んだ冷気と共に、湿った夜の匂いが古書の埃っぽさと混じり合う。主が訝しげに目を向けた先で、客は静かに傘を閉じ、深い沈黙を連れて店内に足を踏み入れた。"
+}

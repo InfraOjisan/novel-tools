@@ -1,0 +1,33 @@
+{
+ "model": "garnet",
+ "slug": "gemma-4-31b-it-garnet",
+ "returned_model": "gemma-4-31b-it-garnet",
+ "task": "hashi",
+ "run": 2,
+ "seconds": 48.9,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 261,
+  "completion_tokens": 523,
+  "total_tokens": 784,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 261,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "川はまだ、おそろしい音がしていた。\n　雨がやんで、日がのぼる前。\n　渡し場に、ミオがひとり立っていた。\n　橋が流されて三日目になる。\n　渡し舟が出れば、対岸へ行ける。\n　そこには、待っている病人がいる。\n　三日、三日薬が届かぬで死んでしまうかもしれない。\n　そうなれば、それはミオの、薬売りとしての、一生の恥となるだろう。\n　ミオは、船に、舟を出してくれと請う。\n　渡し守のゲンは、首をふるった。\n「川が見えます。舟が出せます」\n　渡し舟は、いかけ舟だ。\n　対岸から、長い竹をつけた綱をひいて、舟を呼び寄せる。\n　その綱があるうちに、舟を出してくれ。\n　ぜひとも、お願いしたい。\n　ミオは丁寧に、繰り返し、請うた。\n　薬を持って、対岸へ行かなければならない。\n　わたしを、行かせてください。\n　ゲンは、ぶっきらぼうに、短く言った。\n「無理だ」\n　どうして、無理なのか。\n　川は、もう、おそろしい音をしていなかった。\n　水かさも、だいぶ下がっているように見える。\n　出せない理由があるのか。\n　ミオには、わからなかった。\n　ゲンのしせいに、ふと、気づいたときがあった。\n　彼は、ひとり、舟を押し出そうとしていた。\n　そして、いますぐ、やめた。\n　そのとき、ふと、ミオの口から出そうになった。\n　三日まえ、橋と一緒に、あなたは、何を流されたのか。\n　けれど、口にしなかった。\n　船着き場に、大人の男物の草履が一足、揃えて置いてあった。\n　誰が、置いたのか。\n　ゲンの言葉に、彼が、置いたのだろうか。\n　ミオは、もう一度だけ、お願いした。"
+}

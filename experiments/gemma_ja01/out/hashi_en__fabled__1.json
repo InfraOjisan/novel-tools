@@ -1,0 +1,33 @@
+{
+ "model": "fabled",
+ "slug": "gemma-4-31b-it-fabled",
+ "returned_model": "gemma-4-31b-it-fabled",
+ "task": "hashi_en",
+ "run": 1,
+ "seconds": 179.1,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 254,
+  "completion_tokens": 688,
+  "total_tokens": 942,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 254,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "The sky was the color of a bruised plum, the light barely lifting from the horizon to reveal the churning grey of the river. Mio tightened her grip on the strap of her medicine chest, the wood digging into her shoulder. Across the rushing water, the village on the far bank looked like a smudge of charcoal against the mist. It had been three days since the Great Bridge had surrendered to the flood, leaving nothing but jagged stone teeth protruding from the current.\n\nGen sat on a weathered stump by the riverbank, his chin tucked into the collar of a threadbare coat. He was whittling a piece of driftwood, the shavings falling like pale scales onto the mud.\n\n\"Please, Master Gen,\" Mio said, her voice steady despite the chill. \"The fever in the upper village is spreading. If I don't deliver these herbs by midday, some will not see tomorrow.\"\n\nGen didn’t look up. The knife continued its rhythmic shave. \"River's too high.\"\n\n\"I saw you ferry the grain shipment yesterday,\" she replied, stepping closer. \"The current has slowed since then. I can see the eddies forming by the bend.\"\n\n\"Different boat. Different load.\"\n\n\"I am light, and I am desperate. I will pay double your usual fare.\"\n\nThe old man finally paused, his gaze shifting. He didn't look at Mio, but rather past her, toward the churning white foam where the bridge had once stood. His eyes were clouded, distant, as if he were listening to something beneath the roar of the water. He spat into the mud and returned to his carving.\n\n\"No.\"\n\nMio clenched her jaw. She took a step forward, her sandals sinking into the damp earth. There, resting on the edge of the wooden landing—separate from the chaos of the flood debris—sat a pair of straw sandals. They were men’s sandals, large and sturdy, placed neatly side by side, perfectly aligned as if waiting for someone to step back into them. They were dry, untouched by the spray, a stark, silent order amidst the wreckage.\n\nMio looked from the sandals to the old man's trembling hand. The knife slipped, grazing his thumb. A small bead of red appeared, but Gen didn't flinch. He simply stared at the water, his jaw locked, his shoulders hunched as if bracing against a wind that wasn't blowing.\n\nThe silence between them stretched, filled only by the oppressive thunder of the river. Mio opened her mouth to press him again, to plead or perhaps to demand, but the words died in her throat. She looked back at the neatly placed sandals and then at the hollows beneath Gen's eyes. A sudden, cold clarity settled in her chest, a realization that had nothing to do with the medicine or the river.\n\n\"I cannot go back without the cure,\" she whispered, her voice softer now, though she did not move away. \"And I cannot leave you here alone with this silence.\"\n\nGen stopped whittling. He looked at the sandals, then at the girl. His face remained a mask of weathered stone, but he slowly stood up, the driftwood falling from his lap into the dirt. He walked toward the moored skiff, his movements heavy, as if he were dragging the riverbed along with him."
+}

@@ -1,0 +1,33 @@
+{
+ "model": "styletune",
+ "slug": "Gemma-4-31B-StyleTune",
+ "returned_model": "Gemma-4-31B-StyleTune",
+ "task": "furudogu",
+ "run": 2,
+ "seconds": 162.0,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 139,
+  "total_tokens": 194,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "激しい雨が石畳を叩く夜だった。路地裏にひっそりと佇む古道具屋の店内に、濡れた傘を畳む音と共に、一人の客が滑り込んできた。カランと乾いた鐘の音が鳴り、埃っぽく沈殿した空気がわずかに揺れる。店主が顔を上げると、そこには外套に深い雨を纏った人物が立っていた。ショーケースに並ぶ古時計たちが、一斉に秒針を刻み始める。閉店まであと数分、静寂を破る訪問者の瞳には、何か切実な目的が宿っていた。"
+}

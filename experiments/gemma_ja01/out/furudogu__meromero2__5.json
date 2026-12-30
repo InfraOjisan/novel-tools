@@ -1,0 +1,33 @@
+{
+ "model": "meromero2",
+ "slug": "Gemma-4-31B-MeroMero-v2",
+ "returned_model": "Gemma-4-31B-MeroMero-v2",
+ "task": "furudogu",
+ "run": 5,
+ "seconds": 39.7,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 129,
+  "total_tokens": 184,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "店先に吊るした錆びた看板が、夜雨に打たれて小さくきしんでいた。閉店を知らせる看板を立てかけようとしたその時、古道具屋の引き戸がガラリと音を立てて開いた。冷たい夜風と共に、ずぶ濡れの客が一人、店内に足を踏み入れる。店主が顔を上げると、そこには深々と被った帽子の庇から雨粒を滴らせ、顔を半分隠した女が立っていた。彼女は言わずとも、店内の古びた棚の奥に目を凝らしていた。"
+}

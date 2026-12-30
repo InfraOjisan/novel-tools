@@ -1,0 +1,33 @@
+{
+ "model": "garnet2",
+ "slug": "Gemma-4-31B-GarnetV2",
+ "returned_model": "Gemma-4-31B-GarnetV2",
+ "task": "furudogu",
+ "run": 2,
+ "seconds": 15.4,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 95,
+  "total_tokens": 150,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨の夜だった。閉店間際の古道具屋に、客が一人入ってきた。店主は眼鏡を拭き、顔を上げた。\n\n「いらっしゃい」\n\n客は傘をたたみ、入り口に置いた。コートの肩が濡れている。店主は、客が何を買いに来たのかを考える。自分に売るべき物があるかどうか。客は棚の品物を、指先でなぞっていた。"
+}

@@ -1,0 +1,33 @@
+{
+ "model": "k1v5",
+ "slug": "Gemma-4-31B-K1-v5",
+ "returned_model": "Gemma-4-31B-K1-v5",
+ "task": "furudogu",
+ "run": 5,
+ "seconds": 38.4,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 135,
+  "total_tokens": 190,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "しとしとと降りしきる雨が、店先の濡れた石畳を黒く染めていた。古道具屋「宵待屋」の店主は、棚の隅に積まれた古い時計を繕いながら、静かな店内を独り占めしていた。閉店間際の店内には、懐中時計の時を刻む音と雨のしずくがトタン屋根を叩く音だけが満ちている。そのとき、店のドアの錆びた鈴が、涼やかな音を鳴らした。濡れた傘をたたむ男の靴音が、静寂を静かに破った。"
+}

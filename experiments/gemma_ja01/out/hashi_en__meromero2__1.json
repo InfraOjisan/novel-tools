@@ -1,0 +1,33 @@
+{
+ "model": "meromero2",
+ "slug": "Gemma-4-31B-MeroMero-v2",
+ "returned_model": "Gemma-4-31B-MeroMero-v2",
+ "task": "hashi_en",
+ "run": 1,
+ "seconds": 176.4,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 254,
+  "completion_tokens": 659,
+  "total_tokens": 913,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 254,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "The river was a swollen, muddy beast that roared through the dawn mist. Three days had passed since the great stone bridge had buckled and swept away into the current, leaving the village cut off from the town. Mio stepped onto the wooden planks of the landing, her breath blooming in the cold air. Her medicinal chest felt heavy against her hip, the straps digging into her shoulder.\n\nOld Gen stood by the small skiff, his weathered hands gripping the gunwale. He did not look at her. His gaze was fixed on the churning water, his jaw set tight.\n\n\"Please, Master Gen,\" Mio said, bowing low. \"I have the fever-reducing herbs the village elder requested. They need them before noon.\"\n\nGen spat into the river. \"Not going. Water's too high.\"\n\n\"The current has slowed since yesterday,\" Mio replied, keeping her voice steady and polite. \"I saw you testing the oars at first light. If you cross now, you can beat the midday surge.\"\n\n\"Say I do,\" Gen grunted, finally turning to her. His eyes were bloodshot, ringed with dark shadows. \"You get swept away, you're my head on the platter. Go home.\"\n\n\"I will pay double the usual fare,\" she said. \"Triple. Just get me to the other side.\"\n\n\"Money don't stop a boat from capsizing.\" He turned his back to her and began tying a thick hemp rope around a mooring post, pulling the knot with a violent, shaking jerk of his arms. \n\nMio stepped closer, the wet wood creaking under her sandals. As she moved, her eye caught something on the edge of the pier. Just beside the rope coil, a pair of men's straw sandals—zori—had been placed side by side. They were sized for an adult man, neatly aligned, pointed toward the rushing river. They were brand new, the straw still pale and unweathered, yet a single, dark stain of river silt marked the heel of the left one.\n\nMio stopped. She looked at the sandals, then up at Gen's rigid back. The old man’s shoulders were hunched, his breathing heavy and ragged. He wasn't looking at the river anymore; he was staring at the empty space where the bridge used to be, his fingers trembling as they gripped the rough bark of the mooring post.\n\nThe silence stretched between them, filled only by the deafening roar of the flood. Mio opened her mouth to speak, a question forming on the tip of her tongue, but she caught herself. She looked at the sandals again. They were placed with a precision that suggested a ritual, a quiet vigil kept for three mornings straight.\n\n\"I cannot go back,\" Mio said softly. She did not mention the sandals. She did not ask who they belonged to. \"People are suffering. Please.\"\n\nGen let out a sharp, jagged exhale. He looked down at the zori, then kicked a spray of gravel toward the water. He grabbed the long pushing pole and shoved it violently into the mud of the riverbank.\n\n\"Get in,\" he snapped. \"And shut up.\""
+}

@@ -1,0 +1,33 @@
+{
+ "model": "novelist",
+ "slug": "gemma-4-31b-it-novelist",
+ "returned_model": "gemma-4-31b-it-novelist",
+ "task": "furudogu",
+ "run": 4,
+ "seconds": 23.6,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 130,
+  "total_tokens": 185,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨が夜の街を塗りつぶし、激しく店先に打ちつけていた。閉店間際の古道具屋の店内は、埃っぽい静寂に満ち、古時計の刻む音だけが不規則に響いている。その静寂を破るように、錆びたドアベルが小さく鳴った。濡れたコートを纏った客が一人、傘から滴る雫を床に散らして入ってくる。店主が顔を上げる間もなく、客は棚に並ぶ時代遅れの硝子細工を、ひどく懐かしそうに眺めていた。"
+}

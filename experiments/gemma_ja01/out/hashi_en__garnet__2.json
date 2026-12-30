@@ -1,0 +1,33 @@
+{
+ "model": "garnet",
+ "slug": "gemma-4-31b-it-garnet",
+ "returned_model": "gemma-4-31b-it-garnet",
+ "task": "hashi_en",
+ "run": 2,
+ "seconds": 53.1,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 254,
+  "completion_tokens": 581,
+  "total_tokens": 835,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 254,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "The mist had not yet lifted from the river when she came down the steep path to the ferry landing. The water ran high and muddy. The bridge had been gone for three days. Still the river raged, a broad, torn-cCke-earth's edge torn raw and red with flood. The ferryman's hut was hunched in the grey light. No figure moved near it. Just beyond the swept-out garden, a big, dark shape towered and loomed in the mist, and the sound of the river's running grew and swelled, a dull roar, a clodging, bellowing out of the gorge.\n\nShe saw the ferryboat then, a black, flat-nosed shape, tied fast, wallowing a little at its upstream and downstream moorings. The landing-stage had got its planking stripped off by floating debris and was just a frame of stakes and crossbeams. On a box of coiled rope, the two straw sandals, a man's size, were set down neatly, side by side.\n\nThe door of the hut creaked open. The old man peered out, squinting at her and at the river. He shut the door.\n\n\"Master Ferryman! O Master Gen!\"\n\n\"I don't boat in this.\"\n\nHe had come out behind the hut, weighing the rope coil in his hand. His gaze was fixed on the river.\n\n\"It's the fever, Master Gen. I must get across the river with the fever-bark.\"\n\n\"Folly,\" he said, and looked at her. His stare was sly, sidelong.\n\n\"If you'd boat me I'll pay you foure-and-twenty coppers, Master Gen. Twice your usual fare, sir,\" she said, and Presently, seeing his gaze askance at her, she went on, \"I must get to the other village. It's the fever.\"\n\n\"Stark raving,\" the old man said. He set the rope coil down, and put his hands in his sleeves, and stood there. His eyes went back to the river, and he began to rock his head, slowly, from side to side. She looked from his face to his eyes, and then she saw the other gaze, fixed and unseeing, on the water's brown running.\n\nShe thought she understood. But what she thought she understood, she could not say.\n\n\"The water's too high,\" the old man said. \"Debris'd be all choked and snarled up in the sweeps.\"\n\n\"It looks clear as you can manage it, Master Gen,\" the girl said, and Presently, seeing he stood there, she went on, \"Sir. Master Gen.\"\n\nHe still stood there, slight, sunk between his shoulders."
+}

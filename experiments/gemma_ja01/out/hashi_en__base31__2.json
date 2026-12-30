@@ -1,0 +1,36 @@
+{
+ "model": "base31",
+ "slug": "google/gemma-4-31b-it",
+ "returned_model": "google/gemma-4-31b-it",
+ "task": "hashi_en",
+ "run": 2,
+ "seconds": 10.3,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 254,
+  "completion_tokens": 704,
+  "cost": 0,
+  "currency": "USD",
+  "total_tokens": 958,
+  "cache_read_input_tokens": 128,
+  "cache_creation_input_tokens": 0,
+  "prompt_tokens_details": {
+   "cached_tokens": 128,
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "video_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "image_tokens": 0
+  },
+  "reasoning_tokens": 0,
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "input_tokens": 126
+ },
+ "text": "The sky was the color of a bruised plum, fading into a pale, sickly grey at the horizon. A biting wind swept across the river, carrying the scent of wet earth and rotted timber. Mio tightened her grip on the straps of her medicine chest, the wood digging into her shoulders, and stared at the churning brown water.\n\nThree days ago, the current had reclaimed the bridge, tearing the heavy beams from the stone pillars as if they were mere toothpicks. Now, the river was a swollen beast, roaring with a hunger that didn’t seem to abate.\n\nGen sat on a weathered stump by the water's edge, his frame hunched like a gnarled root. He was slowly wrapping a piece of twine around a wooden peg, his movements mechanical and slow. He didn't look up as Mio approached.\n\n\"Please, Gen-san,\" Mio said, her voice steady despite the chill. \"The village on the other side is desperate. The fever is spreading, and I have the tinctures they need. I cannot wait for the military to build a temporary crossing.\"\n\nGen didn't stop his work. \"Too dangerous,\" he grunted. \"River's too high.\"\n\n\"I know the risks,\" she replied, stepping closer. \"But people are dying. If I can just get across, I can save a dozen lives. I will pay you double your usual fare. Triple, if you wish.\"\n\nThe old man finally looked at her. His eyes were clouded, sunken deep into a face mapped with deep creases. He didn't look at her face; instead, his gaze drifted toward the riverbank, where the mud had been swept clean by the flood.\n\nMio followed his gaze. There, resting on a flat, dry stone just above the waterline, sat a pair of straw sandals. They were men's sandals, sized for an adult, placed side by side with meticulous care. They were clean, untouched by the mud, as if waiting for a pair of feet to step back into them at any moment.\n\nGen’s hand tightened on the twine, the knuckles turning white. He looked back at the roaring water, his jaw set in a hard, rigid line.\n\n\"No,\" he said. The word was short, a shutter slamming shut.\n\nMio opened her mouth to argue, to plead again, but the words died in her throat. She looked from the silent sandals to the old man’s trembling chin. A sudden, heavy stillness settled between them, louder than the crashing river. She realized then that the danger he feared wasn't the current or the depth of the water.\n\nShe didn't speak. She couldn't. To acknowledge the sandals would be to disturb a ghost.\n\n\"I will wait here,\" Mio said softly, her voice barely audible over the wind. \"I will wait until the tide drops, or until you decide the water is kind enough. But I am not leaving this bank.\"\n\nGen stopped wrapping the twine. He stared at her for a long time, his expression unreadable, though a flicker of something—perhaps a distant memory of stubbornness—passed through his eyes. He let out a long, ragged sigh that sounded like a collapse.\n\nSlowly, with a stiffness that made him seem older than the hills, Gen stood up and reached for the mooring rope of the small, flat-bottomed boat."
+}

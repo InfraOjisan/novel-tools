@@ -1,0 +1,33 @@
+{
+ "model": "garnet",
+ "slug": "gemma-4-31b-it-garnet",
+ "returned_model": "gemma-4-31b-it-garnet",
+ "task": "furudogu",
+ "run": 2,
+ "seconds": 42.0,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 99,
+  "total_tokens": 154,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨の夜だった。閉店間際の古道具屋に、客が一人入ってきた。傘を畳む手つきに、どこか品のある、しかし疲れた気配がある。店主は、埃っぽい店内に濡れた外気の混じるのを、快いと感じた。\n\n「いらっしゃい」\n\n努めてぶっきらぼうに言う。古道具屋に客が来るのは、いつもうちの首を絞めることだからだ。"
+}

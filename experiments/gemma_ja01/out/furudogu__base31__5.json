@@ -1,0 +1,36 @@
+{
+ "model": "base31",
+ "slug": "google/gemma-4-31b-it",
+ "returned_model": "google/gemma-4-31b-it",
+ "task": "furudogu",
+ "run": 5,
+ "seconds": 3.3,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 134,
+  "cost": 0,
+  "currency": "USD",
+  "total_tokens": 189,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 0,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "video_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "image_tokens": 0
+  },
+  "reasoning_tokens": 0,
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "input_tokens": 55
+ },
+ "text": "店先に吊るされた古びた提灯が、激しい雨に揺れていた。閉店間際の古道具屋に、不意にドアベルの乾いた音が鳴り響く。濡れた外套を纏った一人の客が、夜の闇を引き摺るように店内に足を踏み入れた。湿った風が、埃と古い紙の匂いが混じり合う静寂を乱す。店主が眼鏡の縁を押し上げると、客は何も言わず、ただ店内の薄暗い棚に並ぶガラクタたちを、射抜くような視線で眺めていた。"
+}

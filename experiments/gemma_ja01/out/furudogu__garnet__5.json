@@ -1,0 +1,33 @@
+{
+ "model": "garnet",
+ "slug": "gemma-4-31b-it-garnet",
+ "returned_model": "gemma-4-31b-it-garnet",
+ "task": "furudogu",
+ "run": 5,
+ "seconds": 46.5,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 102,
+  "total_tokens": 157,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨に濡れた夜の帳が、街灯の灯りを滲ませている。閉店間際の古道具屋の引き戸が開き、店内に昼将棋の駒が散らばったような、乾いた音が響いた。入ってきた客は、黒い傘を丁寧に折ると、棚に並ぶガラクタの中にある一点をじっと見つめた。主人は、その視線の先に何があるのかを考えながら、静かに眼鏡を拭いた。"
+}

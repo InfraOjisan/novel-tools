@@ -1,0 +1,33 @@
+{
+ "model": "musica26",
+ "slug": "gemma-4-26b-a4b-it-musica",
+ "returned_model": "gemma-4-26b-a4b-it-musica",
+ "task": "furudogu",
+ "run": 1,
+ "seconds": 3.7,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 134,
+  "total_tokens": 189,
+  "reasoning_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨粒が激しくガラスを叩き、店内の鈍色の照明を揺らしている。閉店の鐘を鳴らす直前、引き戸が重い音を立てて開いた。湿った外套を纏った男が、一瞬、佇みを見せる。棚に積み上げられた古書の匂いと、乾いた埃の香りが入り混じる静寂の中、男の濡れた靴音が微かに響いた。それまで時間が止まったかのようだった古道具屋に、確かな闖入者の存在が混じり合う。店主は、止めていた手を、ゆっくりと動かし始めた。"
+}

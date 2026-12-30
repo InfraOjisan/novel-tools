@@ -1,0 +1,33 @@
+{
+ "model": "musica26",
+ "slug": "gemma-4-26b-a4b-it-musica",
+ "returned_model": "gemma-4-26b-a4b-it-musica",
+ "task": "furudogu",
+ "run": 3,
+ "seconds": 5.3,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 144,
+  "total_tokens": 199,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨音を叩きつけるような激しい夜だった。閉店間際の古道具屋に、不意に重い扉が開く音が響く。湿った空気を纏って現れた客は、雨滴に濡れた外套の裾を払い、店内の暗がりに沈む古道具たちを、慈しむような、あるいは怯えるような眼差しで見渡した。店主が言葉を交わす間もなく、その客の視線は、棚の片隅で静かに時を止めた古い懐中時計へと吸い寄せられていく。濡れた靴が軋む音だけが、静まり返った店内に空虚に響いた。"
+}

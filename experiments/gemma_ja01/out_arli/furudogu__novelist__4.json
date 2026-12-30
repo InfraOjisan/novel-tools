@@ -1,0 +1,33 @@
+{
+ "model": "novelist",
+ "slug": "Gemma-4-31B-Novelist",
+ "returned_model": "Gemma-4-31B-Novelist",
+ "task": "furudogu",
+ "run": 4,
+ "seconds": 18.3,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 131,
+  "total_tokens": 186,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "激しい雨が舗道を叩き、街灯の光を鈍く乱反射させていた。閉店間際の古道具屋に、濡れた足音と共に客が一人入ってくる。ドアベルが乾いた音を鳴らし、店内に溜まっていた埃っぽく静謐な空気がわずかに揺れた。男は肩から滴る雨水を気に留める様子もなく、棚に並ぶ時代遅れの時計や古書を、獲物を探す獣のような鋭い眼差しでゆっくりと眺め始めた。店主は眼鏡の縁を押し上げ、静かに客を迎え入れた。"
+}

@@ -1,0 +1,33 @@
+{
+ "model": "k1v5",
+ "slug": "Gemma-4-31B-K1-v5",
+ "returned_model": "Gemma-4-31B-K1-v5",
+ "task": "furudogu",
+ "run": 3,
+ "seconds": 113.2,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 122,
+  "total_tokens": 177,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨の音が店内の古い時計の刻みと重なり、外の喧騒を遠ざけていた。閉店まであと数分、店主が鍵に手を伸ばそうとしたとき、錆びついたドアベルが鳴った。滑り込んできた客は、濡れたコートを脱ぐこともなく店内を見渡す。陳列された骨董品のなか、その人物の視線は一番奥に置かれた錆びたオルゴールに注がれた。店主はわずかに眉を寄せ、戸棚から古びた台帳を取り出す。"
+}

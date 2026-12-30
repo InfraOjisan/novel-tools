@@ -1,0 +1,33 @@
+{
+ "model": "meromero2",
+ "slug": "Gemma-4-31B-MeroMero-v2",
+ "returned_model": "Gemma-4-31B-MeroMero-v2",
+ "task": "furudogu",
+ "run": 3,
+ "seconds": 45.7,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 135,
+  "total_tokens": 190,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨の夜、開店から時間が経った古道具屋に、客が一人入ってきた。カラン、という古いドアベルの音が鳴り響き、店の空気がわずかに揺れる。男はひどく濡れていた。黒い傘から滴る雨粒が、店内の薄暗い空間に冷たい匂いを運んでくる。彼は静かに傘を閉じ、棚に並ぶ埃をかぶった骨董品たちを、何かを捜しているような眼差しで眺め始めた。店主が奥から顔を出すと、男は小さく会釈して、掠れた声で呟いた。"
+}

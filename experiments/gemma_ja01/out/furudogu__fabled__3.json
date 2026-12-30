@@ -1,0 +1,33 @@
+{
+ "model": "fabled",
+ "slug": "gemma-4-31b-it-fabled",
+ "returned_model": "gemma-4-31b-it-fabled",
+ "task": "furudogu",
+ "run": 3,
+ "seconds": 42.7,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 130,
+  "total_tokens": 185,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "激しい雨が街を塗り潰す夜のことだった。閉店時間を告げる看板が傾いた古道具屋の扉が、鈍い音を立てて開いた。店内に流れ込んだ冷気と共に、濡れた外套を纏った客が一人、静かに足を踏み入れる。埃っぽく、古びた時間の中で、客が纏う雨の匂いだけが鮮烈に際立っていた。店主が眼鏡を直して顔を上げると、客は何も語らず、ただ棚に並ぶ時代遅れの蓄音機を、深い静寂の中で見つめていた。"
+}

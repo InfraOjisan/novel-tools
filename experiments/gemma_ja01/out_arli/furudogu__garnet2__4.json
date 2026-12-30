@@ -1,0 +1,33 @@
+{
+ "model": "garnet2",
+ "slug": "Gemma-4-31B-GarnetV2",
+ "returned_model": "Gemma-4-31B-GarnetV2",
+ "task": "furudogu",
+ "run": 4,
+ "seconds": 41.7,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 99,
+  "total_tokens": 154,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨の夜だった。閉店間際の古道具屋の戸が開いて、客が入ってきた。ずぶ濡れの黒い外套を脱いで、ハンチング帽を、一番近くの長持の蓋に置いた。商品を眺めるふりをして店いっぱいに散らばる骨董品を通り過ぎ、カウンターの隅にまでやってきて、店主に向き直った。\n\n「いらっしゃいませ」\n\n店主が言った。"
+}

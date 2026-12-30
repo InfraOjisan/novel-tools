@@ -1,0 +1,33 @@
+{
+ "model": "musica26",
+ "slug": "gemma-4-26b-a4b-it-musica",
+ "returned_model": "gemma-4-26b-a4b-it-musica",
+ "task": "hashi_en",
+ "run": 1,
+ "seconds": 19.8,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 254,
+  "completion_tokens": 812,
+  "total_tokens": 1066,
+  "reasoning_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "input_tokens": 254,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "The mist clung to the river like a wet shroud, blurring the line where the gray water met the charcoal sky. Mio pulled her traveling cloak tighter against her shoulders, her boots crunching on the sodden gravel of the riverbank. It had been three days since the flood had claimed the bridge, and for three days, the crossing had remained a desperate gamble of wood and muscle.\n\nGen sat on the edge of his weathered skiff, his back to her. He was a silhouette carved from the dawn, his shoulders hunched beneath a worn straw mantle. He did not look up as she approached, nor did he reach for the oars that lay at his side.\n\n\"The current is heavy this morning, Mio,\" he said, his voice like stones grinding together. \"Not a day for crossing.\"\n\nMio stopped a few paces away, her leather satchel heavy against her hip. \"The fever in the village won't wait for the current to ease, Gen-san. The apothecary in the southern valley is expecting my shipment by noon. If I am delayed another day, there will be no one left to receive it.\"\n\n\"The river doesn't care about your medicines,\" he replied. He finally turned, his eyes narrow and clouded with age, fixed on a point just past her shoulder. \"Nor the valley. The river only knows how to take.\"\n\n\"I understand the risks,\" Mio said, her voice steady despite the tremor in her hands. She stepped closer, the damp ground yielding under her weight. \"But we have negotiated this crossing since I was a child. You know my waters. You know my weight. I am not a stranger to your boat.\"\n\nGen didn't answer. He began a slow, methodical ritual of checking the ropes, his movements devoid of the urgency she felt thrumming in her own blood. His calloused hands moved over the knots with a haunting familiarity, each motion practiced and silent. \n\nMio’s gaze drifted past him, scanning the shoreline where the debris of the flood had settled. Her eyes snagged on a small, tidy arrangement near the edge of the pier. A pair of men’s straw sandals, weathered and well-worn, sat neatly side by side on the flat stone. They were placed with a deliberate care that defied the chaos of the recent days, their wooden teeth still clean against the mud.\n\nShe looked back at Gen. He was watching the water now, his eyes tracking the swirling eddies as if searching for something the current had left behind. He didn't ask for help with the planks; he didn't signal for her to step aboard. He simply stared at the river with a hollow, unmoving intensity.\n\n\"The bridge is gone, Gen-san,\" Mio said softly, her tone losing its edge of commerce. \"We cannot wait for it to return. We must navigate as the water allows.\"\n\nGen let out a short, jagged breath that might have been a laugh or a cough. He looked at the sandals, then at the dark, churning mouth of the river. The silence between them stretched, filled only by the rhythmic slap of the water against the hull. For a moment, Mio saw a ripple of something pass over his face—not anger, but a sudden, paralyzing stillness that made him look as old as the stones themselves.\n\nShe opened her mouth to speak, to offer a reason, a plea, or perhaps a silent understanding, but the words caught in her throat. She glanced again at the empty sandals, then at the man who remained motionless against the rising light.\n\n\"The medicines are in the bag,\" she said, her voice barely louder than the river's murmur. \"They are meant for people who are still breathing.\"\n\nGen reached out. His hand hovered over the center pole of the boat, his fingers trembling almost imperceptibly. He did not lift it, but the gesture hung in the cold air between them."
+}

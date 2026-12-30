@@ -1,0 +1,33 @@
+{
+ "model": "musica26",
+ "slug": "gemma-4-26b-a4b-it-musica",
+ "returned_model": "gemma-4-26b-a4b-it-musica",
+ "task": "hashi_en",
+ "run": 2,
+ "seconds": 17.8,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 254,
+  "completion_tokens": 772,
+  "total_tokens": 1026,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 254,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "The river was a bruised purple in the pre-dawn light, the current swollen and churning where the old bridge had once stood. Three days of relentless rain had washed away the stone piers, leaving only jagged remnants that broke the flow like broken teeth.\n\nMio stood on the muddy bank, the weight of her medicine pack pressing against her shoulders. The scent of damp herbs and dried ginger clung to her shawl. Across the water, the silhouette of the ferryman’s hut huddled against the mist.\n\nGen did not rise at first. He sat on a low stool by the edge of his weathered skiff, his back to her, methodically sharpening a small knife against a whetstone. The rhythmic *scrape-shirr, scrape-shirr* was the only sound against the roar of the river.\n\n“The supplies in the village are running low,” Mio said, her voice steady despite the chill seeping through her sandals. “The children are coughing, and the fever takes them by nightfall. If I could reach the western side, I could fetch the bark the apothecary needs.”\n\nThe sharpening stopped. Gen did not turn around.\n\n“River’s too high,” he said. His voice was gravelly, stripped of any warmth. “Stay on this side.”\n\n“I can’t,” she replied, taking a step closer to the water’s edge. “The riverbank is stable enough for the boat to launch. We only need to cross once.”\n\n“No.”\n\nHe stood up then, his movements heavy and stiff. When he turned, the lantern hanging from the eaves cast long, flickering shadows across his face, carving deep furrows into his skin. He was a man built of cord and bone, toughened by decades of this river, but today his eyes were fixed on something beyond the water—or perhaps something trapped within it.\n\nMio’s gaze drifted to the small hut behind him. On the wooden porch, tucked neatly against the wall, sat a pair of men’s straw sandals. They were weathered but arranged in a perfect, respectful pair, as if waiting for someone who had merely stepped away for a moment. \n\n“The ferry schedule hasn’t been suspended by the village elder,” Mio said, her tone polite but unwavering. “It is a service you provide to keep this district whole. My coin is ready.”\n\n“Keep your coin,” Gen said, turning his gaze back to the river. He began to inspect the ropes, his hands fumbling slightly with the knots. “The river takes what it wants. It doesn't care about your bark or your coin.”\n\nHe paused, his fingers lingering on a frayed length of hemp. The silence between them stretched, filled by the churning water. For a moment, a flash of something crossed Gen’s face—not anger, but a hollow, terrifying stillness—before he clamped his jaw shut and moved on to the next rope.\n\nMio looked from the empty seat in the skiff to the silent hut, and then back to the sandals on the porch. She did not ask. She did not mention the way the ferryman stared at the rapids, or how he never looked at the water where the bridge had collapsed.\n\n“The ferry is the only way,” Mio said, her voice dropping an octave. “If you don’t cross, we both wait for a tomorrow that won't come.”\n\nGen reached for a long pole, gripping it so tightly his knuckles turned white. He stood at the edge of the skiff, the wood creaking under his boots. The mist began to lift, revealing the chaotic, swollen channel that separated them. He looked at the empty sandals on the porch one last time, then lowered his head."
+}
