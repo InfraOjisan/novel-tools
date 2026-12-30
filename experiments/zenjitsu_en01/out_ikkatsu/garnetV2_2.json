@@ -1,0 +1,33 @@
+{
+ "model": "Gemma-4-31B-GarnetV2",
+ "settings": {
+  "temperature": 1.0,
+  "min_p": 0.05
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 1117,
+  "completion_tokens": 916,
+  "total_tokens": 2033,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 1117,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "sec": 152,
+ "text": "The village of Hausen lies somewhat above the falls of the river. Its inn is built out over the water, with the front door facing upriver and a back door opening onto a jetty. He took on a day's work as guard for the passage-boat that left next morning. The girl at the desk rang a brass bell for supper as he sat reading by the fire. In the corner, a hooded traveller's shoulder jumped at the sound.\n\nSupper was bowls of beans and turnips with a slice of boiled roast. The girl at the desk asked the traveller for his name for the register. He ate the beans and turnips and moved the meat to the edge of his plate. \"What should I write,\" he said, \"so that no one is troubled?\"\n\nHe had seen the stiff-brimmed brown wool hoods before, in his tavern in the city. He knew the question. He knew the answer: the traveller would make up his mind about the name later, after talking with the girl or overhearing other talk at supper. But this traveller would not be asking long. Those long ears under the peaked hood would have heard the scrape and twing of his bad knee as he went up the steep stairs to his room. Yet he was not Lulu.\n\nHe thought about what long ears could hear and what they could learn from hearing. He told the girl at the desk, loud enough to be heard across the common room, that he was going to look at the sluice gate. In winter the sluice roars like an avalanche. It is the one place where long ears are of no use.\n\nOne set of footsteps followed him out. Two, he counted; one.\n\nLater he sat in the inn by the fire whetting a blade. The next morning, the corner seat was empty. The girl at the desk set out one bowl too many for breakfast, then put it away. He knew that a person who does not return is also a kind of message.\n\nThe passage-boat of Hausen is a sturdy, broad-beamed craft with a cabin built amidships. They went downriver. He was off the boat in the hills above Hausen after first light and back in the inn before dark. The boatmen talked of their families and their dwindling woodpiles. The river was very low, and they stuck twice, having to get out and find the channel. They did not ask him about his business in the hills. Passengers came aboard at Hausen and got off at Nebel. None of them wore hoods. On the second night he saw the lamps of Nebel climbing the slope out of the river valley, but he did not get off. A guard does not leave his boat halfway through the job. They went on to Zolm, where a chain across the river stops every boat for the salt toll. The toll was paid, and he took a hire-boat back upriver to Nebel.\n\nHe got in at evening of the third day of the twelfth month. There is no bell in Nebel; the river, falling through the gorge above the town, makes a constant mutter, and at this time of year the fountains and cataracts freeze, booming like distant drums. The landing-place is a set of wide, mossy stone steps. A small boat put in at the foot of the steps and a traveller climbed them, putting his feet on the dry treads so as not to slip. He wore a stiff-brimmed brown wool hood. He stopped on the landing beside the man with the bad knee, and both of them looked out at the river.\n\n\"Are you travelling?\"\n\n\"If you knew whether it was travel, what would you do?\"\n\n\"If it isn't, I thought you might be looking for something. So am I, hereabouts.\"\n\n\"At an inn upriver, I hear, there was one bowl too many. Whose bowl do you think it was?\"\n\nHe did not answer. The traveller lowered the front of his hood a little, as if to hide a smile, and went up the slope ahead of him. He waited until he could no longer hear the muffled footsteps on the packed snow, then he went up the same slope to the riverside tavern. A server with false white rabbit ears pinned to her hair noticed a red thistle-burr caught in his left bootlace, and said, \"Welcome. Up from the hills to hunt, are you, Mister Red Berry?\""
+}

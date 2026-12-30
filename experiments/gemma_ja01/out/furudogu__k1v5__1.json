@@ -1,0 +1,33 @@
+{
+ "model": "k1v5",
+ "slug": "Gemma-4-31B-K1-v5",
+ "returned_model": "Gemma-4-31B-K1-v5",
+ "task": "furudogu",
+ "run": 1,
+ "seconds": 15.6,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 87,
+  "total_tokens": 142,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "土砂降りの夜、色褪せた暖簾をくぐり客が入店した。閉店間際の古道具屋を、客が運んできた雨が濡らし始めた。店主が眼鏡をかけ直し、「いいえございます」と静かに声をかけた。雨が激しく屋根を叩く。客が静かに時計を差し出すと、店主の手がわずかに震えた。"
+}

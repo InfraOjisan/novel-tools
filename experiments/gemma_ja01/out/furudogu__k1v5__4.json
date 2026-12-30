@@ -1,0 +1,33 @@
+{
+ "model": "k1v5",
+ "slug": "Gemma-4-31B-K1-v5",
+ "returned_model": "Gemma-4-31B-K1-v5",
+ "task": "furudogu",
+ "run": 4,
+ "seconds": 29.9,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 131,
+  "total_tokens": 186,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨に濡れた店先を蹴立てて、男が滑り込んできた。使い古された自動ドアが重い音を立て、閉店まであと五分の気だるい静寂を破る。古道具屋の主は使い古された眼鏡を上げたまま、訪れた客を一瞥し、再び店主の手元に戻った。男の肩から滴る雨が、使い込まれたショーケースの天板に小さな波紋を広げる。外の冷たい雨音とは裏腹に、店内に流れる使い古されたジャズが、静かに夜を染めていた。"
+}

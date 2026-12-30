@@ -1,0 +1,32 @@
+{
+ "model": "qwen/qwen3.8-27b-antislop",
+ "settings": {
+  "temperature": 0.9
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 1133,
+  "completion_tokens": 946,
+  "total_tokens": 2079,
+  "reasoning_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "input_tokens": 1133,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "sec": 34,
+ "text": "The water at Hausen smelled of mud and old rope, and the light was failing fast enough to make the inn look like a shadow thrown against the darkening sky. I had signed on as a guard for the boat that would leave at first light, a job that suited a man with a bad right knee better than the long walks of the guild commission. The place was built out over the current on piles that groaned with every shift of the tide, and the floor under my feet gave way to the motion of the stream below. I counted the exits as I took my seat at the long table: one front door leading to the road, and another down to the jetty where the water lapped against the stones. The girl at the desk rang a small brass bell to signal supper, and the sound of it set the shoulders of the hooded traveller in the corner into a sudden, sharp jump. He wore the stiff brimmed brown wool that marked the rabbit-folk, and his ears seemed to turn toward the noise with an attention that went beyond the ordinary human capacity for hearing.\n\nI watched him eat the beans and turnips that had been set before him, noting how he moved the meat to the edge of the plate with a careful, deliberate motion. When the girl came round to ask for a name to put in the register, he paused for a moment, then asked what he should write so that no one would be troubled by the answer. I recognized the manner and the style of the hood, even though the traveller was not the girl named Lulu, and I understood that the red stone had not yet come to light. The sound of my own footfalls on the creaking floor had likely reached those acute ears, and I knew that the knowledge of one such traveller would be passed on to the next, regardless of the differences in their height or the manner of their questions.\n\nI made myself heard by the desk, announcing that I was going to look at the sluice gate, which in the winter was loud enough to drown out the finest hearing. I went out into the cold air, where the noise of the water rushing through the opening provided a cover for the movements of a single set of footsteps that followed me. I counted them twice, and then the sound was gone, leaving me alone with the work of maintaining the gate. The traveller was not seen again, and in the morning the girl at the desk found that the corner seat had been left empty. She set out one bowl too many for the meal, only to put it away again when no one came to take it, and I understood that the absence of a person could serve as a kind of message in itself. I took the boat down the river, passing the lamps of Nebel that climbed the slope on the second night, but I did not leave the vessel, for a guard must remain at his post until the end of the commission.\n\nThe boat finally reached Zolm, where a chain across the river stopped every vessel to collect the salt toll, and I was paid for my services before taking another craft back up the stream. The third day of the twelfth month found me at the landing at Nebel, where the mossy stone steps led up to a town that had no bell to mark the passing of the hours. A small boat put in to the quay, and a traveller climbed the steps without slipping, the stiff brimmed hood catching the last of the fading light. The person stopped beside me, and we both looked out at the river, which was running on with the same indifference to the affairs of men that it had always shown.\n\nAre you travelling, I asked, and the traveller replied with a question of his own, asking what I would do if I knew whether it was travel or not. I told him that if it was not, I thought he might be looking for something, as I was myself in that neighbourhood, and he went on to say that he had heard at an inn upriver of one bowl that had been set out for no one. He asked whose bowl I thought it had been, and I did not answer, while he lowered the brim of his hood and went up the slope ahead of me. I waited until I could no longer hear the sound of his steps, and then I climbed the same path to a tavern by the river, where a server with false white rabbit ears noticed the red thistle-burr that had caught in my left bootlace. She said that I had come up from the hills to hunt, and I was glad to have the company of one who knew the name of the red berry."
+}
