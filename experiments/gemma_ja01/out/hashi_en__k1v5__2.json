@@ -1,0 +1,33 @@
+{
+ "model": "k1v5",
+ "slug": "Gemma-4-31B-K1-v5",
+ "returned_model": "Gemma-4-31B-K1-v5",
+ "task": "hashi_en",
+ "run": 2,
+ "seconds": 130.5,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 254,
+  "completion_tokens": 757,
+  "total_tokens": 1011,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 254,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "The river had eaten the bridge whole. Its wooden skeleton was gone, and in its place was a wide, grey current that ran deep and fast. At the water's edge stood Gen, the ferryman. His face looked as though it had been carved out of the same granite as the riverbank, old and weathered by a thousand rains.\n\nMio tightened the strap of her medicine bag. Its canvas weight pulled against her shoulder. She watched the ferry, moored to a post driven into the mud. It was a sturdy thing, low-slung and narrow, capable of crossing this expanse.\n\n\"You're not taking me across,\" she said. Her voice carried over the sound of the water.\n\nGen didn't look up from the rope he was coiling. \"Water's still high.\"\n\n\"It's lower than it was yesterday.\"\n\n\"Still too fast.\"\n\nShe stepped closer, her grass sandals crunching on the gravel. Beside her, resting on a clean wooden platform, was a single pair of men's *zori*. The straw was woven tight, the thonged soles perfectly aligned, toes facing the river. They looked new, as if polished. They had not been stepped in since the rain stopped.\n\n\"I have herbs from the southern valley,\" she said. \"They'll lose their potency in two days. The village on the far side—they're waiting.\"\n\nGen stopped his hands and looked at her. His eyes were the color of wet slate. \"Someone else can wait.\"\n\n\"Not for fever-bark,\" she said. \"The children-get the kind that burns.\" She pointed across the rushing water. \"They've got no one to brew a proper decoction. They're making tea from pine needles.\"\n\nGen spat into the current and returned to his rope. \"River's not in the mood.\"\n\n\"You're avoiding it,\" she said.\n\nHe finally looked at her, his brow a hard ridge. \"What?\"\n\n\"You're avoiding the crossing because the bridge went. And something went with it.\" She stopped, watching the way his fingers tightened on the coarse twine. The word she wanted to say—*son*—stayed behind her teeth. She had heard the rumors in the village, a story passed in hushed tones that the old man had been in the small boat when the timbers gave way. They said he'd pulled his hands into the water and found nothing but the river's cold weight.\n\nGen's jaw worked once, a slow muscle moving under the skin. He looked past her, not at the far bank, but at the middle of the current, where a single grey rock stood in the torrent, like a head barely visible above the surface. The water broke around it in a white froth.\n\n\"I'm asking you to do your job, Gen,\" she said, her voice flat.\n\n\"I'm saying the river isn't through with me.\" He stood up and pointed to the men's sandals. \"See those? Nobody's coming back for them.\"\n\nShe looked from the sandals to his face, then back. The river rushed between them, a living wall of grey. Gen didn't touch the rope again. He just stood there, watching the water, and the silence that followed his words was longer and heavier than any he had spoken.\n\n\"They're waiting on the other side,\" she said softly.\n\nGen untied the boat from its post. The rope slid through his fingers like a snake. He stepped into the hull, and the wood creaked under his weight."
+}
