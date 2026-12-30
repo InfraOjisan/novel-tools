@@ -1,0 +1,33 @@
+{
+ "model": "fabled",
+ "slug": "gemma-4-31b-it-fabled",
+ "returned_model": "gemma-4-31b-it-fabled",
+ "task": "furudogu",
+ "run": 1,
+ "seconds": 18.4,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 133,
+  "total_tokens": 188,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "降りしきる雨が、街灯に照らされた石畳を黒く光らせていた。閉店間際の古道具屋に、不意にドアベルが乾いた音を立てる。湿った夜気を纏って滑り込んできた客は、深く被った帽子の縁から滴を落とし、静まり返った店内に場違いな気配を撒き散らした。埃っぽい沈黙と、古い真鍮の匂い。店主が顔を上げると、客は棚に並ぶ古びた時計たちを、射抜くような視線で見つめていた。"
+}

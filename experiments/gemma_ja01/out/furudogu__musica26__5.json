@@ -1,0 +1,33 @@
+{
+ "model": "musica26",
+ "slug": "gemma-4-26b-a4b-it-musica",
+ "returned_model": "gemma-4-26b-a4b-it-musica",
+ "task": "furudogu",
+ "run": 5,
+ "seconds": 8.2,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 142,
+  "total_tokens": 197,
+  "reasoning_tokens": 0,
+  "cache_read_input_tokens": 32,
+  "prompt_tokens_details": {
+   "cached_tokens": 32,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "input_tokens": 23,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨滴が奏でる不協和音が、店内の静寂をかき乱していた。閉店の準備を終えたカウンターで、主人は古いカセットテープを手に、そろそろ明かりを落とそうとしていた。その時、硝子の扉が軋んだ音を立てて開き、冷たい夜気が流れ込む。濡れた外套に身を包んだ客が、雨の匂いを引き連れて足を踏み入れた。湿った革と古い紙の匂いの中、一筋の光に照らされたその目は、店内に並ぶ時代に取り残された品々を、まるで拾い集めるように見つめていた。"
+}

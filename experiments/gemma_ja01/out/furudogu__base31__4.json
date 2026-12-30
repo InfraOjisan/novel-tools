@@ -1,0 +1,36 @@
+{
+ "model": "base31",
+ "slug": "google/gemma-4-31b-it",
+ "returned_model": "google/gemma-4-31b-it",
+ "task": "furudogu",
+ "run": 4,
+ "seconds": 4.0,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 139,
+  "cost": 0,
+  "currency": "USD",
+  "total_tokens": 194,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 0,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "video_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "image_tokens": 0
+  },
+  "reasoning_tokens": 0,
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "input_tokens": 55
+ },
+ "text": "激しい雨が夜の街を塗りつぶし、店先に吊るされた古びた提灯が心細げに揺れていた。閉店時間を告げる静寂に包まれた店内に、不意に、濡れた靴音が響く。錆びついたドアベルが乾いた音を立て、一人の客が滑り込んできた。肩を濡らしたコートから滴る雫が、埃っぽい床に小さな染みを作る。店主が眼鏡の縁を押し上げ、視線を上げたとき、客の瞳には、店内にひしめく骨董品たちとは異なる、異質な孤独が宿っていた。"
+}

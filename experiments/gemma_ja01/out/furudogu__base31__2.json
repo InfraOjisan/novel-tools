@@ -1,0 +1,36 @@
+{
+ "model": "base31",
+ "slug": "google/gemma-4-31b-it",
+ "returned_model": "google/gemma-4-31b-it",
+ "task": "furudogu",
+ "run": 2,
+ "seconds": 3.2,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 138,
+  "cost": 0,
+  "currency": "USD",
+  "total_tokens": 193,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 0,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "video_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "image_tokens": 0
+  },
+  "reasoning_tokens": 0,
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "input_tokens": 55
+ },
+ "text": "激しい雨が街を塗り潰す夜だった。閉店間際の古道具屋の店内に、不意に濡れた靴音が響く。古びたドアベルが乾いた音を立て、一人の客が滑り込んできた。肩を濡らした外套から滴る雫が、埃っぽい床に黒い斑点を作る。店主が顔を上げると、そこには傘もささず、深い闇を纏ったような男が立っていた。店内に満ちる古い紙と金属の匂いが、雨の冷気と混ざり合い、奇妙な静寂が場を支配した。"
+}

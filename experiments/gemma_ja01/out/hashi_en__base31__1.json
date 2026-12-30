@@ -1,0 +1,36 @@
+{
+ "model": "base31",
+ "slug": "google/gemma-4-31b-it",
+ "returned_model": "google/gemma-4-31b-it",
+ "task": "hashi_en",
+ "run": 1,
+ "seconds": 10.7,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 254,
+  "completion_tokens": 700,
+  "cost": 0,
+  "currency": "USD",
+  "total_tokens": 954,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 0,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "video_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "image_tokens": 0
+  },
+  "reasoning_tokens": 0,
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "input_tokens": 254
+ },
+ "text": "The river was a churning vein of slate-grey water, swollen and violent. It had been three days since the great bridge had surrendered to the current, leaving the village severed from the town on the far bank. At the edge of the muddy landing, Mio stood clutching the straps of her medicinal crate, her knuckles white against the leather. The dawn was a pale, cold smear across the horizon, offering no warmth to the damp air.\n\nGen, the ferryman, stood by his small skiff. He was a man carved from old cedar—weathered, knotted, and stubborn. He did not look at her; instead, he stared fixedly at the rushing water, his arms folded tightly across his chest.\n\n\"Please, Master Gen,\" Mio said, her voice steady despite the chill. \"The fever in the upper village is spreading. If I don't get these tinctures across by midday, the children won't last the night.\"\n\n\"Can't go,\" Gen grunted. He didn't turn his head.\n\n\"The current has slowed since yesterday. I saw the debris clearing upstream. If you take the deep channel, you can make it.\"\n\n\"Too dangerous.\"\n\nMio stepped closer, the mud sucking at her sandals. \"I will pay double your usual fare. I'll pay triple. I just need to cross.\"\n\nGen finally shifted, but only to spit into the dirt. \"Money doesn't stop a boat from capsizing.\"\n\nHis voice was like grinding stones. Mio watched him, searching for a flicker of hesitation or a hint of greed, but found only a rigid, stony silence. He wasn't looking at the river as a navigator looks at a path; he was staring at it as if it were an enemy he had already lost to.\n\nMio’s gaze drifted from the old man to the wooden pier beside him. There, placed with meticulous precision on a dry patch of timber, sat a pair of straw sandals. They were men’s sandals, sized for an adult, worn but clean, placed side by side as if waiting for someone to step back into them. They were the only things on the landing that were not drenched in river spray.\n\nShe looked back at Gen. His jaw was clamped shut, a muscle leaping in his cheek. He was staring at the sandals now, though he didn't move to touch them. The silence between them stretched, filled only by the roar of the water and the distant, lonely cry of a crow.\n\nMio felt a sudden, sharp constriction in her throat. She looked at the sandals, then at the hollows beneath the old man's eyes, and then back to the churning grey void of the river. A realization shimmered on the edge of her mind, a fragile thread of understanding that threatened to break the surface. She opened her mouth to speak, to offer a word of comfort or a question, but the words died. To speak it would be to tear a wound open that had not yet begun to scar.\n\nInstead, she tightened her grip on the crate and stepped toward the edge of the boat.\n\n\"I am not asking for a favor, Master Gen,\" she said, her voice softer now, yet unwavering. \"I am asking you to help me save people who are still here.\"\n\nGen’s shoulders trembled once. He slowly reached for the mooring rope."
+}

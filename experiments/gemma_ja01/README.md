@@ -15,3 +15,5 @@ python3 run.py report   # 集計.md、読み比べ.md（書き手を伏せる）
 ```
 
 キーは `.env` の `NANOGPT_API_KEY`。送り先は定額専用の入口（`/api/subscription/v1`）だけにしてある。
+
+結果は [RESULT_2026-12-30.md](RESULT_2026-12-30.md)。`out_arli/` は混雑で途中まで取れた別の配信元の分、`out_garnet_t07/` は Garnet を温度0.7で試した分で、集計には入れていない。`shiage/` は英語の原稿を日本語に仕上げたもの。

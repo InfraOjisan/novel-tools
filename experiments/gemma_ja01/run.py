@@ -81,12 +81,18 @@ def write(ids):
         sys.exit("models.json を直してください")
     k = key(); OUT.mkdir(exist_ok=True)
     jobs = [(m, t, n) for t, c in CFG["tasks"].items() for m in CFG["models"] if not ids or m["id"] in ids for n in range(1, c["runs"] + 1)]
-    with ThreadPoolExecutor(3) as ex:
-        list(ex.map(lambda j: one(j, k), jobs))
+    # 混みやすい配信元（ArliAI）のモデルは一本ずつ、ほかは八本ずつ
+    with ThreadPoolExecutor(1) as slow, ThreadPoolExecutor(8) as fast:
+        for j in jobs:
+            (slow if j[0].get("lane") == "arli" else fast).submit(one, j, k)
 
 
 # 機械で数えられる壊れだけを拾う。文のおかしさは読んで判定する
-SIMPLIFIED = set("们这说对开关车东书见长门问间时会来为过还进远运边让认识话语谁请谢钱铁银错马鱼鸟龙风飞义习乡买卖头实岁")
+def not_japanese(c):  # 日本語の文字コードにない漢字（中国の簡体字など）
+    try: c.encode("cp932"); return False
+    except UnicodeEncodeError: return "\u4e00" <= c <= "\u9fff"
+
+
 SPEECH = {"わし": "ゲンの一人称", "草履": "草履", "ゲン": "ゲン", "ミオ": "ミオ"}
 FEEL = re.compile(r"悲し|切な|寂し|哀し|辛い|つらい")
 
@@ -95,8 +101,8 @@ def faults(t):
     x = []
     if re.search(r"[A-Za-z]{3,}", t): x.append("英字")
     if re.search(r"[\uac00-\ud7af\u0400-\u04ff\u0e00-\u0e7f\u0600-\u06ff]", t): x.append("他言語の文字")
-    s = sorted(SIMPLIFIED & set(t))
-    if s: x.append("簡体字の疑い " + "".join(s))
+    s = sorted({c for c in t if not_japanese(c)})
+    if s: x.append("日本語にない漢字 " + "".join(s))
     if t and len(re.findall(r"[ぁ-ん]", t)) / len(t) < 0.25: x.append("ひらがなが少ない")
     ss = [s for s in re.split(r"[。\n]", t) if len(s) > 12]
     if len(ss) != len(set(ss)): x.append("同じ文の繰り返し")

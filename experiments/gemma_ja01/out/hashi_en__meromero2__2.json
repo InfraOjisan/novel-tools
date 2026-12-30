@@ -1,0 +1,33 @@
+{
+ "model": "meromero2",
+ "slug": "Gemma-4-31B-MeroMero-v2",
+ "returned_model": "Gemma-4-31B-MeroMero-v2",
+ "task": "hashi_en",
+ "run": 2,
+ "seconds": 163.2,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 254,
+  "completion_tokens": 681,
+  "total_tokens": 935,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 254,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "The sky was the color of a bruised plum, still leaking grey light into the river valley. Mio stood on the muddy bank, her medicine basket strap digging into her shoulder. The water of the river had not yet calmed; it churned in chocolate-brown eddies, carrying splintered planks and clumps of torn river-grass.\n\nGen sat on a weathered stump, his back curved like a bow. He was meticulously repairing a net, his calloused fingers moving with mechanical precision. A few paces away, resting on the flat surface of the wooden ferry dock, lay a single pair of men’s straw sandals. They were large, carefully aligned, and untouched by the river mud.\n\n\"Master Gen,\" Mio said, stepping closer. \"The fever in the village hasn't broken. I have the herbs they need. Will you take me across?\"\n\nGen did not look up. \"Water’s too high.\"\n\n\"It’s lower than yesterday,\" she replied, her voice steady. \"The current has slowed. I can see the opposite bank clearly now.\"\n\n\"I said it's too high.\"\n\nMio shifted the weight of her basket. She stepped onto the edge of the dock, her toes inches from the rushing water. \"Please. The children are struggling. If I don't get there today, I'm afraid more will be lost.\"\n\nGen’s shuttle stopped mid-motion. He looked at her then, his eyes hooded and flat, staring through her rather than at her. \"I'm not risking the boat. Not today.\"\n\n\"I will pay double. Triple, if you wish,\" she said, clasping her hands together.\n\n\"Get out of my light.\"\n\nMio did not move. She looked past him to the river, then back to the straw sandals. They were sturdy sandals, the kind a grown man would wear for heavy work. They sat there, waiting for feet that had not returned. She looked at Gen’s trembling jaw, the way his knuckles had turned white against the coarse twine of the net. He was not looking at the river. He refused to even glance at the water that roared just a few feet away.\n\nA sudden realization tightened in Mio's chest, a cold weight that made it hard to breathe. She opened her mouth to speak, to offer a word of comfort or perhaps an apology, but the words died in her throat. It was not her place to name the void he was staring into.\n\n\"The village is desperate, Master Gen,\" she said, her voice softer now, though she did not step back. \"I know it is dangerous. But I am willing to take that risk. Won't you help me save them?\"\n\nGen let out a short, sharp exhale through his nose. He dropped the net into the mud and stood up, his joints popping. He looked at the sandals, then looked away, his gaze snapping back to Mio with a fierce, defensive sharpness. \n\n\"You’re a nuisance,\" he spat. \n\nHe turned his back to her and began to untie the thick hemp rope that lashed the small wooden skiff to the piling. The boat strained against the current, eager to be released. Mio watched his broad, shaking shoulders as he braced himself against the dock."
+}

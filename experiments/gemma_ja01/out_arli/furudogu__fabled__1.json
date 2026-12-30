@@ -1,0 +1,33 @@
+{
+ "model": "fabled",
+ "slug": "Gemma-4-31B-Fabled",
+ "returned_model": "Gemma-4-31B-Fabled",
+ "task": "furudogu",
+ "run": 1,
+ "seconds": 99.3,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 131,
+  "total_tokens": 186,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "激しい雨が石畳を叩く夜だった。店主が店の明かりを消そうとしたその時、古びたドアベルが乾いた音を立てた。店内に滑り込んできたのは、ずぶ濡れの外套を纏った一人の客だ。湿った夜の冷気と共に、客は静かに店内に足を踏み入れる。埃と古書の匂いが立ち込める薄暗い店内で、客は傘から滴る雫を床に散らしながら、棚に並ぶ時代遅れの骨董品を、品定めするようにじっと見つめていた。"
+}

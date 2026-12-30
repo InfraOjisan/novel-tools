@@ -1,0 +1,33 @@
+{
+ "model": "fabled",
+ "slug": "gemma-4-31b-it-fabled",
+ "returned_model": "gemma-4-31b-it-fabled",
+ "task": "furudogu",
+ "run": 2,
+ "seconds": 17.8,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 125,
+  "total_tokens": 180,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "激しい雨が街を塗り潰す夜のことだった。閉店間際の古道具屋の店内に、不意にカランと乾いた鈴の音が響く。入り口に立っていたのは、ずぶ濡れの外套を纏った一人の客だった。店主が顔を上げると、男は傘も差さずにやってきたようで、肩から滴る雫が古びた床に黒い染みを作っている。埃の舞う店内の静寂を切り裂くように、男は低く掠れた声で、探し物をしているのだと言った。"
+}

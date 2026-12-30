@@ -1,0 +1,33 @@
+{
+ "model": "styletune",
+ "slug": "Gemma-4-31B-StyleTune",
+ "returned_model": "Gemma-4-31B-StyleTune",
+ "task": "furudogu",
+ "run": 4,
+ "seconds": 36.9,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 122,
+  "total_tokens": 177,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "激しい雨が舗道を叩き、街灯の光が濡れた路面に滲んでいる。閉店間際の古道具屋の店内に、不意にカランと乾いた鐘の音が響いた。入り口に立っていたのは、ずぶ濡れの外套を纏った一人の客だ。滴る雨水が古びた床に黒い染みを作っていく。店主が顔を上げると、客は帽子を深く被り、正体を隠すようにして、埃の舞う店内の闇へと静かに足を踏み入れた。"
+}

@@ -1,0 +1,36 @@
+{
+ "model": "base31",
+ "slug": "google/gemma-4-31b-it",
+ "returned_model": "google/gemma-4-31b-it",
+ "task": "furudogu",
+ "run": 3,
+ "seconds": 3.9,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 128,
+  "cost": 0,
+  "currency": "USD",
+  "total_tokens": 183,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 0,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0,
+   "cache_write_tokens": 0,
+   "video_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0,
+   "image_tokens": 0
+  },
+  "reasoning_tokens": 0,
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "input_tokens": 55
+ },
+ "text": "激しい雨が石畳を叩く夜だった。閉店間際の古道具屋に、濡れた傘を叩く音と共に一人の客が入ってきた。店内に満ちる埃っぽく甘い静寂が、不意に乱される。店主が顔を上げると、入り口にはずぶ濡れのコートを纏った男が立っていた。店内の古びたランプが、男の深い影を棚の古書や剥製の上に長く落としている。男は何も言わず、ただ店内の闇を、何かを探し求めるようにじっと見つめていた。"
+}

@@ -1,0 +1,33 @@
+{
+ "model": "garnet",
+ "slug": "gemma-4-31b-it-garnet",
+ "returned_model": "gemma-4-31b-it-garnet",
+ "task": "hashi_en",
+ "run": 1,
+ "seconds": 47.7,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 254,
+  "completion_tokens": 500,
+  "total_tokens": 754,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 254,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "The mist had not yet lifted from the river, though the eastern sky above the steep, dark hills was already pale. At the ferry landing, where the swept-away bridge used to bring people down to the water's edge, an old man was putting an oar up into the locks of his flat-bottomed boat, which lay tied up and rocking a little in the slack water between the pilings-s a boat that looked as if it had come recently from the rapids above.\n\n\"Oh, ferryman! Ferryman!\"\n\nMio, the druggist, came hurrying down the path, calling out as soon as she saw the, old man at the boat. He turned slowly and looked at her with downcast eyes, his face set and lined like the bark of an old tree.\n\n\"Can't go across,\" he said. \"River's too high.\"\n\n\"Please, ferryman,\" Mio said, coming to stand at the top of the landing-place, her two large straw-plaited medicine baskets already set down on the ground. \"I'm sorry to trouble you so early. But I have to get across today. There are sick people waiting for me in the next village.\"\n\n\"Can't go,\" the old man said. \"Dangerous.\"\n\n\"I'm not afraid,\" she said. \"Please, ferryman!\"\n\n\"Don't need any more curses on this river,\" he growled, and, turning his back on her, went crouching into the boat to inspect the long sweep of the heavy, five-planed oar.\n\n\"It's not a curse when a doctor does her job,\" Mio said. She thought she had done so brave and honest a thing as to challenge him thusly, but no answer came. She looked down at the river, thinking how sad it was that he would not answer her, and how sure it was that he would not row her across. She looked at the boat, and at the old man, and then past the boat to the far bank, where the deisected bridge-end stood like broken teeth on the height above the churning, glittering water, and back again to the near bank, where a pair of sandals, a man's sandals, size for an adult, lay placed neatly, side by side, on the broad board of the landing-place. Then she looked again at the old man."
+}

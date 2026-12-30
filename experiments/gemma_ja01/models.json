@@ -1,12 +1,12 @@
 {
   "models": [
     {"id": "base31",    "slug": "google/gemma-4-31b-it",        "kind": "素のGemma4 31B（基準）"},
-    {"id": "novelist",  "slug": "Gemma-4-31B-Novelist",         "kind": "小説の地の文"},
-    {"id": "garnet2",   "slug": "Gemma-4-31B-GarnetV2",         "kind": "小説の地の文・長め"},
-    {"id": "styletune", "slug": "Gemma-4-31B-StyleTune",        "kind": "文体だけ（出力層のみ学習）"},
+    {"id": "novelist",  "slug": "gemma-4-31b-it-novelist",      "kind": "小説の地の文"},
+    {"id": "garnet",    "slug": "gemma-4-31b-it-garnet",        "kind": "小説の地の文・長め"},
+    {"id": "styletune", "lane": "arli", "slug": "Gemma-4-31B-StyleTune",        "kind": "文体だけ（出力層のみ学習）"},
     {"id": "meromero2", "slug": "Gemma-4-31B-MeroMero-v2",      "kind": "感情のある会話・関係"},
-    {"id": "fabled",    "slug": "Gemma-4-31B-Fabled",           "kind": "神話調・冒険"},
-    {"id": "k1v5",      "slug": "Gemma-4-31B-K1-v5",            "kind": "筋の進行・アクション"},
+    {"id": "fabled",    "slug": "gemma-4-31b-it-fabled",        "kind": "神話調・冒険"},
+    {"id": "k1v5",      "lane": "arli", "slug": "Gemma-4-31B-K1-v5",            "kind": "筋の進行・アクション"},
     {"id": "musica26",  "slug": "gemma-4-26b-a4b-it-musica",    "kind": "会話・創作（軽い26B）"},
     {"id": "antislop",  "slug": "qwen/qwen3.8-27b-antislop",    "kind": "参考：Qwen3.8 27Bの創作向け"}
   ],

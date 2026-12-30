@@ -1,0 +1,33 @@
+{
+ "model": "garnet",
+ "slug": "gemma-4-31b-it-garnet",
+ "returned_model": "gemma-4-31b-it-garnet",
+ "task": "furudogu",
+ "run": 4,
+ "seconds": 49.2,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 132,
+  "total_tokens": 187,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨の夜、閉店間際の古道具屋のドアが開き、客が一人入ってきた。濡れたコートの襟を立て、傘を畳む動作がどこかぎこちない。店主が会釈する前に、客は吸い寄せられるように店の奥へ歩き出した。棚に並ぶ古びた手鏡の一つに、じっと見入っている。\n\n「それは、かなり古い物です」\n\n店主が声をかけると、客はゆっくりと首を振った。\n\n「古さがいいんです」\n\nその声は、雨音に消え入りそうなほど小さかった。"
+}

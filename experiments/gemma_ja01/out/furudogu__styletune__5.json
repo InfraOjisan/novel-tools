@@ -1,0 +1,33 @@
+{
+ "model": "styletune",
+ "slug": "Gemma-4-31B-StyleTune",
+ "returned_model": "Gemma-4-31B-StyleTune",
+ "task": "furudogu",
+ "run": 5,
+ "seconds": 33.7,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 125,
+  "total_tokens": 180,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "激しい雨が石畳を叩く夜だった。閉店間際の古道具屋に、不意にドアベルが軽やかな音を立てた。湿った夜気を纏って滑り込んできた客は、肩を濡らしたまま、店内に漂う埃と古書の匂いに小さく鼻を鳴らした。店主が眼鏡を上げ、薄暗い店内で客を凝視する。琥珀色の電球が、客の濡れたコートと、その奥に潜む言いようのない焦燥をぼんやりと照らし出していた。"
+}

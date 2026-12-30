@@ -1,0 +1,33 @@
+{
+ "model": "musica26",
+ "slug": "gemma-4-26b-a4b-it-musica",
+ "returned_model": "gemma-4-26b-a4b-it-musica",
+ "task": "furudogu",
+ "run": 4,
+ "seconds": 6.0,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 134,
+  "total_tokens": 189,
+  "reasoning_tokens": 0,
+  "cache_read_input_tokens": 32,
+  "prompt_tokens_details": {
+   "cached_tokens": 32,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "input_tokens": 23,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨脚が強まり、古道具店の軒先が波紋で揺れていた。閉店の準備を急いでいた店主の耳に、真鍮の鈴が場違いに澄んだ音を立てて響いた。扉の隙間から冷たい夜風と湿った泥の匂いが流れ込み、濡れた外套を纏った客が、所在なげに一歩足を踏み入れた。琥珀色の照明に照らされた男の瞳には、雨の夜を越えてきた疲れの色が深く刻まれている。店主は手にしていた磨き布を置き、静かに迎え入れた。"
+}

@@ -1,0 +1,33 @@
+{
+ "model": "fabled",
+ "slug": "gemma-4-31b-it-fabled",
+ "returned_model": "gemma-4-31b-it-fabled",
+ "task": "hashi_en",
+ "run": 2,
+ "seconds": 178.7,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 254,
+  "completion_tokens": 722,
+  "total_tokens": 976,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 254,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "The gray light of dawn clung to the river, a heavy mist that blurred the line between the water and the sky. Mio stood on the muddy bank, her fingers gripping the straps of her medicine chest until her knuckles turned white. Across the churning current, the village lay shrouded in fog, but the urgency of her task pulsed in her chest like a second heartbeat.\n\nThe bridge had been gone for three days. The flood had torn it from its moorings with a roar that still echoed in the villagers' nightmares, leaving only jagged stone piers protruding from the torrent like broken teeth.\n\nGen, the ferryman, sat on a weathered wooden crate, staring at the opposite bank. He didn't look at her. His face was a map of deep, sun-carved ravines, and his eyes were clouded, fixed on something invisible in the rushing water.\n\n\"Please, Master Gen,\" Mio said, her voice steady despite the chill. \"The fever is spreading. If I can get these tinctures to the clinic by sunrise, I can save several lives. I beg you to take me across.\"\n\nGen didn't move. He continued to chew on a piece of dried grass, his jaw working slowly. \"River's too high,\" he grunted.\n\n\"The water has receded since yesterday,\" Mio countered, stepping closer to the water's edge. \"I saw the markers. It is dangerous, yes, but not impossible. You are the finest oarsman in the valley.\"\n\n\"No.\"\n\nThe word was a flat stone dropped into a well. He didn't argue; he simply refused to engage. \n\nMio took a breath, the damp air tasting of silt and pine. \"I am willing to pay triple your usual fare. Please. These people cannot wait another three days for the waters to calm.\"\n\nGen shifted his weight, and as he moved, Mio’s gaze drifted to the edge of the wooden pier. There, placed with meticulous care on the dry planks, was a single pair of straw sandals. They were men's sandals—large, sturdy, and clean. They sat side by side, perfectly aligned, as if someone had just stepped out of them and intended to return in a moment.\n\nMio looked from the sandals back to the old man. Gen was gripping the edge of his crate so hard that his weathered skin strained over the bone. He wasn't looking at the river anymore; he was looking at the sandals, then back to the void where the bridge used to be. His shoulders were hunched, a heavy, invisible weight pressing him down toward the earth.\n\nA sudden realization flickered in Mio's mind, a cold needle of intuition. She opened her mouth to speak, to offer some word of comfort or acknowledgement, but the words died in her throat. To speak it would be to tear a wound open that had not yet begun to scar.\n\nInstead, she tightened her grip on her medicine chest. \"I will wait here,\" she said softly, though firmly. \"I will wait until the sun is up. If you still say no then, I will find another way, but I know you know this river better than anyone. I know you can do it.\"\n\nGen let out a long, ragged sigh that sounded like wind through dead leaves. He stood up slowly, his joints popping. He didn't look at her as he reached for the heavy hemp rope tied to the prow of the small, flat-bottomed boat."
+}

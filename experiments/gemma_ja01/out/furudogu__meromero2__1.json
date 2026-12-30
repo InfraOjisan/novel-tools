@@ -1,0 +1,33 @@
+{
+ "model": "meromero2",
+ "slug": "Gemma-4-31B-MeroMero-v2",
+ "returned_model": "Gemma-4-31B-MeroMero-v2",
+ "task": "furudogu",
+ "run": 1,
+ "seconds": 37.2,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 128,
+  "total_tokens": 183,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨が軒を叩く、夜の閉店間際のことだった。店内の古びたランプが淡い光を投げかける中、ドアベルが乾いた音を立てて鳴った。\n入り口に立っていたのは、ずぶ濡れのコートを纏った男だった。客は深々と被った帽子の縁から、獲物を狙うような鋭い視線だけを店内に走らせる。\n「……いらっしゃいませ」\n主の気の抜けた出迎えに、客は答えず、濡れた靴を鳴らしてショーケースへと歩み寄った。"
+}

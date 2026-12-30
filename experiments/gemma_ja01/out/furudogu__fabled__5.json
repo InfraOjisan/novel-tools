@@ -1,0 +1,33 @@
+{
+ "model": "fabled",
+ "slug": "gemma-4-31b-it-fabled",
+ "returned_model": "gemma-4-31b-it-fabled",
+ "task": "furudogu",
+ "run": 5,
+ "seconds": 14.2,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 131,
+  "total_tokens": 186,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "激しい雨が夜の帳を濡らし、街灯が鈍く光る閉店間際の古道具屋に、不意に客が一人訪れた。古びたドアベルが乾いた音を立て、湿った夜気と共に、濡れた外套を纏った男が店内に滑り込んでくる。埃っぽく静まり返っていた空間に、外の冷たい雨の匂いが混じり合った。店主がゆっくりと顔を上げると、男は傘を畳み、棚に並ぶ時代がらの骨董品を、探るように静かに見つめていた。"
+}

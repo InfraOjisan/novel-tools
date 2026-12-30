@@ -1,0 +1,33 @@
+{
+ "model": "fabled",
+ "slug": "Gemma-4-31B-Fabled",
+ "returned_model": "Gemma-4-31B-Fabled",
+ "task": "furudogu",
+ "run": 5,
+ "seconds": 127.6,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 127,
+  "total_tokens": 182,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 55,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "text": "雨に煙る夜の帳が下り、古道具屋の店主が看板を下ろそうとしたその時だった。濡れた舗道から迷い込んだように、一人の客が店内に足を踏み入れた。使い古されたドアベルが乾いた音を立て、湿った夜風と共に、雨に濡れた外套から滴る水滴が板張りの床に小さな染みを作っていく。店内に充満する埃と古書の匂いの中に、見知らぬ誰かの冷たい体温が混じり、止まっていた時間がゆっくりと動き出した。"
+}
