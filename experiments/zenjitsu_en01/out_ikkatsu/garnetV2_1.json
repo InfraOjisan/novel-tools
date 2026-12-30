@@ -1,0 +1,33 @@
+{
+ "model": "Gemma-4-31B-GarnetV2",
+ "settings": {
+  "temperature": 1.0,
+  "min_p": 0.05
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 1117,
+  "completion_tokens": 1036,
+  "total_tokens": 2153,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 1117,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "sec": 134,
+ "text": "\"Hausen is a quiet village,\" the girl at the desk in the inn said to him, ringing a brass bell for supper. \"You'll be safe here, Master Highhearth.\"\n\n\"It's the work that keeps me safe, Mistress,\" he said. He had signed on as a guard for the day's boat leaving the next morning. He was paid in advance. He kept the money in his fanny pack under his coat, next to his spare knife.\n\nThe inn was built out over the Hausen millrace, the front door opening onto the village street, a back door down a flight of stone steps to the jetty. At the sound of the bell a hooded traveller sitting in the corner tightened, one shoulder jumping. He had chosen his corner seat with care. The girl brought bowls of stew to the two men. The hooded one ate the beans and turnips, moving the salt pork to the edge of the bowl. He drank off the small beer and wiped his mouth with his sleeve. The girl took his empty bowl, and asked what name she should put in the register.\n\n\"What should I write,\" the traveller said, \"so that no one is troubled?\"\n\n\"Whatever you like, Master,\" the girl said.\n\n\"Write down no one,\" the traveller said.\n\nThe girl looked at him. \"I can't do that, sir.\"\n\n\"Then write down whoever you like,\" the traveller said, \"so long as you strike it out tomorrow.\"\n\nThe girl went back to the desk. He knew the cut and weight of that hood, the way the wearer answered a question with a question. But he knew rabbit ears when he saw them, and these were not the ears he looked for.\n\nThe stew was thin, the beer weak. He ate it all, not wasting good food, and thought about what those ears might have learned from listening to his bad knee complain as he walked from the jetty to the desk. He told the girl, loud enough to be heard across the common room, \"I'm going to look at the sluice gate.\" In winter, when the millwheel is stopped, the sluice roars like an angry afreet. It is the one place where long ears are of no use. He went out the door by the desk. He stopped at the top of the steps, listening. One set of footsteps followed him. He listened again. Only one.\n\nThe next morning the corner seat was empty. The girl set out four bowls for supper, then put one away. He watched her. She did not look at him. He did not ask about the missing traveller, and she did not volunteer any information. A man who does not come back is a kind of message, after all. He went to his room and checked the edge of his knife on his thumb. The girl came in to ask if he wanted more beer to drink with his stew. \"No thank you, Mistress,\" he said. \"I've had plenty already.\" The stew was better tonight, thicker. He ate it all.\n\nHe had a boat to guard.\n\nHe got off at Zolm. A chain is strung across the river there to stop the rafts and boats from the upper river until the salt toll is paid. It is a tedious business for honest men, and a futile one for smugglers. He talked with the toll-keeper while they waited for the chain to be wound back to the other bank. He asked if there had been any sign of a girl and a rabbit-folk, travelling together. The keeper said no, but he would keep his eyes open. He took the boat back upriver to Hausen, and from there came on by land to Nebel.\n\nThe landing at Nebel is a pair of mossy stone steps down to the river. The town has no bell. He stood at the top of the steps. A small boat put in, and a figure climbed up them without slipping, a stiff-brimmed brown wool hood. The traveller stopped beside him, and both looked at the river.\n\n\"Are you travelling?\" he said.\n\n\"If you knew whether it was travel, what would you do?\" the traveller said.\n\n\"If it isn't, I thought you might be looking for something. So am I, hereabouts,\" he said.\n\n\"At an inn upriver, I hear, there was one bowl too many. Whose bowl do you think it was?\" the traveller said.\n\nHe did not answer. The traveller lowered the brim of his hood slightly, turned, and walked up the slope, away from the river. He waited until he could no longer hear the footsteps, then he climbed the slope, going to the riverside tavern. The tavern was called the Weathervane. A girl serving there, wearing a pair of false white rabbit ears, noticed a red burr caught in his bootlace. \"Welcome,\" she said, smiling. \"Up from the hills to hunt, are you, Mister Red Berry?\""
+}

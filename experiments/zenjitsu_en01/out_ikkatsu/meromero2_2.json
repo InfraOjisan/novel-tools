@@ -1,0 +1,33 @@
+{
+ "model": "Gemma-4-31B-MeroMero-v2",
+ "settings": {
+  "temperature": 0.9,
+  "min_p": 0.05
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 1117,
+  "completion_tokens": 1340,
+  "total_tokens": 2457,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 1117,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "sec": 159,
+ "text": "The inn at Hausen sat on heavy timber piers over the river, its back door leading down a flight of stairs to the jetty. At dusk, the girl behind the desk rang a brass bell to call for supper. In the far corner of the common room, the shoulder of a traveller in a brown wool hood jumped at the sound.\n\nThe supper was beans and turnips in a thick, greyish sauce. The turnips were woody and the beans were undercooked. The traveller pushed the slice of boiled meat to the edge of the plate and left it there. \n\n\"Name for the register, please,\" the girl said.\n\nThe traveller looked at the register. \"What should I write, so that no one is troubled?\"\n\nI looked at the hood. Stiff-brimmed, brown wool, pulled low. Not Lulu, but the same kind. I kept my eyes on my bowl.\n\nI had arrived in Hausen the previous afternoon. I had walked from the south road, my right knee clicking with every third step. It was a wet, cold wind coming off the water. I had paid the boatman to take me to the village, then walked the last mile to the inn. I had signed on with the boat captain for the morning run to Nebel, acting as a hired guard for the cargo of salted fish. \n\nThe traveller did not eat the meat. He did not speak again. \n\nI weighed what those ears had already learned from the sound of my knee. I had been walking for three days since the last town. Three days of a rhythmic, mechanical fault in my gait. A person with extraordinary hearing would have catalogued the exact cadence of that limp. They would have mapped it to the man who kept the Rusty Nail, or the guild man with the bad knee. \n\nI set my spoon down.\n\n\"I'm going to look at the sluice gate,\" I said. I spoke loudly enough for the girl and the traveller to hear. \"The water is running high tonight.\"\n\nIn winter, the sluice is a roar of white noise and crashing spray. It is the one place where good ears are of no use. \n\nI stepped out the front door. I walked thirty paces toward the riverbank. I stopped and waited.\n\nI heard one set of footsteps behind me. I counted twice. One person.\n\nI walked to the sluice. \n\nLater, I sat by the hearth in the common room and whetted a blade on a small handheld stone. The sound was a steady *shick-shick-shick*. The girl brought me a mug of cider. It was tart and thin.\n\nIn the morning, the corner seat was empty. The girl set out one bowl too many for breakfast, then paused, looked at the empty chair, and put the bowl away. \n\nI stood by the jetty and watched the boatman tie off the lines. \n\n\"Going to be a cold run,\" the boatman said. He was a thick-necked man with a scar running through his left eyebrow. \"Ice in the inlets.\"\n\n\"I'll keep the watch,\" I said.\n\n\"You're a quiet one. Guild?\"\n\n\"Guild.\"\n\n\"They pay you to stand there and look grim, then?\"\n\n\"Something like that.\"\n\nWe pushed off at six. The boat was a flat-bottomed barge, heavily laden with barrels of salted cod. The river was a slate-grey ribbon cutting through the frosted valley. For two days, we navigated the bends, dodging floating chunks of ice that scraped against the hull with the sound of breaking glass. The crew consisted of the boatman, a boy who handled the poles, and a man named Hans who managed the sails.\n\nOn the second night, we passed the lamps of Nebel. They climbed the slope in a long, shimmering line, reflecting in the dark water. I did not get off. A guard does not leave his boat halfway. \n\n\"You not stopping?\" Hans asked, leaning on the tiller.\n\n\"Not yet.\"\n\n\"Nebel's a good town for a drink. The ale is thick as porridge.\"\n\n\"I've had enough porridge for one lifetime.\"\n\nWe continued downriver to Zolm. It was a town built around a narrow gorge where a heavy iron chain was stretched across the river to stop every boat for the salt toll. The boatman paid the toll in silver coins, and we waited an hour while the officials inspected the cargo. \n\nI took a small boat back up the river the following morning. The water was choppy, and the wind bit through my wool coat. I reached the landing at Nebel on the evening of the third day of the twelfth month.\n\nThe landing consisted of a set of mossy stone steps leading up from the river to the town. Nebel had no bell. The only sound was the slapping of water against the quay and the distant cry of a gull. \n\nA small boat put in. A traveller climbed the steps. He did not slip on the moss. He wore a stiff-brimmed brown wool hood. \n\nThe traveller stopped beside me. We both looked out at the river. The water was dark and slow.\n\n\"Are you travelling?\" I asked.\n\n\"If you knew whether it was travel, what would you do?\"\n\n\"If it isn't, I thought you might be looking for something. So am I, hereabouts.\"\n\n\"At an inn upriver, I hear, there was one bowl too many. Whose bowl do you think it was?\"\n\nI did not answer. I looked at the horizon, where the grey sky met the grey water.\n\nThe traveller lowered the brim of his hood slightly. He turned and went up the slope ahead of me.\n\nI waited. I listened to the rhythm of his boots on the stone. I waited until the sound of his steps had vanished completely. Then I climbed the same slope.\n\nAt the top of the hill sat a riverside tavern. I pushed open the heavy oak door. The room was dim, smelling of wet wool and old grease. A server walked toward me. She was a young woman wearing a pair of false white rabbit ears strapped to a headband. \n\nShe looked down at my boots. A red thistle-burr was caught in my left bootlace. \n\n\"Welcome,\" she said. \"Up from the hills to hunt, are you, Mister Red Berry?\""
+}

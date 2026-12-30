@@ -1,0 +1,32 @@
+{
+ "model": "qwen/qwen3.8-27b-antislop",
+ "settings": {
+  "temperature": 0.9
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 1133,
+  "completion_tokens": 950,
+  "total_tokens": 2083,
+  "reasoning_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "input_tokens": 1133,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "sec": 45,
+ "text": "The water at Hausen ran black and quick, turning the inn into a place that seemed to float on the current. I had signed the papers for the guard duty on the morning boat, which meant I would be watching the river while the crew handled the cargo. The inn itself was a rough structure of timber and stone, built right over the water with a front door for the land traffic and a back one leading down to the jetty where the boats tied up. As the light failed, the girl at the desk rang a small brass bell to call the guests to supper. In the far corner of the room, a figure wearing a stiff-brimmed brown wool hood jerked its shoulder at the sound of the ring. I saw the movement clearly, though I did not yet know what it meant.\n\nThe traveller sat at a table by itself and began to eat the food that had been set before him. There were beans and turnips on the plate, with a portion of meat that the man pushed to the edge with a steady hand. When the girl asked for a name to enter in the register, the traveller answered with a question of his own, asking what should be written so that no one would be troubled. I recognized the hood and the manner of the speech, though this was not the girl I had been searching for. It was a reminder that others were moving through the same country, guided by a hearing that went far beyond the ordinary range of the human ear.\n\nI spent some time considering what those sharp senses might already have learned from the sound of my own footsteps, particularly the way my bad right knee betrayed my condition. I announced to the desk, in a voice loud enough to be heard by everyone in the room, that I intended to go out and inspect the sluice gate. In the winter the gate was a source of considerable noise, making it the one place where such acute hearing would be of no avail. I went out into the cold, and I counted the footsteps that followed me, finding that there was only one set moving behind my own.\n\nThe footsteps ceased when I reached the gate, and I returned to the inn to find the corner seat now empty. The girl at the desk set out one bowl too many for the supper, only to put it away again when she realized that there was no one to receive it. I understood that the absence of the traveller was itself a kind of communication, carrying a message that did not need to be spoken aloud. The next morning I took my place on the boat, leaving the village behind as we began the long journey down the river.\n\nOn the second night of the voyage, I saw the lamps of Nebel climbing the slope of the far bank, but I did not leave the boat to go ashore. A guard does not abandon his post halfway through the journey, no matter how near the destination may be. I continued on to Zolm, where a chain across the river stopped every vessel to collect the salt toll. I was paid for my service and then took a boat back up the water, arriving at the landing in Nebel on the evening of the third day of the twelfth month.\n\nThe steps that led up from the water were covered with moss, and the town itself was silent, lacking even the sound of a bell to mark the passing of the hours. A small boat came in as the darkness deepened, and a traveller wearing the same stiff-brimmed hood as the one at Hausen climbed the steps without any sign of slipping. He stopped beside me, and we both turned to look at the river that flowed on below us. When I asked if he were travelling, he answered by asking whether I knew what travel might mean, and what I would do with that knowledge. I replied that if it was not travel, I thought he might be looking for something, just as I was doing in that neighbourhood.\n\nHe then remarked that he had heard of an inn upriver where one bowl had been set out too many, and he asked whose bowl I thought it might have been. I offered no answer to this inquiry, and the traveller simply lowered the brim of his hood a little before going on up the slope, leaving me to follow him at my own pace. I waited until I could no longer hear the sound of his steps, and then I made my way up to the riverside tavern where a server with false white rabbit ears was waiting. She noticed a red thistle-burr caught in the lace of my left boot and remarked that I must have come up from the hills in search of game, addressing me by a name that I did not attempt to correct."
+}

@@ -1,0 +1,33 @@
+{
+ "model": "gemma-4-31b-it-garnet",
+ "settings": {
+  "temperature": 1.0,
+  "min_p": 0.05
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 1117,
+  "completion_tokens": 999,
+  "total_tokens": 2116,
+  "reasoning_tokens": 0,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "citation_tokens": 0,
+  "num_search_queries": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "input_tokens": 1117,
+  "cost": 0,
+  "currency": "USD"
+ },
+ "sec": 94,
+ "text": "I came to Hausen, a village upriver, on the twelfth day of the eleventh month. It is a quiet place, with a big old inn built out over the river on piles driven into the clay. There's a front door and a back door down to the jetty. I went in by the front door.\n\n\"I want to hire on as a guard for the day, tomorrow,\" I said to the girl at the desk. She was young, with a lot to learn. She rang a brass bell for supper and asked my name for the register. In the corner, the light of the setting sun just catching it, a traveller's shoulder jumped at the ding of the bell.\n\n\"Write down Thorne,\" I said.\n\n\"Where are you bound for, Master Thorne?\"\n\n\"Nebel.\"\n\n\"Hunting?\"\n\n\"Something like that,\" I said. The soup was thin, but the beans and turnips had not been boiled to death, and the pork was easy to eat. I pushed the meat to the edge of my bowl. The girl came by and asked if I wanted another bowl. I said no. The man in the corner had eaten his soup, and pushed the meat to the edge of his bowl.\n\n\"What should I write,\" he said to the girl at the desk, \"so that no one is troubled?\"\n\nShe looked at me, and at him, and at me again, not knowing what to write. I said, \"He means for you to write that he is a merchant. From the south. There's nothing more needs saying.\"\n\nThe girl wrote it down, and thanked me. She was a nice enough worker, but she had to learn to hide her ignorance. I looked at the man in the corner. He wore a hood of stiff-brimmed brown wool. He was not as tall as the one who had asked my name in the tavern in the city. But I knew the hood, and the answers. It was not Lulu.\n\nHe had heard my knee earlier, no doubt. How much, then, did they know? That was for me to find out.\n\n\"I'm going to look at the sluice gate,\" I said, loud enough to be heard. The sluice is loud in winter, a white noise that would hide my lame knee and drown out all other sounds. The one good place to hide from long ears. I left the inn and walked down towards the river. After a while I stopped and listened. One set of footsteps came past, going noisily down to the weirs and the sluice. I counted twice to be sure there were not two.\n\nLater that night, sitting in the taproom of the inn at Hausen, I whetted a blade on a stone, slow and careful. The next morning at breakfast the corner seat was empty, and the girl at the desk set out one bowl too many, then put it away with a puzzled look. A man who does not come back is also a kind of message.\n\nI left Hausen on the noon boat going downriver. We passed the lamps of Nebel climbing up out of the river valley, that second night, but I did not get off. A guard does not leave his boat halfway. I went on to Zolm, a town where a chain is stretched across the river to stop every boat for the salt toll. The toll was paid, the job finished. I took a boat back up to Nebel.\n\nIt was evening of the third day of the twelfth month when I came down the mossy stone steps of the landing in Nebel. There is no town bell in Nebel. A little boat was putting in at the landing and a man climbed up the steps, careful where he set his feet not to slip on the ice. He wore a stiff-brimmed hood of brown wool. He stopped beside me and together we looked out at the river.\n\n\"Are you travelling?\" I said.\n\n\"If you knew whether it was travel, what would you do?\" he said.\n\n\"If it isn't, I thought you might be looking for something. So am I, hereabouts.\"\n\n\"At an inn upriver, I hear, there was one bowl too many,\" he said. \"Whose bowl do you think it was?\"\n\nI did not answer. He lowered the front of his hood just a little, and turned away, going up the slope above the landing. I waited till I could no longer hear his footsteps, then I went up the slope to the riverside tavern. A girl serving there, wearing false white rabbit ears, looked at my boots as I came in. \"Welcome,\" she said. \"Up from the hills to hunt, are you, Mister Red Berry?\" A red thistle-burr had caught in my left bootlace."
+}
