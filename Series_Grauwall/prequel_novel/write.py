@@ -5,15 +5,20 @@ H=os.path.dirname(os.path.abspath(__file__)); c=sys.argv[1]
 KEY=os.environ.get("NANOGPT_API_KEY","00000000-0000-4000-8000-000000000000")  # クラウド環境では通信の途中で本物に替わる
 MODEL="Gemma-4-31B-MeroMero-v2"
 head,*sc=[x.strip() for x in open(f"{H}/brief/{c}.md").read().split("=== SCENE")]
+head=head or open(f"{H}/brief/_共通.md").read().strip()  # 章に前書きがなければ共通の指示を使う
 f=f"{H}/raw/{c}.json"; got=json.load(open(f)) if os.path.exists(f) else []
 def ask(m):
-    for t in range(6):
+    best=""; short=0   # 短い答えが3回続いたら、その中で一番長いものを採る
+    for t in range(12):
         try:
             b=json.dumps({"model":MODEL,"temperature":0.9,"min_p":0.05,"max_tokens":6000,"messages":m}).encode()
             r=urllib.request.Request("https://nano-gpt.com/api/subscription/v1/chat/completions",b,{"Authorization":"Bearer "+KEY,"Content-Type":"application/json","User-Agent":"novel-tools"})
             a=json.load(urllib.request.urlopen(r,timeout=240))["choices"][0]; x=(a["message"].get("content") or "").strip()
             if a.get("finish_reason")=="stop" and len(x.split())>=230: return x
             e=f"{len(x.split())}語 {a.get('finish_reason')}"
+            if a.get("finish_reason")=="stop":
+                best=max(best,x,key=len); short+=1
+                if short>=3: return best
         except urllib.error.HTTPError as x: e=x.code
         except Exception as x: e=repr(x)[:80]
         print("再試行",e,flush=True); time.sleep(15)
